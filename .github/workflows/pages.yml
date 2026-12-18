@@ -1,0 +1,67 @@
+name: Publish verified site
+on: workflow_dispatch
+
+permissions: {}
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'Archer8685/fukuoka' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify exact tree and copy approved files
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/site.sha256" <<'MANIFEST'
+          e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  .nojekyll
+          16558174c7b69f3a84a9c0e7c3ec6bb471e3ceb6531d6d089a5255a37d618343  changelog.html
+          7b0f0a2ec6fec400c8ff631a453f64b7674d8f0bfe92c2516fdef4e10ae7aa8f  data.js
+          918bac6356f9032b12414b75e033e6cf3d8590eaf0b5c66388d0ab85bd333b26  index.html
+          d42fd0002809ce9966976905f2b1a240077b5c3cb45bbf5b5692f4477b77761c  itinerary.html
+          066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf  libs/images/layers-2x.png
+          1dbbe9d028e292f36fcba8f8b3a28d5e8932754fc2215b9ac69e4cdecf5107c6  libs/images/layers.png
+          00179c4c1ee830d3a108412ae0d294f55776cfeb085c60129a39aa6fc4ae2528  libs/images/marker-icon-2x.png
+          574c3a5cca85f4114085b6841596d62f00d7c892c7b03f28cbfa301deb1dc437  libs/images/marker-icon.png
+          264f5c640339f042dd729062cfc04c17f8ea0f29882b538e3848ed8f10edb4da  libs/images/marker-shadow.png
+          337bfca5cabd03b39815b2700febe2b3b7edf55921c59cd49f88ecb328212303  libs/leaflet.css
+          db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a  libs/leaflet.js
+          75e5869e082646bd2efdea1e818fefd4d5a4fe54b2399d8e89886c11aa55171f  libs/site.css
+          fd7dc9c96be011e784e968bf64b77e1ec322c209fbc776a30e58942a5109bc99  map.html
+          db4c818eea6a46371d264c2022127e74716e2b45ab86c4a1f0b0682b4f661fd7  prep.html
+          e935a1cfc370f399c85a8c9b60d63c7f54e981a846f7921217a0001dba52dc9e  sw.js
+          415ec34437495b9bb4714d8d32817ea752daa32b35019c0d009d707fd80613d1  trip.js
+          MANIFEST
+          cd "$GITHUB_WORKSPACE"
+          manifest="$RUNNER_TEMP/site.sha256"
+          diff -u <( { cut -c67- "$manifest"; echo .github/workflows/pages.yml; } | LC_ALL=C sort) <(git ls-files | LC_ALL=C sort)
+          mkdir _site
+          while read -r hash path; do
+            [[ -f "$path" && ! -L "$path" ]]
+            install -Dm644 -- "$path" "_site/$path"
+          done < "$manifest"
+          (cd _site && sha256sum --strict -c "$manifest")
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

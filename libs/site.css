@@ -1,0 +1,151 @@
+/* Shared legibility and keyboard navigation */
+:root{--muted:#47596c;--accent:#184a79;--accent2:#086453;--winter:#075776}
+:focus-visible{outline:3px solid #a33606!important;outline-offset:2px;box-shadow:0 0 0 3px white}
+button,summary,select{cursor:pointer;font:inherit}
+button,select,summary,.navlinks a,.chip,.city-tab,.mlinks a,.leaflet-bar a{min-height:40px;min-width:40px}
+summary{align-content:center}
+#pgload.done{visibility:hidden}
+.site-meta,#siteMeta{color:#435366;line-height:1.35;white-space:normal;overflow:visible;text-overflow:clip}
+#siteMeta{font-size:12px}
+.daynav,.city-tabs,#mobileDayBar,.filter-row{scrollbar-width:thin!important;scrollbar-color:#718495 #e1eaf1}
+.daynav::-webkit-scrollbar,.city-tabs::-webkit-scrollbar,#mobileDayBar::-webkit-scrollbar,.filter-row::-webkit-scrollbar{display:block!important;height:6px}
+.daynav::-webkit-scrollbar-thumb,.city-tabs::-webkit-scrollbar-thumb,#mobileDayBar::-webkit-scrollbar-thumb,.filter-row::-webkit-scrollbar-thumb{background:#718495;border-radius:8px}
+.daynav-shell{top:var(--nav-height,58px)}
+.day-jump{font-size:14px;font-weight:700;width:166px}
+.day,.backup{scroll-margin-top:var(--day-offset,152px)}
+.day-h{font-size:16px;margin:0}
+.day-h .title,.stop .line1 a,.stop .line1 .lbl,.card h3,.trip-label,.pp h3,.mh-t{white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip;max-width:none;line-height:1.5}
+.stop .line1{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;white-space:normal}
+.stop .line1 .tm{grid-column:1;grid-row:1;min-width:0;max-width:none;white-space:nowrap;font-size:15px;font-weight:800}
+.stop .line1 a{grid-column:2;grid-row:1;font-size:16px;color:#174a78;min-height:32px}
+.stop .line1 .lbl{grid-column:1/-1;justify-self:start;max-width:100%;font-size:13px;padding:3px 9px}
+.stop .line1 .lbl,.card .badge,.cbadge{background:#315473!important;color:white}
+.stop .note,.go,.trip-card .trip-leg,.trip-card .trip-brief{font-size:14px;line-height:1.65}
+.stop .note{margin-top:6px}
+.stop details{color:#375069;font-size:13px}
+.stop details summary,.trip-details summary{font-size:14px;color:#154575;font-weight:700}
+#stopModal{margin:auto;inset:0;overflow:auto;max-height:86dvh}
+#stopModal[open]{display:flex;flex-direction:column}
+#stopModal .mh{flex:none}
+#stopModal .mb{max-height:none;font-size:14px;min-height:0}
+#stopModal .mclose,#mobileDetail .md-close,.more-btn,#searchClear{min-height:40px;min-width:40px;color:#334659}
+#stopModal .mlinks a,.pp a,.trip-card a,.stop a,.wrap p a{color:#104b80!important;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#stopModal .mlinks a,.pp .row>a,.trip-card .row>a{display:inline-flex;align-items:center;min-height:40px;font-size:14px!important;white-space:normal!important}
+#desktopRail{overflow-y:auto;overscroll-behavior:contain}
+#desktopRail>*{flex-shrink:0}
+#desktopTripNav:not([hidden]),#desktopPlaceNav:not([hidden]){display:flex;flex-direction:column;min-height:0;flex:1}
+#desktopDayList,#desktopRegionList{overflow-y:auto;scrollbar-gutter:stable}
+#desktopDayList .desktop-day,#desktopRegionList .desktop-region{width:100%}
+#desktopRail .rail-foot{margin-top:0}
+#filters{overflow-y:auto;max-height:43vh}
+#filters button,.city-tab,#mobileDayBar button,.trip-controls button{font-family:inherit}
+#foodChip{order:-1}
+#sidebarMain #search{padding-right:44px}
+#sheetHandle{width:100%;border:0;background:transparent}
+#locBtn{font-size:18px;background:white;border:1px solid #8995a0}
+.leaflet-bar a{line-height:40px!important}
+.legend{max-height:45vh;overflow:auto;padding:0 12px;bottom:30px}
+.legend summary{font-weight:700}
+.legend div{color:#25394d!important}
+.place-btn{background:transparent;border:0;text-align:left;color:#164874;font-weight:bold;min-height:40px;white-space:normal}
+.trip-card .trip-brief{display:block;overflow:visible}
+#list .trip-card .trip-time{display:block;flex-basis:54px;font-size:14px}
+#list .trip-details{display:block}
+#list .trip-details summary{font-size:14px}
+.trip-leg{background:#edf5fa;color:#164874}
+.cluster-pin{border:2px solid white;border-radius:50%;background:#174e75;color:white;font:bold 14px/36px system-ui;text-align:center;box-shadow:0 1px 5px #152f4f80}
+.selected-pin,.leaflet-marker-icon:focus-visible{filter:drop-shadow(0 0 4px #fff);outline:4px solid #a53304;outline-offset:4px;border-radius:50%}
+.cluster-list{max-height:38vh;overflow:auto}
+.cluster-list button{display:block;width:100%;background:white;color:#12426c;text-align:left;border:0;border-bottom:1px solid #afbdca}
+.leaflet-popup-content{overflow:auto;max-height:52vh}
+.leaflet-container a.leaflet-popup-close-button{width:36px;height:36px;color:#223a52}
+#mobileDetail{overflow-wrap:anywhere}
+body .trip-label,.card .meta,.card .ja,.desktop-day span,.desktop-region span,.pp .sub,.daynav small,.daynav .daynav-title,.ja,.site-meta,.rail-foot,#count{color:#44576a}
+#desktopDayList .active span,.daynav a.active small,.daynav a.active .daynav-title{color:inherit}
+@media(max-width:760px){
+ .day-jump{width:100px;padding:0 3px;font-size:13px}
+ #siteMeta{font-size:11px}
+ .topnav .brand{min-width:0}
+ .topnav .navlinks{flex-shrink:0;gap:3px}
+ .topnav{padding-block:1px}
+ .navlinks a{padding:0 5px;min-width:44px;min-height:44px}
+ .stop .line1{grid-template-columns:1fr}
+ .stop .line1 a{grid-column:1;grid-row:2;min-height:0}
+ .day-h .title{flex-basis:100%}
+ #sidebarMain .city-tabs{display:flex;flex-shrink:0}
+ body.mui-map #sidebar{visibility:hidden}
+ body.mui-list #sidebar,body.mui-filter #sidebar{transform:none;top:60px;height:auto;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+ body.mui-filter #filters{display:flex;flex-direction:column;max-height:none}
+ .filter-row{flex-wrap:wrap;flex:none;overflow:visible}
+ .search-wrap{order:-2;flex:none;margin-bottom:10px}
+ body.mui-filter #tripSummary,body.mui-list #tripSummary,.trip-controls .day-chip{display:none!important}
+ body.trip-ui .leaflet-top{top:58px}
+ body.trip-ui #mobileDayBar{z-index:1050;top:46px}
+ body:not(.mui-map) .leaflet-top{visibility:hidden}
+ body{--toolbar-space:calc(78px + env(safe-area-inset-bottom,0px));--map-panel-bottom:calc(var(--toolbar-space) + 32px)}
+ #map .leaflet-bottom{bottom:var(--toolbar-space)}
+ .leaflet-control-attribution{min-height:22px;line-height:22px}
+ body.mui-map .legend{display:block;bottom:var(--map-panel-bottom)}
+ body:has(#mobileDetail:not([hidden])) .legend{display:none}
+ #mobileDetail:not([hidden]){max-height:min(46dvh,calc(100dvh - var(--map-panel-bottom) - 120px));bottom:var(--map-panel-bottom)}
+ #mobileToolbar button{min-width:40px}
+ #mobileToolbar{gap:4px}
+ #list .trip-card .top{flex-wrap:wrap}
+ .trip-card .trip-leg{padding:8px}
+ .trip-card .trip-time small{opacity:1!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#sidebarMain header h2{font-size:16px}
+
+:root{--prep:#885511;--ngs:#6f4386;--oita:#096450;--kk:#833525}
+.daynav a.active .daynav-city{background:none;color:white}
+.daynav a.active{background:#134b70!important}
+.daynav a .daynav-top{gap:6px;line-height:1.3}
+.daynav .daynav-city,.daynav a small{font-size:12px}
+.daynav .daynav-title{font-size:12px;-webkit-line-clamp:unset}
+.daynav a{width:236px}
+.daynav a small{white-space:normal}
+#locBtn.active{background:#086453}
+#locBtn.err{background:#9c3018}
+#filters .search-wrap{order:-1}
+#filters:not(.collapsed){display:flex;flex-direction:column}
+#filters>*{flex-shrink:0}
+body.mode-trip #filters{display:none}
+#mobileDayBar .chip:not(.on){color:#263b52}
+#list .trip-leg{order:2;margin-top:8px}
+#list .trip-card{display:flex;flex-direction:column}
+.trip-card .trip-details,.trip-card>.row{order:3}
+#list .trip-card>.row a{font-size:13px!important}
+#list .trip-card>.row{margin-top:4px}
+#mobileToolbar button{font-size:14px}
+@media(max-width:760px){
+ body.mui-list #filters{display:none}
+ .daynav a{width:auto;min-height:44px}
+ .daynav .daynav-city{display:none}
+ .daynav-day{font-size:14px}
+ .daynav a small{white-space:nowrap}
+ #mobileToolbar #mobileMaxBtn{flex-basis:40px;min-width:40px}
+ .city-tabs,.filter-row{scrollbar-gutter:stable}
+ #sidebarMain header h2{font-size:15px}
+}
+
+.stop .go{margin:8px 0;max-width:none;padding:7px 10px}
+#stopModal .mb a{color:#124b79;text-decoration:underline;text-underline-offset:3px}
+#stopModal .mb a,.stop details a{display:inline-block;min-height:28px}
+#stopModal .mlinks a{display:inline-flex;min-height:40px}
+#list .trip-controls{position:static}
+.search-wrap{margin-bottom:8px}
+#list .trip-card .trip-label{font-size:13px}
+#list .trip-card .trip-time{padding-top:8px}
+#list .trip-card .trip-leg{margin:6px 0;padding:7px}
+@media(max-width:760px){
+ #mobileDayBar{top:48px!important}
+ body.mui-list #sidebar,body.mui-filter #sidebar{top:10px}
+ body.trip-ui.mui-list #sidebar{top:60px}
+ #sidebarMain #list{padding-bottom:20px}
+ #list .trip-card .top{align-items:center}
+ #list .trip-card .trip-time{padding-top:0}
+}
