@@ -1,11 +1,30 @@
 // Only public shell assets and GSI tiles. Never persist query strings or location.
-const APP_BASE = 'fukuoka-app-v131';
+const APP_BASE = 'fukuoka-app-v132';
 // Bump for shell-only changes. Asset URLs still use the site version.
-const SHELL_REVISION = 1;
+const SHELL_REVISION = 2;
 const APP_CACHE = APP_BASE+'-r'+SHELL_REVISION;
 const TILE_CACHE = 'fukuoka-tiles-v2';
 const V = APP_BASE.split('-v').pop();
-const SHELL = ['./','index.html','itinerary.html','prep.html','map.html','changelog.html',
+const SHELL = [
+ "guide.html",
+ "journal.js?v=132",
+ "journal-data.js?v=132",
+ "journal.css?v=132",
+ "art/art-a-hero.png",
+ "art/art-a-vignette-strip.png",
+ "art/day01.webp",
+ "art/day02.webp",
+ "art/day03.webp",
+ "art/day04.webp",
+ "art/day05.webp",
+ "art/day06.webp",
+ "art/day07.webp",
+ "art/day08.webp",
+ "art/day09.webp",
+ "art/day10.webp",
+ "art/day11.webp",
+ "art/day12.webp"
+,'./','index.html','itinerary.html','prep.html','map.html','changelog.html',
   'libs/leaflet.js','libs/leaflet.css','libs/images/layers.png','libs/images/layers-2x.png',
   'libs/site.css?v='+V,'trip.js?v='+V,'data.js?v='+V];
 const publicURLs = new Set(SHELL.map(path=>new URL(path,self.registration.scope).href));
@@ -83,7 +102,7 @@ self.addEventListener('fetch',event=>{
     })());
     return;
   }
-  if(req.mode==='navigate')url.search='';
+  if(req.mode==='navigate'){url.search='';url.hash='';}
   if(!publicURLs.has(url.href))return;
   event.respondWith((async()=>{
     try{

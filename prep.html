@@ -1,106 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>行前準備 — 福岡・九州 2/1–2/12</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='28'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="trip.js?v=131" as="script">
-<link rel="prefetch" href="itinerary.html">
-<link rel="prefetch" href="map.html">
-<style>
-#pgload{position:fixed;inset:0;z-index:9999;background:#f7f9fb;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;transition:opacity .22s}
-#pgload.done{opacity:0;pointer-events:none}
-#pgload .sp{width:34px;height:34px;border:3px solid #d5dfe8;border-top-color:#1b4f8a;border-radius:50%;animation:pgsp .7s linear infinite}
-#pgload small{color:#77828d;font-size:12px}
-@keyframes pgsp{to{transform:rotate(360deg)}}
-a:active,.toc a:active,.navlinks a:active{transform:scale(.97)}
-</style>
-<style>
-:root{
-  --bg:#f7f9fb; --panel:#fff; --ink:#22282e; --muted:#77828d;
-  --accent:#1b4f8a; --accent2:#0e7c6b; --line:#dfe6ec; --chip:#eef3f7;
-  --amber:#8a6d1f; --amberbg:#fdf8e9; --winter:#0f7bbd; --prep:#b07a1f;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg);padding-bottom:60px}
-.topnav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;padding:9px clamp(14px,3vw,28px);background:rgba(247,249,251,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.brand{display:flex;flex-direction:column;min-width:0}
-.brand strong{font-size:15px;line-height:1.25}
-.brand span{color:var(--muted);font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.navlinks{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.navlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--panel);text-decoration:none;font-size:14px;font-weight:700}
-.navlinks a[aria-current="page"]{color:#fff;background:var(--prep);border-color:var(--prep)}
-.wrap{max-width:880px;margin:0 auto;padding:0 14px}
-header.page{padding:22px 0 6px}
-header.page h1{font-size:22px}
-header.page .sub{color:var(--muted);font-size:13px;margin-top:5px;line-height:1.7}
-
-.toc{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;position:sticky;top:58px;z-index:40;background:rgba(247,249,251,.96);backdrop-filter:blur(10px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.toc::-webkit-scrollbar{display:none}
-@media (min-width:761px){.toc{top:59px}}
-.toc a{display:inline-flex;align-items:center;min-height:44px;flex-shrink:0;padding:7px 12px;border-radius:20px;border:1px solid var(--line);background:var(--panel);font-size:12.5px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
-.toc a:hover{border-color:var(--prep)}
-
-section{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:14px 0;padding:16px 20px;scroll-margin-top:124px}
-section h2{font-size:17px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-section h3{font-size:14px;color:var(--accent2);margin:14px 0 5px}
-section p,section li{font-size:13.5px;line-height:1.85}
-section ul{margin-left:20px}
-section li{margin:3px 0}
-.hl{background:var(--amberbg);border-left:3px solid #e0c878;border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0;font-size:13px;line-height:1.8;color:#6b5a1e}
-.hl b{color:#a04b12}
-.hl.red{background:#fdf0ee;border-left-color:#e0a08c;color:#7d3520}
-.hl.red b{color:#b03a1a}
-.hl.blue{background:#eef6fc;border-left-color:#9cc9e8;color:#245b7d}
-.hl.blue b{color:#1b4f8a}
-.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px}
-.tbl th{background:var(--chip);text-align:left;padding:7px 9px;border:1px solid var(--line);white-space:nowrap}
-.tbl td{padding:7px 9px;border:1px solid var(--line);line-height:1.65;vertical-align:top}
-.tbl tr.now td{background:#fff6ec}
-.tblwrap{overflow-x:auto}
-.tag{display:inline-block;font-size:10.5px;color:#fff;background:var(--accent);border-radius:8px;padding:1px 7px;margin-right:5px;white-space:nowrap;vertical-align:1px}
-.tag.now{background:#c0392b}
-.tag.ok{background:#1e8449}
-.tag.g{background:var(--accent2)}
-.tag.o{background:#9a7415}
-.chk{list-style:none;margin-left:0}
-.chk li{padding-left:24px;position:relative}
-.chk li::before{content:"☐";position:absolute;left:2px;color:var(--prep);font-size:15px}
-.phr{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
-.phr td{padding:6px 9px;border:1px solid var(--line);vertical-align:top}
-.phr td:first-child{width:38%;color:var(--muted)}
-.phr td:last-child{font-weight:700}
-a.ext{color:var(--accent);font-weight:700}
-@media (max-width:600px){
-  .topnav{min-height:44px;padding:4px 12px}
-  .brand strong{font-size:13.5px}
-  .navlinks{gap:5px}
-  .navlinks a{min-height:32px;padding:0 8px;font-size:12px;border-radius:7px}
-  .toc{top:47px}
-  section{padding:14px 15px;scroll-margin-top:113px}
-  section p,section li{font-size:13.5px}
-  .phr td:first-child{width:42%}
-}
-</style>
-<link rel="stylesheet" href="libs/site.css?v=131">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#faf6ee">
+<title>行前準備 · 福岡九州旅繪手帳</title>
+<link rel="stylesheet" href="journal.css?v=132">
 </head>
-<body>
-<div id="pgload" role="status" aria-live="polite" aria-atomic="true"><div class="sp"></div><small>載入中…</small></div>
-<nav class="topnav" aria-label="主要導覽">
-  <div class="brand">
-    <strong>Fukuoka Trip</strong>
-    <span class="site-meta" id="siteMeta">2027/2/1–2/12</span>
-  </div>
-  <div class="navlinks">
-    <a href="prep.html" aria-current="page">行前</a>
-    <a href="itinerary.html">行程</a>
-    <a href="map.html">地圖</a>
-  </div>
-</nav>
-<main class="wrap">
-<header class="page">
+<body data-page="prep">
+<div class="j-top"><div class="j-inner">
+<a class="j-brand" href="index.html">福岡・九州旅繪手帳</a><span id="edition">2027/2/1–2/12 · 12 天</span>
+<nav class="j-nav" aria-label="主要導覽"><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>總覽</span></a><a href="prep.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 13 2 2 4-4"/></svg><span>行前</span></a><a href="itinerary.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M6 8.5v7"/><path d="M11 6h9"/><path d="M11 12h9"/><path d="M11 18h6"/></svg><span>行程</span></a><a href="map.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5Z"/><path d="M9 4v13.5"/><path d="M15 6.5V20"/></svg><span>地圖</span></a><a href="guide.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h12.5v16H7a2.5 2.5 0 0 0-2.5 2.5V5.5Z"/><path d="M4.5 18.5A2.5 2.5 0 0 1 7 16h12.5"/></svg><span>手冊</span></a></nav>
+<button type="button" id="j-open" aria-label="全站搜尋"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜尋站點、船班、無豬餐廳…</span><b>搜尋</b></button>
+</div></div>
+<main id="journal"><header class="page">
   <h1>🧳 行前準備</h1>
   <div class="sub">2027/2/1（一）– 2/12（五）｜九州行前清單</div>
 
@@ -114,7 +27,7 @@ a.ext{color:var(--accent);font-weight:700}
   <a href="#htb">🎡 豪斯登堡</a>
   <a href="#dine">🍽 餐廳訂位</a>
   <a href="#luggage">🧳 行李動線</a>
-  <a href="#entry">🪪 入境</a>
+  <a href="#entry">入境</a>
   <a href="#pay">💳 支付・免稅</a>
   <a href="#net">📶 網路・App</a>
   <a href="#pack">🎒 打包</a>
@@ -122,6 +35,7 @@ a.ext{color:var(--accent);font-weight:700}
   <a href="#misc">⚠️ 其他</a>
 </nav>
 
+<div id="progress"></div>
 <section id="timeline">
 <h2>⏱ 倒數時間軸（照這個順序做就對了）</h2>
 <div class="tblwrap" tabindex="0">
@@ -260,7 +174,7 @@ a.ext{color:var(--accent);font-weight:700}
 </section>
 
 <section id="entry">
-<h2>🪪 入境與證件</h2>
+<h2>入境與證件</h2>
 <h3>Visit Japan Web</h3>
 <p>日本政府的線上入境手續服務，可先登錄<b>入境審查</b>與<b>海關申報</b>，各自產生 QR code，在機場掃描即可。福岡機場有支援。</p>
 <ul>
@@ -420,17 +334,10 @@ a.ext{color:var(--accent);font-weight:700}
 </section>
 
 </main>
-<script src="trip.js?v=131"></script>
-<script>
-if(typeof SITE_VERSION!=="undefined")document.getElementById('siteMeta').textContent=`${SITE_VERSION} · ${SITE_UPDATED_AT}`;
-document.getElementById('pgload').classList.add('done');
-document.addEventListener('click',e=>{
-  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  const a=e.target.closest('a[href$=".html"]');
-  if(a&&!a.target&&a.getAttribute('aria-current')!=='page')document.getElementById('pgload').classList.remove('done');
-});
-window.addEventListener('pageshow',e=>{if(e.persisted)document.getElementById('pgload').classList.add('done');});
-</script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
-</body>
-</html>
+<footer id="j-foot"><a href="changelog.html">更新紀錄</a> · v132 · 2026/12/19</footer>
+<button type="button" class="j-up" aria-label="回到頂端" hidden>↑</button>
+<script src="data.js?v=132"></script>
+<script src="trip.js?v=132"></script>
+<script src="journal-data.js?v=132"></script>
+<script src="journal.js?v=132"></script>
+</body></html>

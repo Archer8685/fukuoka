@@ -22,10 +22,28 @@ jobs:
           set -euo pipefail
           cat > "$RUNNER_TEMP/site.sha256" <<'MANIFEST'
           e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  .nojekyll
-          16558174c7b69f3a84a9c0e7c3ec6bb471e3ceb6531d6d089a5255a37d618343  changelog.html
+          0fc85af024a06a90f33432832d2eed44c756a727484bccf3e9835cdfbe781555  art/art-a-hero.png
+          28365bc33b1ea72f2ab8ca52deb2defc64143ed62f68e9681cbbae08cdf34378  art/art-a-vignette-strip.png
+          cdd78d46d005da21ad198249035bd8315821e9dce47d92e8582b7ba75641ee65  art/day01.webp
+          ab5382d76964a0adf3b782853f17b483e11f0ace860c4d7c04cc866514f83346  art/day02.webp
+          a598bd60785f16c6019200f1a7d07128388f6fffaff5c07f76f68762375431a3  art/day03.webp
+          b1ee7acd07100aff1b439fde55c805235351621dce7ecb5f07d80f00ae893e18  art/day04.webp
+          42a9bd53c8b2864db691e7bad8cf34cf681ddfbeb186dfc49d920c68f4ef4708  art/day05.webp
+          744a0bc751ef68127493a95ae8fa3f730e73bd5a21edf500ee352859fa66faa2  art/day06.webp
+          45abc2c56622883ed89f6620fd524aa62660a47f5d204c0e9820ae85ef90b20e  art/day07.webp
+          b20a2cc328e70abaaeeb33ebcdef9251e32564ddc3f8c9d5d8369d114e4a3fc5  art/day08.webp
+          71b61c1ce81e0a1996314666d85ba997ef8be660533f261d65250b0e9973f20d  art/day09.webp
+          b7de50b0754c6fc74673e78efc6d0982f1d33fa8d8e41efe45dd1d206f6b6210  art/day10.webp
+          6fe034fdf5be114c9af2390b7bd3a8f4643342c05e7a09af83ef322aab88b333  art/day11.webp
+          bf7fa5e744f7859fcc5b701bb545f44c32c14495f783caf45844ac94ead12de0  art/day12.webp
+          5328bfd73d526f5dcc84e8b85bf13778ec5256a845fe1a321d1ad05174394d9a  changelog.html
           7b0f0a2ec6fec400c8ff631a453f64b7674d8f0bfe92c2516fdef4e10ae7aa8f  data.js
-          918bac6356f9032b12414b75e033e6cf3d8590eaf0b5c66388d0ab85bd333b26  index.html
-          d42fd0002809ce9966976905f2b1a240077b5c3cb45bbf5b5692f4477b77761c  itinerary.html
+          50bb8a6da0b2dbfbe7a67a97e3c714838585b849d54ce3640a1d2ddd0837545e  guide.html
+          947eb019d77bb3d6f294df50847ded66eebc64e3f58f25b7536f608c97b2b547  index.html
+          934ab15436bd49f8dcea27f0ccd73a4b065ba3b0779fbd254cac539b9a814e88  itinerary.html
+          5eaabe7849ed1c1b7f19bfd59463aeb1ef34ff7f4d07603535b3c204023fedb6  journal-data.js
+          14c5e6aaa0bceb5b2dabafc63a43d63efaf400cb2104f94edf29149bc3a59d1e  journal.css
+          4d2a0a50c98aed616bef59354ef11d1768ff8af290d55ab5b58df7db1425ca08  journal.js
           066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf  libs/images/layers-2x.png
           1dbbe9d028e292f36fcba8f8b3a28d5e8932754fc2215b9ac69e4cdecf5107c6  libs/images/layers.png
           00179c4c1ee830d3a108412ae0d294f55776cfeb085c60129a39aa6fc4ae2528  libs/images/marker-icon-2x.png
@@ -34,10 +52,10 @@ jobs:
           337bfca5cabd03b39815b2700febe2b3b7edf55921c59cd49f88ecb328212303  libs/leaflet.css
           db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a  libs/leaflet.js
           75e5869e082646bd2efdea1e818fefd4d5a4fe54b2399d8e89886c11aa55171f  libs/site.css
-          fd7dc9c96be011e784e968bf64b77e1ec322c209fbc776a30e58942a5109bc99  map.html
-          db4c818eea6a46371d264c2022127e74716e2b45ab86c4a1f0b0682b4f661fd7  prep.html
-          e935a1cfc370f399c85a8c9b60d63c7f54e981a846f7921217a0001dba52dc9e  sw.js
-          415ec34437495b9bb4714d8d32817ea752daa32b35019c0d009d707fd80613d1  trip.js
+          2a6d0c1526b078daab6ba0f5efc00c9273b12a6ed09c00176ebdec9760c37cd3  map.html
+          2da37b5b8f176d7befb400064e2fc7d91eae89a276701866d113cd62b5523186  prep.html
+          b2e8af40e595b49c848fc89ae0f695676650b953de7a49b4446b25f3623941a3  sw.js
+          d47a4cecb143821690868ff145caf6b8826d8e94a7fba473a878140561fd4344  trip.js
           MANIFEST
           cd "$GITHUB_WORKSPACE"
           manifest="$RUNNER_TEMP/site.sha256"

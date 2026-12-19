@@ -1,15 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fukuoka Trip</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='28'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E">
-<!-- 入口：行程頁自帶導覽列，直接轉址（避免 iframe 雙重載入） -->
-<script>location.replace('itinerary.html');</script>
-<meta http-equiv="refresh" content="0;url=itinerary.html">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#faf6ee">
+<title>總覽 · 福岡九州旅繪手帳</title>
+<link rel="stylesheet" href="journal.css?v=132">
 </head>
-<body>
-<p style="font-family:sans-serif;padding:24px">前往<a href="itinerary.html">行程頁</a>…</p>
-</body>
-</html>
+<body data-page="index">
+<div class="j-top"><div class="j-inner">
+<a class="j-brand" href="index.html">福岡・九州旅繪手帳</a><span id="edition">2027/2/1–2/12 · 12 天</span>
+<nav class="j-nav" aria-label="主要導覽"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>總覽</span></a><a href="prep.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 13 2 2 4-4"/></svg><span>行前</span></a><a href="itinerary.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M6 8.5v7"/><path d="M11 6h9"/><path d="M11 12h9"/><path d="M11 18h6"/></svg><span>行程</span></a><a href="map.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5Z"/><path d="M9 4v13.5"/><path d="M15 6.5V20"/></svg><span>地圖</span></a><a href="guide.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h12.5v16H7a2.5 2.5 0 0 0-2.5 2.5V5.5Z"/><path d="M4.5 18.5A2.5 2.5 0 0 1 7 16h12.5"/></svg><span>手冊</span></a></nav>
+<button type="button" id="j-open" aria-label="全站搜尋"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>搜尋站點、船班、無豬餐廳…</span><b>搜尋</b></button>
+</div></div>
+<main id="journal"><div id="cover"></div><section id="progress"></section><div class="home-grid"><div id="twelve"></div><div><section id="important">
+  <h2>🏯 福岡・九州 12 天行程</h2>
+  <div class="sub">2027/2/1（一）– 2/12（五）｜12 天 11 夜｜換宿 1 次｜由布院 2 晚＋博多 9 晚</div>
+  <div class="flights">
+    <div class="flight">✈️ 抵離時間以個人票券為準</div>
+
+  </div>
+  <div class="keydates">
+    <h2>❄️ 2027 年 2 月的時間鎖定事件</h2>
+    <b>2/3</b> 先寄行李，15:10 櫛田參拜，15:40 到東長寺等 16:00 撒豆。<br>
+    <b>2/4</b> 17:40 確認山麓叫車，未確認就 17:53 下山，確認後才搭 18:13。19:30 田舎庵待訂。<br>
+    <b>2/5</b> 07:35 出發往唐戶市場，17:00 燒咖哩，18:00 看門司港點燈。<br>
+    <b>2/9</b> 豪斯登堡禁帶外食，例外先問。19:30 決定是否搭 20:12 備案，正常 21:25 經早岐、江北回博多。<br>
+    <b>2/11</b> 柳川 10:30 報到搭暖桌船，下船逛雛祭。<br>
+    <b>整個 2 月</b>太宰府梅花、あまおう、下關河豚、柳川こたつ舟、溫泉季
+  </div>
+</section></div></div><aside class="paper"><div class="gtips daytips"><h2>🚄 通用交通・JR 車票・2 月提醒</h2><div class="daytips-b">
+<b>JR：</b>JR Pass 不買，逐段訂九州ネットきっぷ。2/3 ゆふいんの森 Klook 預售已訂，未保證出票，1/3 代購、1/4 查結果。<br>
+<b>2/6</b> Klook 119927 獨享遊船待訂，依憑證集合。自備無豬午餐。<br>
+<b>2/8：</b>前一晚查相島海況與渡船，停航直接去海之中道。<br>
+<b>2/9</b> 回程早岐 21:56、江北 22:53 轉車，23:41 抵博多。<br>
+<b>集合：</b>地圖只標示公共集合區，私人安排另查個人資料。<br>
+<b>2 月天氣：</b>福岡約 4–10°C，由布院山區與皿倉山夜間更冷；高千穗、相島、皿倉山與豪斯登堡請帶防風厚外套。<br>
+<b>回程</b> 16:50 取行李，計程車直達國際線，18:00 前抵達。免稅品先辦海關確認再託運，晚餐在航廈內。
+</div></div></aside></main>
+<footer id="j-foot"><a href="changelog.html">更新紀錄</a> · v132 · 2026/12/19</footer>
+<button type="button" class="j-up" aria-label="回到頂端" hidden>↑</button>
+<script src="data.js?v=132"></script>
+<script src="trip.js?v=132"></script>
+<script src="journal-data.js?v=132"></script>
+<script src="journal.js?v=132"></script>
+</body></html>
