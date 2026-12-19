@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>福岡・九州 12 天 — 景點餐廳地圖</title>
-<link rel="icon" href="favicon.ico?v=136" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=136">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=136">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=136">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=136">
-<link rel="manifest" href="manifest.json?v=136">
-<link rel="preload" href="data.js?v=136" as="script">
-<link rel="preload" href="trip.js?v=136" as="script">
+<link rel="icon" href="favicon.ico?v=137" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=137">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=137">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=137">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=137">
+<link rel="manifest" href="manifest.json?v=137">
+<link rel="preload" href="data.js?v=137" as="script">
+<link rel="preload" href="trip.js?v=137" as="script">
 <link rel="prefetch" href="itinerary.html">
 <link rel="prefetch" href="prep.html">
 <link rel="stylesheet" href="libs/leaflet.css">
@@ -246,8 +246,8 @@ body.mode-place .card .dishes{display:none}
   #mobileDayBar .chip.on{background:var(--accent);color:#fff}
 }
 </style>
-<link rel="stylesheet" href="libs/site.css?v=136">
-<link rel="stylesheet" href="journal.css?v=136">
+<link rel="stylesheet" href="libs/site.css?v=137">
+<link rel="stylesheet" href="journal.css?v=137">
 </head>
 <body data-page="map">
 <div id="pgload" role="status" aria-live="polite" aria-atomic="true"><div class="sp"></div><small>地圖載入中…</small></div>
@@ -327,7 +327,7 @@ body[data-page=map] #offline-state:not(.problem){position:fixed;top:55px;left:50
 <script>
 (()=>{
  const panel=document.getElementById('offline-state'),button=panel.querySelector('button');
- const sw=navigator.serviceWorker,release='v136-r2';
+ const sw=navigator.serviceWorker,release='v137-r3';
  let broken=false,seq=0;
  function display(text,action){
    panel.querySelector('span').textContent=text;
@@ -384,8 +384,8 @@ body[data-page=map] #offline-state:not(.problem){position:fixed;top:55px;left:50
 })();
 </script>
 <!-- offline:end -->
-<script src="data.js?v=136"></script>
-<script src="trip.js?v=136"></script>
+<script src="data.js?v=137"></script>
+<script src="trip.js?v=137"></script>
 <script>
 // 分類設定：顏色＋圖示
 const CATS={
@@ -421,6 +421,8 @@ function zhName(p){return p.name_zh||p.name;}
 function jaName(p){const ja=p.name_ja||p.name;return ja&&_normFull(ja)!==_normFull(zhName(p))?ja:"";}
 
 const motion=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Reserve the offline status above desktop popup headings.
+L.Popup.mergeOptions({autoPanPaddingTopLeft:L.point(5,58)});
 const map=L.map('map',{zoomControl:true,zoomAnimation:motion,fadeAnimation:motion,markerZoomAnimation:motion}).setView(REGIONS[0].center,REGIONS[0].zoom);
 // 國土地理院圖磚：官方、免金鑰、日本境內細節最好；座標為 WGS-84，與資料一致（無中國那種偏移問題）
 const GSI_PALE='https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png';
@@ -607,11 +609,11 @@ function hideMobileDetail(){
   selectedPin?.getElement()?.focus({preventScroll:true});
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideMobileDetail();});
-function showMobileDetail(p,lead){
+function showMobileDetail(p,lead,index){
   if(!isMobileUX()||!p)return;
   const d=document.getElementById('mobileDetail');
   if(!d)return;
-  d.innerHTML='<button class="md-close" type="button" aria-label="關閉">✕</button>'+(lead?`<div class="sub" style="font-size:12px;color:var(--muted);margin:2px 34px 6px 0">${lead}</div>`:'')+popupHtml(p);
+  d.innerHTML='<button class="md-close" type="button" aria-label="關閉">✕</button>'+(lead?`<div class="sub" style="font-size:12px;color:var(--muted);margin:2px 34px 6px 0">${lead}</div>`:'')+popupHtml(p,index);
   d.querySelector('.md-close').onclick=hideMobileDetail;
   d.hidden=false;
   d.scrollTop=0;
@@ -699,7 +701,7 @@ function markPin(m){
 }
 function showPin(m){
   markPin(m);
-  if(isMobileUX())showMobileDetail(m.place,m.lead);
+  if(isMobileUX())showMobileDetail(m.place,m.lead,m._stopIdx);
   else{
     m.openPopup();
     const popup=m.getPopup().getElement();
@@ -723,7 +725,7 @@ function attachMobileMarker(mk,p,lead){
   label();mk.on('add',label);
   mk.on('click',()=>{
     markPin(mk);
-    if(isMobileUX()){map.closePopup();showMobileDetail(p,lead);}
+    if(isMobileUX()){map.closePopup();showMobileDetail(p,lead,mk._stopIdx);}
   });
   return mk;
 }
@@ -801,7 +803,7 @@ function _distKm(a,b){const dx=(a.lat-b.lat)*111,dy=(a.lng-b.lng)*93;return Math
 function nearbyOf(p,n,maxKm){
   n=n||4;maxKm=maxKm||0.6;
   if(!p||!p.lat)return[];
-  return PLACES.filter(q=>q.lat&&!/永久歇業|永久閉店/.test(q.notes||"")&&q.city===p.city&&q.name!==p.name&&!['交通','住宿'].includes(q.category))
+  return PLACES.filter(q=>q.lat&&!q.referenceOnly&&!/永久歇業|永久閉店/.test(q.notes||"")&&q.city===p.city&&q.name!==p.name&&!['交通','住宿'].includes(q.category))
     .map(q=>[_distKm(p,q),q]).filter(x=>x[0]<=maxKm).sort((a,b)=>a[0]-b[0]).slice(0,n);
 }
 function nearbyText(p){
@@ -812,7 +814,7 @@ function nearbyText(p){
 }
 function nearbyEats(p){
   if(!p||!p.lat)return"";
-  return PLACES.filter(q=>q.lat&&!/永久歇業|永久閉店/.test(q.notes||"")&&q.city===p.city&&FOOD_CATS.has(q.category)&&q.name!==p.name)
+  return PLACES.filter(q=>q.lat&&!q.referenceOnly&&!/永久歇業|永久閉店/.test(q.notes||"")&&q.city===p.city&&FOOD_CATS.has(q.category)&&q.name!==p.name)
     .map(q=>({q,d:_distKm(p,q)})).filter(x=>x.d<=0.6).sort((a,b)=>a.d-b.d).slice(0,4)
     .map(x=>`${x.q.name} ${Math.max(50,Math.round(x.d*1000/50)*50)}m`).join("、");
 }
@@ -857,18 +859,21 @@ function coordWarn(p){
   if(p.coord_status==="manual")return `<div class="coordwarn">📍 座標為手動填入。</div>`;
   return "";
 }
-function popupHtml(p){
-  const review=(p.review||[]).map(r=>({公:'公告範圍',通:'通常資訊',未:'未確證',衝:'來源有出入'}[r.grade]+' · '+r.visit+' · '+r.caution)).join('<br>');
+function popupHtml(p,index){
+  const day=state.region==='__trip'?state.tripDay:0;
+  const timing=visitLines(p,day,Number.isInteger(index)?index+1:0)
+    .map(line=>'<div class="row visit-slot">'+line+'</div>').join('');
+  const review=datedReviews(p,day).map(r=>((r.scope||{票:'官票區間',公:'公告範圍',通:'通常資訊',未:'未確證',衝:'來源有出入'}[r.grade])+' · '+r.visit+' · '+(r.scope?r.evidence+'。':'')+r.caution+(r.scope?' <a target="_blank" rel="noopener noreferrer" href="'+r.urls[0]+'">查閱來源</a>':''))).join('<br>');
   const dishes=menuFor(p,state.region==="__trip"&&TRIP[state.tripDay-1].stops.some(s=>s.name===p.name&&s.label?.includes("晚餐"))).map(d=>`<span>${d}</span>`).join("");
   return `<div class="pp">
     <h3>${zhName(p)}${closedTag(p)?" "+closedTag(p):""}</h3>
     <div class="sub">${jaName(p)?jaName(p)+"　":""}${p.city}・${p.area||""}${p.cuisine?("・"+p.cuisine):""}${isWinter(p)?"・❄️ 冬季限定":""}</div>
+    ${timing}
     ${p.tabelog?`<div class="row"><b>⭐ 食べログ ${p.tabelog}</b>${p.tabelog_area?`（${p.tabelog_area}${p.tabelog_rank?` 第 ${p.tabelog_rank} 名`:""}）`:""} <a href="https://tabelog.com/rstLst/?sw=${encodeURIComponent(p.name_ja||p.name)}" target="_blank" rel="noopener" style="font-size:10.5px;color:#b45309;font-weight:700;white-space:nowrap">↗ 到食べログ核對</a></div>`:""}
     ${halalLabel(p)?`<div class="row"><b>${halalLabel(p)[0]}</b>${p.halal_cert?`（${p.halal_cert}）`:""}</div>`:""}
     ${p.hours?`<div class="row"><b>🕐 </b>${p.hours}</div>`:""}
     ${p.price?`<div class="row"><b>💰 </b>${p.price}</div>`:""}
     ${p.ticket?`<div class="row"><b>🎫 門票：</b>${p.ticket}</div>`:""}
-    ${p.duration?`<div class="row"><b>⏱ 建議停留：</b>${p.duration}</div>`:""}
     ${dishes?`<div class="row"><b>${p.name==="金賞可樂餅（湯之坪）"?"先確認食材：":FOOD_CATS.has(p.category)?"🍽 菜色參考：":"🎡 看點："}</b><div class="dish-chips">${dishes}</div></div>`:""}
     ${p.reason?`<div class="row"><b>💡 </b>${p.reason}</div>`:""}
     ${p.notes?`<div class="row warn"><b>⚠️ </b>${p.notes}</div>`:""}
@@ -889,7 +894,7 @@ function passesBase(p){
 function matchesSearch(p){
   if(!state.q)return true;
   const q=j2t(state.q.toLowerCase());
-  const hay=j2t([p.name,p.name_zh,p.name_ja,p.city,p.area,p.address,p.cuisine,...(p.review||[]).map(r=>r.caution),p.reason,p.halal===true?'清真 ハラール halal':(p.halal||''),p.tabelog?'食べログ '+p.tabelog:'',...(p.dishes||[]),...(p.activities||[])].join(" ").toLowerCase());
+  const hay=j2t([p.name,p.name_zh,p.name_ja,p.city,p.area,p.address,p.cuisine,...visitLines(p),...(p.review||[]).map(r=>[r.visit,r.evidence,r.caution].join(' ')),p.reason,p.halal===true?'清真 ハラール halal':(p.halal||''),p.tabelog?'食べログ '+p.tabelog:'',...(p.dishes||[]),...(p.activities||[])].join(" ").toLowerCase());
   return hay.includes(q);
 }
 function passes(p){return passesBase(p)&&matchesSearch(p);}
@@ -916,6 +921,7 @@ function buildList(items){
     const badgeCfg=iconFor(p.category,p);
     const label=(CATS[p.category]||{label:p.category}).label;
     card.innerHTML=`<div class="top"><span class="badge" style="background:${badgeCfg.color}">${badgeCfg.emoji} ${label}</span><h3>${zhName(p)}</h3>${closedTag(p)}${p.tabelog?`<span class="tabelog-tag">⭐${p.tabelog}</span>`:""}${halalLabel(p)?`<span class="halal-tag ${halalLabel(p)[1]}">${halalLabel(p)[0]}</span>`:""}${isWinter(p)?`<span class="winter-tag">❄️</span>`:""}</div>
+      ${visitLines(p).map(line=>'<div class="meta visit-slot">'+line+'</div>').join('')}
       ${jaName(p)?`<div class="ja">${jaName(p)}</div>`:""}
       <div class="meta">${p.area||""}${p.cuisine?"｜"+p.cuisine:""}${p.hours?"｜"+p.hours:""}${p.price?"｜"+p.price:""}${p.ticket?"｜門票 "+p.ticket:""}</div>
       ${(p.dishes||p.activities)?`<div class="dishes">${(p.dishes||p.activities).slice(0,4).join("、")}</div>`:""}`;
@@ -1115,14 +1121,14 @@ function renderTrip(keepView){
   activeStops.forEach((s,i)=>{
     if(s.kind==='area')segments.push([]);
     const p=findPlace(s.name);
-    const tmText=s.end?`${s.t}–${s.end}`:s.t;
+    const tmText=s.arrivalOnly?s.t+' 到站':s.end?`${s.t}–${s.end}`:s.t;
     if(p&&p.lat&&p.lng){
       pts.push([p.lat,p.lng]);
-      segments.at(-1).push([p.lat,p.lng]);
+      if(!s.referenceOnly)segments.at(-1).push([p.lat,p.lng]);
       const lead=`${tmText}｜${s.label||''}`;
       const mk=L.marker([p.lat,p.lng],{icon:numIcon(i+1,s.kind),zIndexOffset:1000+i})
         .addTo(map)
-        .bindPopup(`<div class="pp"><div class="sub" style="margin-bottom:4px">${lead}</div>`+popupHtml(p).replace('<div class="pp">',''),{maxWidth:Math.min(300,window.innerWidth-90)});
+        .bindPopup(`<div class="pp"><div class="sub" style="margin-bottom:4px">${lead}</div>`+popupHtml(p,i).replace('<div class="pp">',''),{maxWidth:Math.min(300,window.innerWidth-90)});
       attachMobileMarker(mk,p,lead);
       mk._pid=p._id;mk._stopIdx=i;markers.push(mk);
     }
@@ -1416,7 +1422,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted)document.getElementById('p
   };
 })();
 </script>
-<script src="journal-data.js?v=136"></script>
-<script src="journal.js?v=136"></script>
+<script src="journal-data.js?v=137"></script>
+<script src="journal.js?v=137"></script>
 </body>
 </html>

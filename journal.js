@@ -17,7 +17,12 @@ const art=d=>J.art.includes(d)?`art/day${String(d).padStart(2,'0')}.webp`:'';
 const strip='<img class="strip" width="967" height="295" src="art/art-a-vignette-strip.png" alt="">';
 const ribbon=(title)=>`<div class="ribbon">${strip}<div>${title}</div></div>`;
 const topics=['jr','luggage','entry','pay','halal','dine','htb','net','contact','misc'];
-const idFor=(id,i)=>`${id}-item-${i+1}`;
+// Preserve the stored checkmarks and links of all pre-existing timeline rows.
+const extraDates=new Map([['1/15','review-0115'],['2/2','review-0202']]);
+function idFor(id,i){
+ if(id!=='timeline')return id+'-item-'+(i+1);
+ return extraDates.get(J.timeline[i]?.[0])||'timeline-item-'+J.timeline.slice(0,i+1).filter(([d])=>!extraDates.has(d)).length;
+}
 const bookKey=['JR','ゆふいん号','ゆふいんの森','多牛','田舎庵','Klook','今半','相島','魚蔵','豪斯登堡','teamLab','極味','柳川','むさし','河太郎'];
 const books=J.book.map(([name])=>bookKey.find(k=>name.includes(k))||name);
 const hlink=(url,txt)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(txt)}</a>`;
@@ -30,7 +35,7 @@ const matches=[
 function webLinks(s,p){
  const urls=new Map();
  for(const [re,k,t] of matches)if(re.test(s)&&J.links[k])urls.set(J.links[k],t||'官網資訊');
- for(const r of [p?.website,p?.verification,p?.source,...(p?.sources||[])]){
+ for(const r of [p?.website,p?.verification,p?.source,...(p?.sources||[]),...(p?.review||[]).flatMap(r=>r.scope?r.urls:[])]){
    const u=typeof r==='string'?r:r?.url;
    if(/^https?:\/\/[^\s]+$/.test(u)&&!urls.has(u))urls.set(u,'資料來源 '+(urls.size+1));
  }
@@ -56,8 +61,8 @@ function lookup(name){
   }
   return best;
 }
-function placeMapURL(p){return 'map.html?q='+encodeURIComponent(p.name.trim());}
-function placeMapLink(p,label){return `<a href="${placeMapURL(p)}" target="_blank" rel="noopener">${label||p.name}</a>`;}
+function placeMapURL(p,day=0,stop=0){return 'map.html?q='+encodeURIComponent(p.name.trim())+(day?'&day='+day:'')+(day&&stop?'&stop='+stop:'');}
+function placeMapLink(p,label,day){return `<a href="${placeMapURL(p,day)}" target="_blank" rel="noopener">${label||p.name}</a>`;}
 // 現場導航用：有 Google Maps URI 就直連，否則拿日文名＋地址／區域搜尋，避免同名分店錯配
 function gmapURL(p){
   if(!p)return"";
@@ -70,19 +75,19 @@ const FOOD_CATS=new Set(["餐飲"]);
 
 function nearbyEats(p,listed){
   if(!p||!p.lat)return"";
-  const pick=PLACES.filter(q=>q.lat&&!/永久歇業|永久閉店/.test(q.notes||"")&&q.city===p.city&&FOOD_CATS.has(q.category)&&q.name!==p.name)
+  const pick=PLACES.filter(q=>q.lat&&!q.referenceOnly&&!/永久歇業|永久閉店/.test(q.notes||"")&&q.city===p.city&&FOOD_CATS.has(q.category)&&q.name!==p.name)
     .map(q=>({q,d:_distKm(p,q)})).filter(x=>x.d<=0.6).sort((a,b)=>a.d-b.d).slice(0,4);
   for(const x of pick)listed.add(x.q.name);
   return pick.map(x=>`${placeMapLink(x.q)} ${Math.max(50,Math.round(x.d*1000/50)*50)}m`).join('、');
 }
 function nearbyText(p,listed){
   if(!p||!p.lat)return"";
-  return PLACES.filter(q=>q.lat&&!/永久歇業|永久閉店/.test(q.notes||"")&&q.city===p.city&&q.name!==p.name&&!['交通','住宿'].includes(q.category))
+  return PLACES.filter(q=>q.lat&&!q.referenceOnly&&!/永久歇業|永久閉店/.test(q.notes||"")&&q.city===p.city&&q.name!==p.name&&!['交通','住宿'].includes(q.category))
     .map(q=>[_distKm(p,q),q]).filter(x=>x[0]<=0.6).sort((a,b)=>a[0]-b[0]).slice(0,4)
     .filter(([,q])=>!listed.has(q.name))
     .map(x=>`${placeMapLink(x[1])} ${Math.max(50,Math.round(x[0]*1000/50)*50)}m`).join("、");
 }
-function altHTML(stop){
+function altHTML(stop,day){
   // 備選只採行程明列的地點，距離不能判斷餐別、營業時間或飲食限制。
   const names=[...(stop.alt||[]),...(stop.excluded||[])];
   if(!names.length)return"";
@@ -91,7 +96,7 @@ function altHTML(stop){
     const q=PLACES.find(p=>p.name===nm);if(!q)return null;
     const d=(main&&main.lat&&q.lat)?_distKm(main,q):null;
     const dist=d!=null?` ${Math.max(50,Math.round(d*1000/50)*50)}m`:'';
-    return `${stop.excluded?.includes(nm)?"⛔ 週二休，不適用（僅查閱）":""}${placeMapLink(q)}${dist}${foodWarning(q)}`;
+    return `${stop.excluded?.includes(nm)?"⛔ 週二休，不適用（僅查閱）":""}${placeMapLink(q,null,day)}${dist}${foodWarning(q)}`;
   }).filter(Boolean);
   if(!items.length)return"";
   return `<div class="alt">🔁 備選：${items.join('、')}</div>`;
@@ -115,7 +120,7 @@ function cover(day,home=false){
  <div><h1>${name}</h1>${home?`<a href="itinerary.html">翻開行程 →</a>`:`<a href="map.html?day=${d}">${day.stops.length} 站 · 在地圖查看 →</a>`}</div></div>`;
 }
 const tasks=()=>{
- const deadlines={'儘早確認':0,'2027/1/1（五）':1,'2027/1/3–1/4':3,'1/10–1/13':10,'出發前 1–2 週':18,'出發前 3 天':29};
+ const deadlines={'儘早確認':0,'2027/1/1（五）':1,'2027/1/3–1/4':3,'1/10–1/13':10,'出發前 1–2 週':18,'出發前 3 天':29,'1/15':15,'2/2':33};
  const rows=J.timeline.map(([date,title,body],i)=>({id:idFor('timeline',i),title,date,body,initial:date.includes('✅'),due:deadlines[date]??-1}));
  J.book.forEach(([title,date,body],i)=>rows.push({id:idFor('book',i),title,date,body,initial:/已訂|已確認/.test(title+body)&&!/未保證|待訂/.test(body),due:60+i}));
  J.packing.forEach((title,i)=>rows.push({id:'pack-check-'+(i+1),title,date:'打包',initial:false,due:100+i}));
@@ -125,7 +130,7 @@ const todo=tasks();
 const done=t=>read('done.'+t.id,t.initial)===true;
 function soon(t){
  const now=new Date(), today=Date.parse(now.toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'})+'T00:00:00+08:00');
- return !done(t)&&t.due<=31&&(t.due===0||Date.UTC(2027,0,t.due)-28800000<=today+7*86400000);
+ return !done(t)&&t.due<=33&&(t.due===0||Date.UTC(2027,0,t.due)-28800000<=today+7*86400000);
 }
 function progress(){
  const box=$('#progress');if(!box)return;
@@ -214,12 +219,11 @@ function readingEntry(day,{id,p,name,entries}){
       if(p.winter)facts.push(['w','❄️ 冬季限定／2 月亮點']);
       if(p.ticket)facts.push(['','🎫 '+p.ticket]);
       if(p.price)facts.push(['','💰 '+p.price]);
-      if(p.duration)facts.push(['','⏱ '+p.duration]);
     }
     const moreBits=name.endsWith('住宿區')?['住宿區不標位置，請依個人訂房資料前往。']:[];
     if(p){
-      for(const r of p.review||[]){
-        const grade={公:'公告範圍',通:'通常資訊',未:'未確證',衝:'來源有出入'}[r.grade];
+      for(const r of datedReviews(p,day.d)){
+        const grade=r.scope||{票:'官票區間',公:'公告範圍',通:'通常資訊',未:'未確證',衝:'來源有出入'}[r.grade];
         moreBits.push(grade+' · '+r.visit+' · '+r.evidence+'。'+r.caution);
       }
       if(p.hours&&!p.review)moreBits.push(`🕐 ${p.hours}`);
@@ -240,7 +244,7 @@ function readingEntry(day,{id,p,name,entries}){
 
 
  const ja=p?.name_ja&&_normFull(p.name_ja)!==_normFull(name)?p.name_ja:'';
- const bits=[[ja,p?.city,p?.area].filter(Boolean).join('／'),p?.reason?'💡 '+p.reason:'',facts.map(f=>f[1]).join('　'),...moreBits];
+ const bits=[...(p?visitLines(p,day.d,0,true).map(esc):[]),[ja,p?.city,p?.area].filter(Boolean).join('／'),p?.reason?'💡 '+p.reason:'',facts.map(f=>f[1]).join('　'),...moreBits];
  const meal=p?.tabelog?hlink('https://tabelog.com/rstLst/?sw='+encodeURIComponent(p.name_ja||p.name),'食べログ'):'';
  const goBack=entries.map(({s,i})=>`<a href="#stop-${day.d}-${i+1}">返回第 ${i+1} 站 · ${s.t}</a>`).join('');
  return `<article class="reading-entry" id="${id}"><h3>${name}</h3>
@@ -267,11 +271,11 @@ function station(s,i,day,mode){
  const area=s.kind==='area';
  const nav=area?'':hlink(gmapURL(p||{name:s.name}),'導航');
  const direct=mode==='detail'?`<a href="#${entry.id}">延伸閱讀</a>${reservation(s)}${webLinks(s.name,p)}`:`<a href="#${id}">詳細</a>`;
- const detail=mode==='detail'?`<div class="note">${s.note||''}</div>${visitInfo(p,day,s)}${altHTML(s)}`:'';
+ const detail=mode==='detail'?`<div class="note">${s.note||''}</div>${visitInfo(p,day,s)}${altHTML(s,day.d)}`:'';
  return `<article id="${id}" data-reading="${entry.id}" class="journey kind-${s.kind}"><div class="station ${/⚠|🔴|待訂|待購|停航/.test(s.note)?'warn':''}">
  <div class="stop-top"><time>${tm}</time><span class="lbl">${s.label||k.t}</span></div>
- <h3>${area?s.name:`<a href="map.html?q=${encodeURIComponent((p?.name||s.name).trim())}">${s.name}</a>`}</h3>${detail}
- <div class="actions station-nav">${area?'住宿區不提供定位':`<a href="map.html?q=${encodeURIComponent(s.name.trim())}">地圖</a>`}${nav}${direct}</div></div>
+ <h3>${area?s.name:`<a href="${placeMapURL(p,day.d,i+1)}">${s.name}</a>`}</h3>${detail}
+ <div class="actions station-nav">${area?'住宿區不提供定位':`<a href="${placeMapURL(p,day.d,i+1)}">地圖</a>`}${nav}${direct}</div></div>
  ${s.go&&mode!=='brief'?`<div class="leg"><b>↓ 下一段交通</b> <span>${s.go}</span></div>`:''}</article>`;
 }
 const reminder=[
@@ -451,6 +455,11 @@ function search(){
  const input=$('input',dialog),output=$('#matches'),status=$('[role=status]',dialog);
  const clean=s=>_normFull(String(s).normalize('NFKC')).replace(/[\p{P}\p{Z}\s]/gu,'');
  const index=[];
+ let indexedDay=-1;
+ function contextDay(){
+   if(page==='itinerary')return state.day;
+   return page==='map'?Number(new URLSearchParams(location.search).get('day'))||0:0;
+ }
  const add=(type,title,text,href,alias='')=>{
    const body=plain(text);
    index.push({type,title,body,href,key:clean(title+' '+body+' '+alias)});
@@ -459,7 +468,7 @@ function search(){
    for(const day of TRIP)add('每日',`D${day.d} · ${day.date} ${day.city}`,day.title+' · '+reminder[day.d],'itinerary.html#day-'+day.d);
    for(const {day,stop:s,id} of knownStops){
      const p=lookup(s.name);
-     add('行程',`D${day.d} · ${s.t} ${s.name}`,[s.label,s.note,s.go,visitInfo(p,day,s),altHTML(s)].filter(Boolean).join(' · '),'itinerary.html#'+id,[p?.name_ja,p?.name_zh].join(' '));
+     add('行程',`D${day.d} · ${s.t} ${s.name}`,[visitSlots(s.name,day.d).find(x=>x.day===day.d&&x.stop===day.stops.indexOf(s)+1)?.text,s.label,s.note,s.go,visitInfo(p,day,s),altHTML(s,day.d)].filter(Boolean).join(' · '),'itinerary.html#'+id,[p?.name_ja,p?.name_zh].join(' '));
    }
    for(const day of TRIP){
      for(const entry of dailyPlaces[day.d-1]){
@@ -491,7 +500,18 @@ function search(){
    add('行程','通用交通提醒',J.tips,'itinerary.html#tips');
    if(J.flights)add('總覽','住宿與航班',J.flights,'index.html#flights');
    add('公告','更新紀錄',J.log,'changelog.html');
-   for(const p of PLACES)add('地圖',p.name,[p.name_ja,p.name_zh,p.area,p.reason,p.notes,p.hours,...(p.review||[]).map(r=>r.caution),p.address,p.cuisine,...(p.dishes||[]),...(p.activities||[])].filter(Boolean).join(' · '),placeMapURL(p));
+   for(const p of PLACES){
+     const rows=visitSlots(p.name,indexedDay);
+     const details=[p.name_ja,p.name_zh,p.area,p.reason,p.notes,p.hours,p.address,p.cuisine,...(p.dishes||[]),...(p.activities||[])];
+     if(!rows.length){
+       add('地圖',p.name,[...visitLines(p),...details,...(p.review||[]).map(r=>[r.visit,r.evidence,r.caution].join(' '))].filter(Boolean).join(' · '),placeMapURL(p));
+     }
+     for(const x of rows){
+       const reviews=(p.review||[]).filter(r=>r.visit.startsWith('2027-02-'+String(x.day).padStart(2,'0')));
+       const body=[x.text,p.duration?'一般參考（停留時間） '+p.duration:'',...details,...reviews.map(r=>[r.visit,r.evidence,r.caution].join(' '))];
+       add('地圖','D'+x.day+' · '+p.name,body.filter(Boolean).join(' · '),placeMapURL(p,x.day,x.stop));
+     }
+   }
  }
  function show(){
    const term=input.value.trim();output.replaceChildren();
@@ -508,13 +528,14 @@ function search(){
    for(const [type,items] of groups){
      const section=document.createElement('section');
      section.innerHTML=`<h2>${type} · ${items.length}</h2>`;
-     items.sort((a,b)=>Number(clean(b.title).includes(clean(term)))-Number(clean(a.title).includes(clean(term))));
+     const rank=item=>indexedDay&&item.title.startsWith('D'+indexedDay+' · ')?0:1;
+     items.sort((a,b)=>rank(a)-rank(b)||Number(clean(b.title).includes(clean(term)))-Number(clean(a.title).includes(clean(term))));
      let n=0;
      function more(){
        for(const i of items.slice(n,n+5)){
          const a=document.createElement('a');a.href=i.href;
-         const off=Math.max(0,i.body.toLowerCase().indexOf(term.toLowerCase())-16);
-         a.innerHTML=`<b>${esc(i.title)}</b><span>${off?'…':''}${esc(i.body.slice(off,off+69))}${i.body.length>off+69?'…':''}</span>`;
+         const off=/^D\d+ · /.test(i.title)?0:Math.max(0,i.body.toLowerCase().indexOf(term.toLowerCase())-16);
+         a.innerHTML=`<b>${esc(i.title)}</b><span>${off?'…':''}${esc(i.body.slice(off,off+110))}${i.body.length>off+110?'…':''}</span>`;
          a.onclick=()=>{
            dialog.close();
            if(a.pathname===location.pathname&&a.hash){
@@ -533,7 +554,7 @@ function search(){
      more();output.append(section);
    }
  }
- $('#j-open').onclick=()=>{if(!index.length)build();dialog.showModal();input.focus();input.select();show()};
+ $('#j-open').onclick=()=>{if(indexedDay!==contextDay()){indexedDay=contextDay();index.length=0;build()}dialog.showModal();input.focus();input.select();show()};
  $('.finder-head button',dialog).onclick=()=>dialog.close();
  input.oninput=show;
  $$('.quick button',dialog).forEach(b=>b.onclick=()=>{input.value=b.textContent;show();input.focus()});
