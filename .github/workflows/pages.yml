@@ -37,21 +37,21 @@ jobs:
           b7de50b0754c6fc74673e78efc6d0982f1d33fa8d8e41efe45dd1d206f6b6210  art/day10.webp
           6fe034fdf5be114c9af2390b7bd3a8f4643342c05e7a09af83ef322aab88b333  art/day11.webp
           bf7fa5e744f7859fcc5b701bb545f44c32c14495f783caf45844ac94ead12de0  art/day12.webp
-          4e2a68b351e7c4ffc7d24b43b1a42c356f2f316768b53455e809b435db34551c  changelog.html
-          6b3c5cbc4850cd5f5c6c06c9f36480f2e6e10f1137a6a0f6480b4429189d7542  data.js
+          d746ee84a28c2b7064ea4674cb63eb70a9e85c8739573b54944b0180a9429c16  changelog.html
+          6830ff163bd33ac46aa7d3749f8e624090f30cdb53c27537fd1175be90308381  data.js
           16264ff90ae1a306bef1a73de7ec8d692a74b35148c4709f7b9bfa6bf5cebc50  favicon-16x16.png
           47aceaecbfb73e7515213e5798b11e70a59882d58e643a8a804f47edddfb3a5f  favicon-32x32.png
           59f34c9372489f6560db12a29ead89f9cea2e813ead1244b4c9c578136b1b020  favicon-48x48.png
           1842f030c62882428c9d75fea71733a5dcc2f4bbf6e36c61c5a2f8ca7f06e7ba  favicon.ico
-          34aa63138b0ccc20827a9efcdd425b026aec5edc32472d7d53852e7406b934e5  guide.html
+          54c6a0a24268115aedb202beeaa015de6fbfed917cc07b6ae8b20a60222c6dbd  guide.html
           e4b0460ab5f201c65af2bf01eaf41585fd7ca5e9594569e76ee944078a44c34a  icon-192.png
           312a1a78766bbfccef42b4dae81ea9b27eae271b9dbcb4231b61adde8770e9e5  icon-512.png
           0df67eb32669d6d8b574e78f41577a46a1397ba513f2763cc2a12baa6536418d  icon-maskable-512.png
-          6c18f1112d86aa5b871cee59578adb0cd71c1954835b11c47d84240fdd4724f5  index.html
-          7559ad11fd747e18c673c816ec620296090d33cb1d11ce05b4c9c0495b9f7541  itinerary.html
-          ac3f5af910b155f8f5a7f83f7b7c14f44d2c452538ac6ccdc04d26d6e3fb2bd2  journal-data.js
+          fa9e76eb9dac3cab6c4fe050dd4c830cc42cb555b172d88dacbba9c21858db81  index.html
+          e817e4ce8624b7bd8cb4f7cb4500c1ee4f1d40636cc21186c064ed660bbcc774  itinerary.html
+          7d0c978dcaef0aed9df947dca80d46d985bef4ee16756f65b03127664eb4572c  journal-data.js
           14c5e6aaa0bceb5b2dabafc63a43d63efaf400cb2104f94edf29149bc3a59d1e  journal.css
-          1cb2af6bdbaaa79cd75e242b77d22c69c9cf71cacc01897f59ec96052d7765e4  journal.js
+          b618f35f0afa98977df9b9bcc91a3dd293c44056ae6999bd2b28860419f96269  journal.js
           066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf  libs/images/layers-2x.png
           1dbbe9d028e292f36fcba8f8b3a28d5e8932754fc2215b9ac69e4cdecf5107c6  libs/images/layers.png
           00179c4c1ee830d3a108412ae0d294f55776cfeb085c60129a39aa6fc4ae2528  libs/images/marker-icon-2x.png
@@ -60,11 +60,11 @@ jobs:
           337bfca5cabd03b39815b2700febe2b3b7edf55921c59cd49f88ecb328212303  libs/leaflet.css
           db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a  libs/leaflet.js
           75e5869e082646bd2efdea1e818fefd4d5a4fe54b2399d8e89886c11aa55171f  libs/site.css
-          cf724398f3835a07e45df5ba898575d3a820d844068cab984c120373883eb84c  manifest.json
-          a3c262b5714a03d36af0716c3e5c45a87297aed372cd8a280ff93f2062616974  map.html
-          b64748ce1d913fe52f4f4c43be344e39995311f88a9e2eff43c5c27b3ed18c87  prep.html
-          b365c54f5b81907d1f9c15cc4f0a0600634fb2e57efae89b2a139d11ba247c52  sw.js
-          47694e45ccd1bc0af601c99cd6513cd61245fa1b214858b32c12a7fc55450edf  trip.js
+          d0a17a1dc6da99b18c7ef910576e82a28854b0c7f101090fb74412f068274cf1  manifest.json
+          53906d572b2269b44eacd2ddac0c81f380705285cdf5340c456ced6b3892c699  map.html
+          6bdb078cc461c173c803bd0c0a52eb3437478852b727cec4fd2d645e7daa9160  prep.html
+          2a07d288bc72e7523475e456ddb7274e38082e5b78032d2dfb4ebd4a4b1baff7  sw.js
+          80d9c2fee793a8be471dd1f2d6d45391e921d89e2aae3b85e8966c4c2f1b9609  trip.js
           MANIFEST
           cd "$GITHUB_WORKSPACE"
           manifest="$RUNNER_TEMP/site.sha256"

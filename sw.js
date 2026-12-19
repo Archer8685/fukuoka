@@ -1,5 +1,5 @@
 // Only public shell assets and GSI tiles. Never persist query strings or location.
-const APP_BASE = 'fukuoka-app-v134';
+const APP_BASE = 'fukuoka-app-v135';
 // Bump for shell-only changes. Asset URLs still use the site version.
 const SHELL_REVISION = 2;
 const APP_CACHE = APP_BASE+'-r'+SHELL_REVISION;
@@ -40,30 +40,30 @@ const INTEGRITY = {
   "art/day10.webp": "sha256-t95QsHVMb8dGc+eO/G0JgvHTP6jY5B7+Rd0dIG9rYhA=",
   "art/day11.webp": "sha256-b+A0/fW+EUya8jkLe9Oo9GQzQsBeegmvg+8yKquIszM=",
   "art/day12.webp": "sha256-v3+l50T3hZ/MW3AbtUX0TDLBRJX3g8r0WESslOrRLeA=",
-  "changelog.html": "sha256-Tipos1HnxP/H0ktDsaQsNW8vMWdotTRV6Am0Nds0VRw=",
-  "data.js": "sha256-azxcvEhQzV9cbAbJ82SA8ubhDxE3pqD2SAtEKRiddUI=",
+  "changelog.html": "sha256-10buhKKMK3Bk6kZ0y2PrcKnoXIc5VztUlEsBgKlCnBY=",
+  "data.js": "sha256-aDD/FjvTOsRqp9N0n45iQJDzDNtTwnU3/RF1vpAwg4E=",
   "favicon-16x16.png": "sha256-FiZP+Qrhowa+8ac95+yNaSp0s1FIxHCfe5v6a/XOvFA=",
   "favicon-32x32.png": "sha256-R6zq7L+3PnUVIT5XmLEecKWYgtWOZDqKgE9H7d37Ol8=",
   "favicon-48x48.png": "sha256-WfNMk3JIn2Vg2xKinq2J+c6i6BPq0SRLTJxXgTaxsCA=",
   "favicon.ico": "sha256-GELwMMYogkKMnXX+pxczpdzC9Lv242xhxaL4yn8G57o=",
-  "guide.html": "sha256-NKpjE4sMzCCCep783UJbAmrsXtwyRy19U4UudAa5NOU=",
+  "guide.html": "sha256-VMagokJoEVrtsgK+6qAV3m+/7ZF8wHtq6LIKYCIsbb0=",
   "icon-192.png": "sha256-5LBGCrXyAcZa8r8B6vQVhf18pelZRWnnbulEB4pEw0o=",
   "icon-512.png": "sha256-MSoaeHZrv8zvQrTa6B6psn6uJxudvLQjG2Gt3odw6eU=",
   "icon-maskable-512.png": "sha256-DfZ+syZp1ti1dOePQVd6RqE5e6UT8nY8wqErqmU2QY0=",
-  "index.html": "sha256-bBjxES2GqluHHO5ZV4rbDNccGVSDWxHEfYQkD91HJPU=",
-  "itinerary.html": "sha256-dVmtEf10fhjGc8gW7GIClgkNM8sdEc4FtMnASVufdUE=",
-  "journal-data.js": "sha256-rD9a+RCxVfj1p/g/e3wU9E0sRSU4rGzNwE0m1uP7K9I=",
+  "index.html": "sha256-+p52652sPKtsT+BQ3UyDDMQstVWxctiNrLupwhhY24E=",
+  "itinerary.html": "sha256-6BfkzoYkt72MtPfLRQDB7k8dQGNswhGGwGTtZgu8x3Q=",
+  "journal-data.js": "sha256-fQyXjcrvCu2d+UfcqA1G2YW+9O4WdW9lsDEnZk60Vyw=",
   "journal.css": "sha256-FMXmqqC861stq6/GOkPWPvr0AMshBPlO3ykUm8OlnR4=",
-  "journal.js": "sha256-HLKva9uqp5zXXiQrd9IsacnPccrMAYl/WeyWBS13ZeQ=",
+  "journal.js": "sha256-thjzXwr6mJd9+bm8yRo90pPEQFauaZm9KyiGBBn5Ymk=",
   "libs/images/layers-2x.png": "sha256-Bm2sqFDY/77wB68AsG6sABVyje4nnFHzy2xxbffELt8=",
   "libs/images/layers.png": "sha256-Hbvp0CjikvNvy6j4s6KNXokydU/CIVuaxp5M3s9RB8Y=",
   "libs/leaflet.css": "sha256-M3v8pcq9A7OYFbJwD+vis7ft9VkhxZzUn4jssyghIwM=",
   "libs/leaflet.js": "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=",
   "libs/site.css": "sha256-deWGnggmRr0u/eoegY/v1NWk/lSyOZ2OiYhsEapVFx8=",
-  "manifest.json": "sha256-z3JDmPODWgfkXfW6iYV106gg2EQGjKuYTBIDc4g+uEw=",
-  "map.html": "sha256-o8JitXFKA9Nq8HFsPlxFqHKXrtNyzYooD/k/IGJhaXQ=",
-  "prep.html": "sha256-tkdIzh2RP+UvT0xDvjROOZlTEfiKni7/Q8XCez7RjIc=",
-  "trip.js": "sha256-R2lORczRvAr2Acmc1lE81hJF+hshSFizLBKn/FVFDt8="
+  "manifest.json": "sha256-0KF6HcbambGMfvkQV26CoohUsMfxAQkPt0QS8GgnTPE=",
+  "map.html": "sha256-U5BtVysiabROrNLdrAyB84BwUoXN9TQMRWztaziSxpk=",
+  "prep.html": "sha256-a9sHjMRhwXPIA70MClLrNDdHiFK3J87E/S1kXn2qkWA=",
+  "trip.js": "sha256-gNnC/ueTqL5HHdHy1tRTkekh2J4qrjuF6JZsTC8blgk="
 };
 function asset(url){
   const name=url.slice(scope.length).split('?')[0]||'index.html';

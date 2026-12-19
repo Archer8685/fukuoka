@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>福岡・九州 12 天 — 景點餐廳地圖</title>
-<link rel="icon" href="favicon.ico?v=134" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=134">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=134">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=134">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=134">
-<link rel="manifest" href="manifest.json?v=134">
-<link rel="preload" href="data.js?v=134" as="script">
-<link rel="preload" href="trip.js?v=134" as="script">
+<link rel="icon" href="favicon.ico?v=135" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=135">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=135">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=135">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=135">
+<link rel="manifest" href="manifest.json?v=135">
+<link rel="preload" href="data.js?v=135" as="script">
+<link rel="preload" href="trip.js?v=135" as="script">
 <link rel="prefetch" href="itinerary.html">
 <link rel="prefetch" href="prep.html">
 <link rel="stylesheet" href="libs/leaflet.css">
@@ -246,8 +246,8 @@ body.mode-place .card .dishes{display:none}
   #mobileDayBar .chip.on{background:var(--accent);color:#fff}
 }
 </style>
-<link rel="stylesheet" href="libs/site.css?v=134">
-<link rel="stylesheet" href="journal.css?v=134">
+<link rel="stylesheet" href="libs/site.css?v=135">
+<link rel="stylesheet" href="journal.css?v=135">
 </head>
 <body data-page="map">
 <div id="pgload" role="status" aria-live="polite" aria-atomic="true"><div class="sp"></div><small>地圖載入中…</small></div>
@@ -311,8 +311,8 @@ body.mode-place .card .dishes{display:none}
 </div>
 <div id="mobileDetail" role="region" aria-label="地點詳情" hidden></div>
 
-<script src="data.js?v=134"></script>
-<script src="trip.js?v=134"></script>
+<script src="data.js?v=135"></script>
+<script src="trip.js?v=135"></script>
 <script>
 // 分類設定：顏色＋圖示
 const CATS={
@@ -747,6 +747,13 @@ function altHTML(stop){
 }
 const NEARBY_CATS=new Set(["景點","祭典","動漫","溫泉","購物","住宿"]);
 // 現場導航用：Google Places 有 CID 就直連 CID；沒有才用店名＋地址搜尋，避免同名店或分店錯配。
+function visitInfo(p,day,s){
+ const v=p?.verification?.visits?.find(item=>item.date===day.date&&item.time===s.t);
+ if(!v)return '';
+ const rows=[['公告',v.announced||'未列當日公告'],['通常',v.usual||'依公告'],['待核',v.pending]];
+ const fact=rows.map(([k,val])=>`<div><b>${k}</b>　${val}</div>`).join('');
+ return `<details class="visit-hours"><summary>時段與當日確認事項</summary>${fact}</details>`;
+}
 function gmapLink(p){
   const url=p.google_maps_uri || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([p.name_ja||p.name,p.address||p.area||p.city].filter(Boolean).join(' '))}`;
   return `<div class="row"><a href="${url}" target="_blank" rel="noopener" style="color:#1b4f8a;font-weight:700">🧭 在 Google Maps 開啟</a></div>`;
@@ -1039,6 +1046,7 @@ function renderTrip(keepView){
     const alt=(s.kind==='meal'||s.alt)?altHTML(s):'';
     card.innerHTML=`<div class="top"><span class="badge" style="background:${KIND_COLOR[s.kind]||'#555'}">${i+1}</span><span class="trip-time">${s.t}${s.end?'<br><small style="font-weight:700;opacity:.75">–'+s.end+'</small>':''}</span><div style="min-width:0;flex:1"><h3>${s.name}</h3><div class="trip-label">${s.label||""}${p&&!p.lat?'｜⚠️ 無座標，地圖上不顯示':''}</div></div></div>
       ${brief?`<div class="trip-brief">${brief}</div>`:""}
+      ${visitInfo(p,day,s)}
       ${p?gmapLink(p):''}
       ${(alt||eats||nb)?`<details class="trip-details"><summary>備選與附近地點</summary><div class="trip-full">${alt?`<div class="meta" style="margin-top:6px;color:#a04b12">${alt}</div>`:''}${eats?`<div class="meta" style="margin-top:6px;color:#0e7c6b">🍽 附近餐飲（未核對無豬與營業時段）：${eats}</div>`:''}${nb?`<div class="meta" style="margin-top:6px">🧭 附近：${nb}</div>`:''}</div></details>`:''}
       ${(s.go&&i<activeStops.length-1)?`<div class="trip-leg">↓ ${s.go}</div>`:""}`;
@@ -1316,7 +1324,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted)document.getElementById('p
   };
 })();
 </script>
-<script src="journal-data.js?v=134"></script>
-<script src="journal.js?v=134"></script>
+<script src="journal-data.js?v=135"></script>
+<script src="journal.js?v=135"></script>
 </body>
 </html>

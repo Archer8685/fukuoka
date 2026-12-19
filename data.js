@@ -63,16 +63,35 @@ const PLACES = [
   ],
   "reason": "從關門人行隧道門司側出口步行可達。",
   "address": "福岡県北九州市門司区門司3492番地",
-  "hours": "授與所 09:30–17:00。境內參拜時間查不到，出發前自行確認。",
+  "hours": "授與所 09:30–17:00，境內參拜時段查不到，出發前自行確認。",
   "lat": 33.960644,
   "lng": 130.962311,
   "coord_status": "manual",
   "verification": {
-   "url": "https://www.mekarijinja.com/jyuyohin/",
-   "checked": "2026-12-18",
-   "schedule_scope": "參拜"
+   "url": "https://www.mekarijinja.com/gifts",
+   "checked": "2026-12-19",
+   "schedule_scope": "參拜",
+   "visits": [
+    {
+     "date": "2/5",
+     "time": "13:00",
+     "announced": "",
+     "usual": "授與所 09:30–17:00",
+     "pending": "境內參拜與臨時管制"
+    }
+   ]
   },
-  "notes": ""
+  "notes": "13:15 叫車或步行約 25 分到門司港站。",
+  "sources": [
+   {
+    "url": "https://www.mekarijinja.com/gifts",
+    "checked": "2026-12-19"
+   },
+   {
+    "url": "https://www.mekarijinja.com/faq",
+    "checked": "2026-12-19"
+   }
+  ]
  },
  {
   "name": "小倉城",
@@ -160,7 +179,7 @@ const PLACES = [
    "洞海灣與關門海峽全景"
   ],
   "reason": "標高 622 m，「新日本三大夜景」之一。纜車 6 分＋斜行電梯 3 分直達展望台，完全不用爬山。",
-  "notes": "先查風勢與檢修。17:40 確認山麓叫車，有車就搭 18:13 斜行車接 18:20 纜車，否則 17:53 下山搭接駁。",
+  "notes": "先查風勢與檢修。16:45 接駁，到山麓後購票僅 5 分。錯過 17:00 纜車就取消上山，優先晚餐。17:45 候車，17:53 斜行車接 18:00 纜車，18:06 到山麓，18:15 接駁至 18:25 八幡。僅在 17:40 前確認 18:26 山麓計程車往八幡，才可看夕陽後搭 18:13 斜行車接 18:20 纜車。18:55 接駁趕不上晚餐。",
   "price": "纜車與斜行車成人來回套票 ¥1,230",
   "duration": "90 分（含上下山）",
   "coord_status": "overpass",
@@ -170,15 +189,23 @@ const PLACES = [
   "sources": [
    {
     "url": "https://www.sarakurayama-cablecar.co.jp/timetable/",
-    "checked": "2026-12-16"
+    "checked": "2026-12-19"
    },
    {
     "url": "https://www.sarakurayama-cablecar.co.jp/shuttlebus/",
-    "checked": "2026-12-16"
+    "checked": "2026-12-19"
    },
    {
     "url": "https://www.sarakurayama-cablecar.co.jp/fare/",
     "checked": "2026-12-16"
+   },
+   {
+    "url": "https://www.jrkyushu-timetable.jp/cgi-bin/sp/sp-tt_dep.cgi/2835100/",
+    "checked": "2026-12-19"
+   },
+   {
+    "url": "https://www.jrkyushu-timetable.jp/cgi-bin/sp/sp-tt_dep.cgi/2815502/",
+    "checked": "2026-12-19"
    }
   ]
  },
@@ -275,7 +302,7 @@ const PLACES = [
    "復原的大正時代候車室"
   ],
   "reason": "列為重要文化財的歷史車站，站前就是門司港復古區。",
-  "notes": "站前就是門司港復古區，各景點步行都在 10 分內。",
+  "notes": "下午看站房外觀與大鐘，晚間乘車再看月台。站前即復古區。",
   "price": "免費",
   "duration": "30 分",
   "coord_status": "overpass",
@@ -289,14 +316,27 @@ const PLACES = [
    {
     "url": "https://kunishitei.bunka.go.jp/heritage/detail/102/3789",
     "checked": "2026-12-16"
+   },
+   {
+    "url": "https://www.jrkyushu.co.jp/railway/station/1191912_1601.html",
+    "checked": "2026-12-19"
    }
   ],
   "verification": {
    "url": "https://www.jrkyushu.co.jp/railway/station/1191912_1601.html",
-   "checked": "2026-12-18",
-   "schedule_scope": "車站"
+   "checked": "2026-12-19",
+   "schedule_scope": "車站",
+   "visits": [
+    {
+     "date": "2/5",
+     "time": "13:45",
+     "announced": "",
+     "usual": "綠色窗口 07:30–19:00",
+     "pending": "站前管制與晚間乘車月台"
+    }
+   ]
   },
-  "hours": "站房參觀與乘車、售票分開。參觀時段查不到，出發前自行確認。"
+  "hours": "綠色窗口 07:30–19:00，站房外觀無售票時段。"
  },
  {
   "name": "關門海峽人行海底隧道",
@@ -520,8 +560,17 @@ const PLACES = [
   "name": "天安河原",
   "verification": {
    "url": "https://takachiho-kanko.info/news/248/",
-   "checked": "2026-12-18",
-   "schedule_scope": "步道參拜"
+   "checked": "2026-12-19",
+   "schedule_scope": "步道參拜",
+   "visits": [
+    {
+     "date": "2/6",
+     "time": "隨團",
+     "announced": "步道臨時修復",
+     "usual": "天明步行，單程約 10 分",
+     "pending": "當日封閉與路況"
+    }
+   ]
   },
   "name_ja": "天安河原",
   "category": "景點",
@@ -532,12 +581,26 @@ const PLACES = [
    "洞窟與石堆景觀"
   ],
   "reason": "Klook 119927 團內天安河原停留約 1 小時。",
-  "notes": "⚠️ 僅依 Klook 最終憑證與導遊動線造訪；冬季石階及河畔可能濕滑。",
+  "notes": "西本宮步行單程約 10 分，限天明。步道臨時修復，濕滑或封閉就不下切。依最終憑證及導遊安排。",
   "duration": "依團體行程",
   "coord_status": "nominatim",
   "lat": 32.7378698,
   "lng": 131.3532338,
-  "hours": "河畔步道依天候及參拜管制開放，當日時段查不到，出發前自行確認。"
+  "hours": "天明且步道開放時參拜，依現場管制。",
+  "sources": [
+   {
+    "url": "https://takachiho-kanko.info/news/248/",
+    "checked": "2026-12-19"
+   },
+   {
+    "url": "https://takachiho-kanko.info/sightseeing/27/",
+    "checked": "2026-12-19"
+   },
+   {
+    "url": "https://www.klook.com/zh-TW/activity/119927-kyushu-one-day-tour-with-chinese-english-speaking-guide/",
+    "checked": "2026-12-19"
+   }
+  ]
  },
  {
   "name": "高千穗小火車",
@@ -556,23 +619,49 @@ const PLACES = [
   "coord_status": "manual",
   "verification": {
    "url": "https://amaterasu-railway.jp/",
-   "checked": "2026-12-18",
-   "schedule_scope": "冬季班表"
+   "checked": "2026-12-19",
+   "schedule_scope": "冬季班表",
+   "visits": [
+    {
+     "date": "2/6",
+     "time": "隨團",
+     "announced": "2026/12/14–2027/2/28 冬季班表",
+     "usual": "冬季 09:30 開園起售當天各班票，首班 10:20、末班 15:40。週六無團體保位。",
+     "pending": "天候、導遊安排與餘票"
+    }
+   ]
   },
   "sources": [
    {
     "url": "https://amaterasu-railway.jp/",
-    "checked": "2026-12-18"
+    "checked": "2026-12-19"
+   },
+   {
+    "url": "https://amaterasu-railway.jp/attraction",
+    "checked": "2026-12-19"
+   },
+   {
+    "url": "https://www.klook.com/zh-TW/activity/119927-kyushu-one-day-tour-with-chinese-english-speaking-guide/",
+    "checked": "2026-12-19"
    }
   ],
-  "notes": "成人乘車 ¥2,300，先確認週末班次、團費是否含票。"
+  "notes": "成人乘車 ¥2,300。Klook 119927 獨享方案不含小火車，另付。冬季 09:30 開園起售當天各班票，首班 10:20、末班 15:40。週六無團體保位。"
  },
  {
   "name": "高千穗峽",
   "verification": {
-   "url": "https://www.takachiho-kanko.info/boat/detail.php",
-   "checked": "2026-12-18",
-   "schedule_scope": "戶外與船班"
+   "url": "https://takachiho-kanko.info/boat/detail.php",
+   "checked": "2026-12-19",
+   "schedule_scope": "戶外與船班",
+   "visits": [
+    {
+     "date": "2/6",
+     "time": "隨團",
+     "announced": "",
+     "usual": "遊船通常 08:30–17:00，最終受理 16:30，可能提前截止。",
+     "pending": "週六出團、保船、水位、步道冰封"
+    }
+   ]
   },
   "name_ja": "高千穂峡",
   "category": "景點",
@@ -583,12 +672,22 @@ const PLACES = [
    "峽谷景觀"
   ],
   "reason": "Klook 119927 的獨享遊船方案可從水面看高千穗峽。",
-  "notes": "週六出團及保船待確認。出發前查看水位、停航與退費規則。",
+  "notes": "獨享方案未證實保船，查看水位、停航與退費規則。",
   "duration": "依團體行程",
   "coord_status": "nominatim",
   "lat": 32.7017851,
   "lng": 131.300939,
-  "hours": "步道與船班分開，水位影響運行。當日船班查不到，出發前自行確認。"
+  "hours": "遊船通常 08:30–17:00，最終受理 16:30，可能提前截止。步道另看結冰管制。",
+  "sources": [
+   {
+    "url": "https://takachiho-kanko.info/boat/detail.php",
+    "checked": "2026-12-19"
+   },
+   {
+    "url": "https://www.klook.com/zh-TW/activity/119927-kyushu-one-day-tour-with-chinese-english-speaking-guide/",
+    "checked": "2026-12-19"
+   }
+  ]
  },
  {
   "name": "くまモンスクエア（熊本熊部長辦公室）",
@@ -876,12 +975,12 @@ const PLACES = [
    "湖畔星巴克"
   ],
   "reason": "福岡城外濠改成的市民公園，與福岡城跡相連，平地散步看水鳥。",
-  "notes": "地圖標記代表園區，導航搜尋大濠公園站 3 號出口，往湖畔散步。",
+  "notes": "14:10 到大濠公園站，3 號出口沿郵局西側往南走約 7 分。圖釘與導航是湖畔東北側步行估點，非車站出口、官方門址、園區中心、車道或日本庭園。5 號出口直往舞鶴公園。",
   "price": "免費（日本庭園 ¥250）",
   "duration": "1 小時",
-  "coord_status": "google",
-  "lat": 33.589824,
-  "lng": 130.375132,
+  "coord_status": "estimated",
+  "lat": 33.5892,
+  "lng": 130.37742,
   "sources": [
    {
     "url": "https://ohoriteien.jp/",
@@ -889,10 +988,31 @@ const PLACES = [
    },
    {
     "url": "https://subway.city.fukuoka.lg.jp/eki/stations/oohori_sisetu.php",
-    "checked": "2026-12-18"
+    "checked": "2026-12-19"
+   },
+   {
+    "url": "https://maps.gsi.go.jp/#18/33.58920/130.37742/",
+    "checked": "2026-12-19"
+   },
+   {
+    "url": "https://www.ohorikouen.jp/map/",
+    "checked": "2026-12-19"
+   },
+   {
+    "url": "https://www.ohorikouen.jp/access/",
+    "checked": "2026-12-19"
    }
   ],
-  "google_maps_uri": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E6%BF%A0%E5%85%AC%E5%9C%92%E9%A7%85%203%E7%95%AA%E5%87%BA%E5%8F%A3%20%E7%A6%8F%E5%B2%A1%E5%B8%82"
+  "google_maps_uri": "https://www.google.com/maps/dir/?api=1&destination=33.58920,130.37742&travelmode=walking",
+  "walking_target": {
+   "role": "湖畔東北側步行估點",
+   "checked": "2026-12-19",
+   "url": "https://maps.gsi.go.jp/#18/33.58920/130.37742/",
+   "park_reference": [
+    33.589824,
+    130.375132
+   ]
+  }
  },
  {
   "name": "太宰府天滿宮",
@@ -1109,17 +1229,36 @@ const PLACES = [
    "北原白秋生家"
   ],
   "reason": "柳川川下り的下船處一帶，江戶以來的水鄉聚落，白牆倉庫與水路夾道，御花與若松屋都在這條街上。",
-  "notes": "沿街散步，想入店請先查當日公告。",
+  "notes": "2/11 雛祭首日，沿水岸走 20 分，擁擠就直去御花。水上遊行 3/22。",
   "duration": "30–45 分",
   "lat": 33.158134,
   "lng": 130.396542,
   "coord_status": "google",
   "verification": {
-   "url": "https://www.yanagawa-net.com/spots/2164/",
-   "checked": "2026-12-18",
-   "schedule_scope": "街區"
+   "url": "https://www.yanagawa-net.com/news_event_list/6706/",
+   "checked": "2026-12-19",
+   "schedule_scope": "街區",
+   "visits": [
+    {
+     "date": "2/11",
+     "time": "13:45",
+     "announced": "雛祭首日，水上遊行 3/22",
+     "usual": "街區無統一營業時間",
+     "pending": "人潮、個店與通行"
+    }
+   ]
   },
-  "hours": "街區與觀光案內所時段不同。各店營業日查不到，出發前自行確認。"
+  "hours": "街區無統一時段，個店另查。",
+  "sources": [
+   {
+    "url": "https://www.yanagawa-net.com/news_event_list/6706/",
+    "checked": "2026-12-19"
+   },
+   {
+    "url": "https://www.yanagawa-net.com/spots/2164/",
+    "checked": "2026-12-19"
+   }
+  ]
  },
  {
   "name": "海之中道海濱公園",
@@ -1151,9 +1290,18 @@ const PLACES = [
  {
   "name": "相島",
   "verification": {
-   "url": "https://www.town.shingu.fukuoka.jp/kanko_bunka/kanko/3/2302.html",
-   "checked": "2026-12-18",
-   "schedule_scope": "離島"
+   "url": "https://www.town.shingu.fukuoka.jp/kurashi/doro_kotsuu/2/2/3257.html",
+   "checked": "2026-12-19",
+   "schedule_scope": "離島",
+   "visits": [
+    {
+     "date": "2/8",
+     "time": "09:37",
+     "announced": "",
+     "usual": "冬季 09:20 新宮港 → 09:37 相島，13:50 相島 → 14:07 新宮港，末班 17:00。",
+     "pending": "往返運航、海況及各店營業"
+    }
+   ]
   },
   "name_ja": "相島",
   "category": "景點",
@@ -1167,7 +1315,7 @@ const PLACES = [
    "積石塚群"
   ],
   "reason": "福岡近郊貓之島；採 09:20 去、13:50 回的保守冬季方案，保留下午博多行程。",
-  "notes": "週一餐飲可能臨時休店，需自備無豬肉午餐與飲水；冬季風浪可能停航，不等 17:00 末班。",
+  "notes": "週一餐飲可能臨時休店，需自備無豬肉午餐與飲水；冬季風浪可能停航，不等 17:00 末班。新宮町即時頁若受限，向船方確認。往返未明就不上島，改去海之中道。",
   "duration": "4 小時",
   "coord_status": "nominatim",
   "lat": 33.7610167,
@@ -1176,7 +1324,7 @@ const PLACES = [
   "sources": [
    {
     "url": "https://www.town.shingu.fukuoka.jp/kurashi/doro_kotsuu/2/2/3257.html",
-    "checked": "2026-12-16"
+    "checked": "2026-12-19"
    },
    {
     "url": "https://www.town.shingu.fukuoka.jp/soshiki/sangyo_shinko/8/1/2/2_1/5961.html",
@@ -1185,9 +1333,13 @@ const PLACES = [
    {
     "url": "https://www.town.shingu.fukuoka.jp/kurashi/doro_kotsuu/2/2/3163.html",
     "checked": "2026-12-16"
+   },
+   {
+    "url": "https://www.town.shingu.fukuoka.jp/kurashi/doro_kotsuu/2/2/9135.html",
+    "checked": "2026-12-19"
    }
   ],
-  "hours": "島上散步無統一店休，2/8 週一先查渡船及海況，各店營業日查不到，出發前自行確認。"
+  "hours": "島上無統一店休。冬季 09:20 新宮港 → 09:37 相島，13:50 相島 → 14:07 新宮港，末班 17:00。"
  },
  {
   "name": "福岡マスジド（福岡清真寺）",
@@ -1560,7 +1712,7 @@ const PLACES = [
   "reason": "2/9 搭 JR 自由行，白天遊荷蘭街景與運河，晚餐後欣賞冬季燈海。",
   "notes": "原則禁帶外食，飲食限制例外先問園方。園內選可確認無豬的餐點，19:30 決定是否立即離園搭 20:12 備案。",
   "ticket": "1DAY 護照 ¥7,600（2026）／JR 套票見下",
-  "hours": "2027/2/9 10:00–21:00，出發前重查當日日曆",
+  "hours": "2/9 園區 10:00–21:00，20:00 最後入園，21:30 前退園。出發前重查當日日曆。",
   "duration": "整天（建議 10:30 入園、待到 20:00 以後）",
   "coord_status": "google",
   "lat": 33.08972,
@@ -1577,6 +1729,10 @@ const PLACES = [
    {
     "url": "https://www.jrkyushu-timetable.jp/jr-k_time/2612/0008/00087001.html?c=28362&d=20&ym=202611",
     "checked": "2026-12-16"
+   },
+   {
+    "url": "https://www.huistenbosch.co.jp/opentime/",
+    "checked": "2026-12-19"
    }
   ]
  },
@@ -1762,7 +1918,7 @@ const PLACES = [
    },
    {
     "url": "https://www.yanagawa-net.com/news_event_list/6706/",
-    "checked": "2026-12-16"
+    "checked": "2026-12-19"
    },
    {
     "url": "https://www.yanagawakk.co.jp/topics/topics.php?is_top=&tid=39",
@@ -1808,24 +1964,37 @@ const PLACES = [
    "冬季限定夜間秀"
   ],
   "reason": "⭐ 這天的主角。號稱日本第一的燈飾，1,300 萬顆 LED；2 月正是冬季檔期。白天的豪斯登堡是荷蘭街景，晚上完全變成另一個地方——只來白天等於只看一半。",
-  "notes": "冬季活動 2026/12/26–2027/2/25。19:30 決定是否提早離場搭 20:12，正常則於 21:00 前走到出口，預留過橋及進站時間。",
+  "notes": "冬季活動 2026/12/26–2027/2/25。19:30 決定是否提早離園搭 20:12。晚案 20:45 到出口，21:00 離園，21:25 經早岐、江北是回博多末接續，非車站末車。",
   "price": "含在 1DAY 護照內",
-  "hours": "日落後依季節點燈，2/9 確切時刻查不到，出發前自行確認。",
+  "hours": "ザ・スターライト・ミリオン至 2/25，日落後點燈。演出時間依公告。",
   "duration": "2–3 小時",
   "sources": [
    {
     "url": "https://www.huistenbosch.co.jp/event/illumination/",
-    "checked": "2026-12-16"
+    "checked": "2026-12-19"
    },
    {
     "url": "https://www.huistenbosch.co.jp/opentime/?wovn=en",
     "checked": "2026-12-16"
+   },
+   {
+    "url": "https://www.huistenbosch.co.jp/opentime/",
+    "checked": "2026-12-19"
    }
   ],
   "verification": {
-   "url": "https://faq.huistenbosch.co.jp/%E3%82%A4%E3%83%AB%E3%83%9F%E3%83%8D%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%AE%E6%99%82%E9%96%93-6971b945ded25b88c499ce49",
-   "checked": "2026-12-18",
-   "schedule_scope": "活動"
+   "url": "https://www.huistenbosch.co.jp/event/illumination/",
+   "checked": "2026-12-19",
+   "schedule_scope": "活動",
+   "visits": [
+    {
+     "date": "2/9",
+     "time": "18:00",
+     "announced": "2/9 園區 10:00–21:00，20:00 最後入園，21:30 前退園。冬季活動至 2/25",
+     "usual": "日落後點燈",
+     "pending": "點燈、演出與列車接續"
+    }
+   ]
   }
  },
  {
@@ -1917,22 +2086,36 @@ const PLACES = [
   "city": "北九州",
   "area": "小倉北區・小倉站",
   "activities": [
-   "星野鐵郎銅像",
-   "站內另有梅德爾像與車掌長椅"
+   "星野鐵郎、梅德爾銅像"
   ],
-  "reason": "小倉是松本零士的故鄉，小倉站內就放著星野鐵郎銅像。免費、就在站內動線上——2/4 在小倉轉車時花 3 分鐘就能收掉，是這趟最省力的一個動漫點。",
-  "notes": "⚠️ 不在 1F，在車站上層（空橋／新幹線口層）的通道上。站內另有「999 車掌長椅」與「梅德爾像」，一起看約 10 分。",
+  "reason": "小倉站新幹線口的松本零士作品，往あるあるCity 順路拍照。",
+  "notes": "北口戶外空橋，拍照約 10 分。シロヤ在穿過車站前買。",
   "price": "免費",
-  "hours": "小倉站新幹線口公共通道，開放時段查不到，出發前自行確認。",
+  "hours": "戶外公共通道，無售票時段，通行依現場管制。",
   "duration": "5–10 分",
   "coord_status": "google",
   "lat": 33.887832,
   "lng": 130.8828591,
   "verification": {
    "url": "https://www.ktqmm.jp/blog/2656",
-   "checked": "2026-12-18",
-   "schedule_scope": "公共藝術"
-  }
+   "checked": "2026-12-19",
+   "schedule_scope": "公共藝術",
+   "visits": [
+    {
+     "date": "2/4",
+     "time": "15:00",
+     "announced": "",
+     "usual": "小倉站北口戶外公共藝術",
+     "pending": "現場通道管制"
+    }
+   ]
+  },
+  "sources": [
+   {
+    "url": "https://www.ktqmm.jp/blog/2656",
+    "checked": "2026-12-19"
+   }
+  ]
  },
  {
   "name": "三麗鷗和諧樂園",
@@ -2600,17 +2783,55 @@ const PLACES = [
    "Floral Village"
   ],
   "reason": "由布院駅到金鱗湖之間的主街，兩側都是小店與小吃，是由布院最熱鬧的一段。",
-  "notes": "沿街散步，想入店請先查當日公告。",
+  "notes": "2/1 短逛，2/2 甜點擇一，14:35 前上車。先查各店臨休。",
   "duration": "1.5 小時",
   "lat": 33.266092,
   "lng": 131.363212,
   "coord_status": "nominatim",
   "verification": {
    "url": "https://yufuin.gr.jp/spot/spot-1277/",
-   "checked": "2026-12-18",
-   "schedule_scope": "街區"
+   "checked": "2026-12-19",
+   "schedule_scope": "街區",
+   "visits": [
+    {
+     "date": "2/1",
+     "time": "14:10",
+     "announced": "",
+     "usual": "花卉村 09:30–17:30",
+     "pending": "當日開店與寄物進度"
+    },
+    {
+     "date": "2/2",
+     "time": "13:00",
+     "announced": "",
+     "usual": "花卉村 09:30–17:30，B-speak 10:00–17:00（不定休），Milch 本店 10:30–17:30。SNOOPY 冬季商店 09:30–17:00，茶屋 10:00–16:30，午餐末單 15:30、咖啡末單 16:00。",
+     "pending": "各店臨休及售完狀況"
+    }
+   ]
   },
-  "hours": "街道各店分別營業，個別營業日查不到，出發前自行確認。"
+  "hours": "街道無統一時段。花卉村 09:30–17:30，B-speak 10:00–17:00（不定休），Milch 本店 10:30–17:30。SNOOPY 冬季商店 09:30–17:00，茶屋 10:00–16:30，午餐末單 15:30、咖啡末單 16:00。",
+  "sources": [
+   {
+    "url": "https://yufuin.gr.jp/spot/spot-1277/",
+    "checked": "2026-12-19"
+   },
+   {
+    "url": "https://floral-village.com/about",
+    "checked": "2026-12-19"
+   },
+   {
+    "url": "https://www.b-speak.net/",
+    "checked": "2026-12-19"
+   },
+   {
+    "url": "https://www.milch-japan.co.jp/shops/",
+    "checked": "2026-12-19"
+   },
+   {
+    "url": "https://www.snoopychaya.jp/",
+    "checked": "2026-12-19"
+   }
+  ]
  },
  {
   "name": "由布院 由布見通り",
@@ -4932,7 +5153,7 @@ const PLACES = [
   "hours": "11:00–20:30（L.O. 20:00；年末年始及春秋連休另行公告）",
   "verification": {
    "url": "https://inakaan.com/pages/shop/",
-   "checked": "2026-12-16",
+   "checked": "2026-12-19",
    "daily_window": [
     "11:00",
     "20:30"
@@ -4950,7 +5171,7 @@ const PLACES = [
    "白燒"
   ],
   "reason": "食べログ 3.70／1,522 則——北九州鰻魚老舖，先蒸後烤的九州式作法，是小倉最容易入手的名店。",
-  "notes": "先確認 19:30 訂位與無豬餐，20:00 最後點餐。",
+  "notes": "田舎庵 19:15 待訂，先問兩人能否預約、醬汁與湯品能否無豬。20:00 末單、20:30 閉店。延誤先聯絡，19:30 仍無座且未獲確認就改無豬輕食。已有預約遵店規。",
   "price": "約 ¥3,000–5,000",
   "duration": "70 分",
   "coord_status": "nominatim",
@@ -4959,7 +5180,7 @@ const PLACES = [
   "sources": [
    {
     "url": "https://inakaan.com/pages/shop/",
-    "checked": "2026-12-16"
+    "checked": "2026-12-19"
    }
   ]
  },
@@ -5067,14 +5288,20 @@ const PLACES = [
   "reason": "由布院最有名的伴手禮，山莊無量塔經營的蛋糕捲，常在中午前售完。",
   "notes": "Pロール 一條 ¥1,620（原味／巧克力）；只能冷藏當天吃，不適合帶回台灣。由布院駅步行約 3 分、無停車場。⚠️ 常在中午前售完，但<b>可以電話預約：取貨日 5 天前起受理，專線 0977-28-2066（只收電話預約）</b>——2/2 要買的話 1/28 起就能打。定休為不定休（一年約 2 次）。",
   "price": "整條約 ¥1,600",
-  "hours": "10:00–17:00",
+  "hours": "10:00–17:00，不定休",
   "duration": "15 分",
   "lat": 33.265644,
   "lng": 131.359873,
   "coord_status": "nominatim",
   "tabelog": "3.63",
   "tabelog_area": "湯布院",
-  "tabelog_rank": 10
+  "tabelog_rank": 10,
+  "sources": [
+   {
+    "url": "https://www.b-speak.net/",
+    "checked": "2026-12-19"
+   }
+  ]
  },
  {
   "name": "CAFE LA RUCHE",
@@ -5125,7 +5352,7 @@ const PLACES = [
    "限定周邊商品"
   ],
   "reason": "⭐ 把史奴比與和風揉在一起的主題茶屋，<b>就在湯之坪街道上</b>（川上 1540-2），距金鱗湖走路幾分鐘。商店（大量由布院限定周邊）與茶屋在同一棟。造型甜點與和風午餐都有。",
-  "notes": "在湯之坪街道時段喝咖啡，16:10 只逛商店。",
+  "notes": "午間街道散步時喝咖啡，14:35 前上車。",
   "price": "約 ¥1,000–2,000",
   "hours": "冬季 12/6–3/5 茶屋 10:00–16:30，午餐最後點餐 15:30、咖啡及外帶 16:00，商店 09:30–17:00",
   "duration": "40–60 分",
@@ -5136,6 +5363,10 @@ const PLACES = [
    {
     "url": "https://www.snoopychaya.jp/page/2/",
     "checked": "2026-12-16"
+   },
+   {
+    "url": "https://www.snoopychaya.jp/",
+    "checked": "2026-12-19"
    }
   ]
  },
@@ -5546,7 +5777,13 @@ const PLACES = [
   "coord_status": "google",
   "tabelog": "3.57",
   "tabelog_area": "湯布院",
-  "tabelog_rank": 16
+  "tabelog_rank": 16,
+  "sources": [
+   {
+    "url": "https://www.milch-japan.co.jp/shops/",
+    "checked": "2026-12-19"
+   }
+  ]
  },
  {
   "name": "茶房 天井棧敷",
@@ -8860,7 +9097,7 @@ const PLACES = [
   "coord_status": "google",
   "dishes": [],
   "reason": "園內安排午餐與晚餐，可先找海鮮料理，點餐時確認湯底、配料和用油。",
-  "notes": "原則禁帶外食，飲食限制例外先問園方。園內選可確認無豬的餐點，19:30 決定是否立即離園搭 20:12 備案。",
+  "notes": "午餐牡蠣為候選。午間先確認晚餐店是否 17:00 開、能否無豬，16:50 先候位。原則禁帶外食，飲食限制例外先問園方。園內選可確認無豬的餐點，19:30 決定是否立即離園搭 20:12 備案。",
   "price": "約 ¥1,500–3,000",
   "duration": "1 小時",
   "sources": [
@@ -8871,14 +9108,38 @@ const PLACES = [
    {
     "url": "https://www.huistenbosch.co.jp/event/tastekyushu/winter/",
     "checked": "2026-12-16"
+   },
+   {
+    "url": "https://www.huistenbosch.co.jp/opentime/",
+    "checked": "2026-12-19"
+   },
+   {
+    "url": "https://www.huistenbosch.co.jp/gourmet/",
+    "checked": "2026-12-19"
    }
   ],
   "verification": {
-   "url": "https://faq.huistenbosch.co.jp/%E6%96%BD%E8%A8%AD%E3%81%AE%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%82%92%E7%9F%A5%E3%82%8A%E3%81%9F%E3%81%84%E3%80%82-698a8252cc36670f47d77f56",
-   "checked": "2026-12-18",
-   "schedule_scope": "分店"
+   "url": "https://www.huistenbosch.co.jp/opentime/",
+   "checked": "2026-12-19",
+   "schedule_scope": "分店",
+   "visits": [
+    {
+     "date": "2/9",
+     "time": "13:00",
+     "announced": "2/9 園區 10:00–21:00，20:00 最後入園，21:30 前退園。",
+     "usual": "各餐廳營業及末單各異",
+     "pending": "店別、供應、末單與無豬"
+    },
+    {
+     "date": "2/9",
+     "time": "16:50",
+     "announced": "2/9 園區 10:00–21:00，20:00 最後入園，21:30 前退園。",
+     "usual": "各餐廳營業及末單各異",
+     "pending": "午間確認 17:00 是否開店、末單與無豬"
+    }
+   ]
   },
-  "hours": "各餐廳分別公布營業與末單。2/9 午晚餐時段查不到，出發前自行確認。"
+  "hours": "2/9 園區 10:00–21:00，20:00 最後入園，21:30 前退園。個店時段與末單查不到，出發前自行確認。"
  },
  {
   "name": "長崎ぶたまん 桃太呂 長崎駅店",
@@ -9531,7 +9792,7 @@ const PLACES = [
    "候船與購票"
   ],
   "reason": "相島渡船的新宮側港口；現行冬季主方案 09:20 去、13:50 自相島回。",
-  "notes": "平日第 1 線 福工大前 08:42 → 渡船場 08:53，回第 2 線 渡船場 14:25 → 福工大前 14:36。出發前重查班表與海況。",
+  "notes": "平日第 1 線 福工大前 08:42 → 渡船場 08:53，回第 2 線 渡船場 14:25 → 福工大前 14:36。出發前重查班表與海況。新宮町即時頁若受限，向船方確認。往返未明就不上島，改去海之中道。",
   "duration": "候船 30 分",
   "coord_status": "osm",
   "lat": 33.7178509,
@@ -9544,6 +9805,14 @@ const PLACES = [
    {
     "url": "https://www.town.shingu.fukuoka.jp/material/files/group/7/daihei1.pdf",
     "checked": "2026-12-18"
+   },
+   {
+    "url": "https://www.town.shingu.fukuoka.jp/kurashi/doro_kotsuu/2/2/3257.html",
+    "checked": "2026-12-19"
+   },
+   {
+    "url": "https://www.town.shingu.fukuoka.jp/kurashi/doro_kotsuu/2/2/9135.html",
+    "checked": "2026-12-19"
    }
   ]
  },

@@ -249,6 +249,13 @@ function readings(day){
  <a href="#day-${day.d}">← 回到當日行程</a><nav class="actions" aria-label="第 ${day.d} 天地點索引">${entries.map(e=>`<a href="#${e.id}">${e.name}</a>`).join('')}</nav>
  ${entries.map(e=>readingEntry(day,e)).join('')}</section>`;
 }
+function visitInfo(p,day,s){
+ const v=p?.verification?.visits?.find(item=>item.date===day.date&&item.time===s.t);
+ if(!v)return '';
+ const rows=[['公告',v.announced||'未列當日公告'],['通常',v.usual||'依公告'],['待核',v.pending]];
+ const fact=rows.map(([k,val])=>`<div><b>${k}</b>　${val}</div>`).join('');
+ return `<details class="visit-hours"><summary>時段與當日確認事項</summary>${fact}</details>`;
+}
 function station(s,i,day,mode){
  const p=lookup(s.name),k=KIND[s.kind]||KIND.spot,id=`stop-${day.d}-${i+1}`;
  const tm=s.end?s.t+'–'+s.end:s.t;
@@ -256,7 +263,7 @@ function station(s,i,day,mode){
  const area=s.kind==='area';
  const nav=area?'':hlink(gmapURL(p||{name:s.name}),'導航');
  const direct=mode==='detail'?`<a href="#${entry.id}">延伸閱讀</a>${reservation(s)}${webLinks(s.name,p)}`:`<a href="#${id}">詳細</a>`;
- const detail=mode==='detail'?`<div class="note">${s.note||''}</div>${altHTML(s)}`:'';
+ const detail=mode==='detail'?`<div class="note">${s.note||''}</div>${visitInfo(p,day,s)}${altHTML(s)}`:'';
  return `<article id="${id}" data-reading="${entry.id}" class="journey kind-${s.kind}"><div class="station ${/⚠|🔴|待訂|待購|停航/.test(s.note)?'warn':''}">
  <div class="stop-top"><time>${tm}</time><span class="lbl">${s.label||k.t}</span></div>
  <h3>${area?s.name:`<a href="map.html?q=${encodeURIComponent((p?.name||s.name).trim())}">${s.name}</a>`}</h3>${detail}
@@ -264,7 +271,7 @@ function station(s,i,day,mode){
  ${s.go&&mode!=='brief'?`<div class="leg"><b>↓ 下一段交通</b> <span>${s.go}</span></div>`:''}</article>`;
 }
 const reminder=[
- '', '行李容量與機場巴士指定席，出發前再確認。','晨霧與天候有關，清晨注意保暖。','確認ゆふいんの森出票結果與博多寄物時間。','皿倉山下山前先確認接駁與叫車。','唐戶市場和門司港的營業與點燈時間，出發前再查。','核對集合點、船班與小火車，準備無豬午餐。','查梅花花況與鋼彈演出公告。','前一晚查海況與新宮町渡船公告，停航改去海之中道。自備無豬午餐、飲水與防風衣。','園內原則禁帶外食，先確認飲食安排和回程轉車。','核對兩館開門時間及指定場次。','確認乘船時間、報到地點與回程方式。','免稅品先完成海關確認，再辦託運。'
+ '', '行李容量與機場巴士指定席，出發前再確認。','晨霧與天候有關，清晨注意保暖。','確認ゆふいんの森出票結果與博多寄物時間。','17:45 候車、17:53 下山、18:15 接駁，田舎庵目標 19:15。','唐戶市場和門司港的營業與點燈時間，出發前再查。','核對憑證、保船及步道，小火車另付，準備無豬午餐。','查梅花花況與鋼彈演出公告。','前一晚查海況與新宮町渡船公告，往返未明或停航改去海之中道。自備無豬午餐、飲水與防風衣。','園內原則禁帶外食，午間確認晚餐，19:30 決定回程，晚案 20:45 到出口。','核對兩館開門時間及指定場次。','確認乘船時間、報到地點與回程方式。','免稅品先完成海關確認，再辦託運。'
 ];
 
 const modeLabels={brief:'精簡',detail:'詳細',transport:'轉乘動線'};
@@ -448,7 +455,7 @@ function search(){
    for(const day of TRIP)add('每日',`D${day.d} · ${day.date} ${day.city}`,day.title+' · '+reminder[day.d],'itinerary.html#day-'+day.d);
    for(const {day,stop:s,id} of knownStops){
      const p=lookup(s.name);
-     add('行程',`D${day.d} · ${s.t} ${s.name}`,[s.label,s.note,s.go,...(s.alt||[])].filter(Boolean).join(' · '),'itinerary.html#'+id,[p?.name_ja,p?.name_zh].join(' '));
+     add('行程',`D${day.d} · ${s.t} ${s.name}`,[s.label,s.note,s.go,visitInfo(p,day,s),...(s.alt||[])].filter(Boolean).join(' · '),'itinerary.html#'+id,[p?.name_ja,p?.name_zh].join(' '));
    }
    for(const day of TRIP){
      for(const entry of dailyPlaces[day.d-1]){
