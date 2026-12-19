@@ -2,15 +2,15 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="favicon.ico?v=135" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=135">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=135">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=135">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=135">
-<link rel="manifest" href="manifest.json?v=135">
+<link rel="icon" href="favicon.ico?v=136" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=136">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=136">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=136">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=136">
+<link rel="manifest" href="manifest.json?v=136">
 <meta name="theme-color" content="#faf6ee">
 <title>更新紀錄 · 福岡九州旅繪手帳</title>
-<link rel="stylesheet" href="journal.css?v=135">
+<link rel="stylesheet" href="journal.css?v=136">
 </head>
 <body data-page="changelog">
 <div class="j-top"><div class="j-inner">
@@ -29,10 +29,83 @@
 <li>地圖整合相鄰圖釘，支援餐飲篩選與手動離線預載。</li>
 <li>補上交通轉乘、末單與無豬飲食提醒。</li></ul></section>
 </main>
-<footer id="j-foot"><a href="changelog.html">更新紀錄</a> · v135 · 2026/12/19</footer>
+<footer id="j-foot"><a href="changelog.html">更新紀錄</a> · v136 · 2026/12/19</footer>
 <button type="button" class="j-up" aria-label="回到頂端" hidden>↑</button>
-<script src="data.js?v=135"></script>
-<script src="trip.js?v=135"></script>
-<script src="journal-data.js?v=135"></script>
-<script src="journal.js?v=135"></script>
+<!-- offline:start -->
+<aside id="offline-state" aria-label="行程離線狀態">
+  <span role="status">檢查離線檔案中…</span>
+  <button type="button" hidden>重試</button>
+</aside>
+<style>
+#offline-state{font:13px/1.5 system-ui;color:#184637;background:#edf7ee;padding:5px 10px;text-align:center}
+#offline-state button{color:inherit;background:white;border:1px solid currentColor;padding:6px 10px;border-radius:6px;cursor:pointer}
+#offline-state.problem{position:fixed;z-index:10001;top:0;left:0;right:0;color:#742900;background:#fff3de}
+body[data-page=map] #offline-state:not(.problem){position:fixed;top:55px;left:50%;transform:translateX(-50%);border-radius:8px;z-index:1050;pointer-events:none;white-space:nowrap}
+@media(min-width:761px){body[data-page=map] #offline-state:not(.problem){top:80px;left:81%}}
+@media(max-width:760px){body[data-page=map].trip-ui #offline-state:not(.problem){top:105px}}
+</style>
+<script>
+(()=>{
+ const panel=document.getElementById('offline-state'),button=panel.querySelector('button');
+ const sw=navigator.serviceWorker,release='v136-r2';
+ let broken=false,seq=0;
+ function display(text,action){
+   panel.querySelector('span').textContent=text;
+   panel.classList.toggle('problem',!!action);
+   button.hidden=!action;
+   if(action)button.textContent=action;
+ }
+ const failure=()=>display('離線檔案尚未備妥，請連網後重試。','重試');
+ button.onclick=()=>{
+   try{sessionStorage.setItem('resumeY',JSON.stringify([location.pathname,location.hash,scrollY]))}catch(_){}
+   location.reload();
+ };
+ window.addEventListener('error',e=>{
+   if(e.target?.tagName==='SCRIPT'||e.target?.rel==='stylesheet'||e.error){
+     broken=true;display('行程載入失敗，請連網後重試。','重試');
+   }
+ },true);
+ async function verify(){
+   if(!sw?.controller)return;
+   const id=++seq,channel=new MessageChannel();
+   const timeout=setTimeout(()=>{if(id===seq)failure()},25000);
+   channel.port1.onmessage=({data:r})=>{
+     clearTimeout(timeout);
+     if(id!==seq)return;
+     if(r.release&&release!==r.release)display('有新版行程，重新載入可繼續閱讀。','更新行程');
+     else if(broken||r.core)failure();
+     else if(r.optional)display('行程可離線，部分插圖或圖示未備妥。','重試');
+     else display('行程可離線 · 底圖需另預載');
+   };
+   sw.controller.postMessage('verify-shell',[channel.port2]);
+ }
+ addEventListener('DOMContentLoaded',async()=>{
+   try{
+     const [path,hash,y]=JSON.parse(sessionStorage.getItem('resumeY')||'[]');
+     if(path===location.pathname&&hash===location.hash){
+       sessionStorage.removeItem('resumeY');
+       requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,y)));
+     }
+   }catch(_){}
+   if(!sw||location.protocol==='file:'){display('此環境不支援離線儲存');return}
+   sw.addEventListener('controllerchange',verify);
+   window.addEventListener('online',verify);
+   window.addEventListener('pageshow',e=>{if(e.persisted)verify()});
+   if(sw.controller)verify();
+   try{
+     const reg=await sw.register('sw.js');
+     const installing=reg.installing;
+     installing?.addEventListener('statechange',()=>{
+       if(installing.state==='redundant'&&!sw.controller)failure();
+     });
+     if(!sw.controller&&!reg.installing&&!reg.active)failure();
+   }catch(_){if(!sw.controller)failure()}
+ });
+})();
+</script>
+<!-- offline:end -->
+<script src="data.js?v=136"></script>
+<script src="trip.js?v=136"></script>
+<script src="journal-data.js?v=136"></script>
+<script src="journal.js?v=136"></script>
 </body></html>

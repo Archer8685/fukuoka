@@ -84,14 +84,14 @@ function nearbyText(p,listed){
 }
 function altHTML(stop){
   // 備選只採行程明列的地點，距離不能判斷餐別、營業時間或飲食限制。
-  const names=Array.isArray(stop.alt)?stop.alt:(stop.alt?[stop.alt]:[]);
+  const names=[...(stop.alt||[]),...(stop.excluded||[])];
   if(!names.length)return"";
   const main=lookup(stop.name);
   const items=names.map(nm=>{
     const q=PLACES.find(p=>p.name===nm);if(!q)return null;
     const d=(main&&main.lat&&q.lat)?_distKm(main,q):null;
     const dist=d!=null?` ${Math.max(50,Math.round(d*1000/50)*50)}m`:'';
-    return `${placeMapLink(q)}${dist}${FOOD_CATS.has(q.category)?"（需確認豬源及交叉接觸）"+(q.name==="金賞可樂餅（湯之坪）"?"⚠️ 肉餡與豬源未確認，先問肉種、豬油、調味料和共用炸油，無法確認就略過。":""):""}`;
+    return `${stop.excluded?.includes(nm)?"⛔ 週二休，不適用（僅查閱）":""}${placeMapLink(q)}${dist}${foodWarning(q)}`;
   }).filter(Boolean);
   if(!items.length)return"";
   return `<div class="alt">🔁 備選：${items.join('、')}</div>`;
@@ -218,8 +218,12 @@ function readingEntry(day,{id,p,name,entries}){
     }
     const moreBits=name.endsWith('住宿區')?['住宿區不標位置，請依個人訂房資料前往。']:[];
     if(p){
-      if(p.hours)moreBits.push(`🕐 ${p.hours}`);
-      if(FOOD_CATS.has(p.category)&&p.dishes&&p.dishes.length)moreBits.push(`🍽 必點：${p.dishes.slice(0,5).join("、")}`);
+      for(const r of p.review||[]){
+        const grade={公:'公告範圍',通:'通常資訊',未:'未確證',衝:'來源有出入'}[r.grade];
+        moreBits.push(grade+' · '+r.visit+' · '+r.evidence+'。'+r.caution);
+      }
+      if(p.hours&&!p.review)moreBits.push(`🕐 ${p.hours}`);
+      if(FOOD_CATS.has(p.category)&&p.dishes&&p.dishes.length)moreBits.push(`🍽 菜色參考：${menuFor(p,entries.some(({s})=>s.label?.includes("晚餐"))).slice(0,5).join("、")}`);
       if(!FOOD_CATS.has(p.category)&&p.activities&&p.activities.length)moreBits.push(`🎡 看點：${p.activities.slice(0,4).join("、")}`);
       if(p.notes)moreBits.push(`⚠️ ${p.notes}`);
       // 先取原來各四筆，再合併兩組重複地點，避免增加未列過的推薦。
@@ -455,7 +459,7 @@ function search(){
    for(const day of TRIP)add('每日',`D${day.d} · ${day.date} ${day.city}`,day.title+' · '+reminder[day.d],'itinerary.html#day-'+day.d);
    for(const {day,stop:s,id} of knownStops){
      const p=lookup(s.name);
-     add('行程',`D${day.d} · ${s.t} ${s.name}`,[s.label,s.note,s.go,visitInfo(p,day,s),...(s.alt||[])].filter(Boolean).join(' · '),'itinerary.html#'+id,[p?.name_ja,p?.name_zh].join(' '));
+     add('行程',`D${day.d} · ${s.t} ${s.name}`,[s.label,s.note,s.go,visitInfo(p,day,s),altHTML(s)].filter(Boolean).join(' · '),'itinerary.html#'+id,[p?.name_ja,p?.name_zh].join(' '));
    }
    for(const day of TRIP){
      for(const entry of dailyPlaces[day.d-1]){
@@ -487,7 +491,7 @@ function search(){
    add('行程','通用交通提醒',J.tips,'itinerary.html#tips');
    if(J.flights)add('總覽','住宿與航班',J.flights,'index.html#flights');
    add('公告','更新紀錄',J.log,'changelog.html');
-   for(const p of PLACES)add('地圖',p.name,[p.name_ja,p.name_zh,p.area,p.reason,p.notes,p.hours,p.address,p.cuisine,...(p.dishes||[]),...(p.activities||[])].filter(Boolean).join(' · '),placeMapURL(p));
+   for(const p of PLACES)add('地圖',p.name,[p.name_ja,p.name_zh,p.area,p.reason,p.notes,p.hours,...(p.review||[]).map(r=>r.caution),p.address,p.cuisine,...(p.dishes||[]),...(p.activities||[])].filter(Boolean).join(' · '),placeMapURL(p));
  }
  function show(){
    const term=input.value.trim();output.replaceChildren();
@@ -563,9 +567,7 @@ function init(){
      if(location.hash)jump(location.hash);
      addEventListener('hashchange',()=>jump(location.hash));
    }
-   if('serviceWorker' in navigator&&location.protocol!=='file:'){
-     navigator.serviceWorker.register('sw.js').catch(()=>$('#j-foot').insertAdjacentHTML('beforeend',' · 暫時無法啟用離線模式'));
-   }
+
  }
 }
 init();

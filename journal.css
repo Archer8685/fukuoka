@@ -356,3 +356,6 @@ body[data-page=map] .leaflet-control-attribution{line-height:1.4}
 @media(max-width:760px){body[data-page=map]{--map-panel-bottom:calc(var(--toolbar-space) + 52px)}}
 @media(min-width:761px){body[data-page=map] .legend{bottom:54px}}
 
+
+body[data-page=map] .leaflet-control-attribution{background:#fff;color:#333}
+body[data-page=map] .leaflet-control-attribution a{color:#245570}

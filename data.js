@@ -111,7 +111,7 @@ const PLACES = [
   "coord_status": "overpass",
   "lat": 33.884495,
   "lng": 130.874167,
-  "hours": "11–3 月 09:00–19:00，18:30 停止入館",
+  "hours": "天守11–3月09:00–19:00末入18:30年中無休。",
   "sources": [
    {
     "url": "https://kokura-castle.jp/schedule/",
@@ -120,6 +120,19 @@ const PLACES = [
    {
     "url": "https://kokura-castle.jp/information/?lang=ja",
     "checked": "2026-12-16"
+   }
+  ],
+  "review": [
+   {
+    "id": "R16",
+    "visit": "2027-02-04四 11:05",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "天守11–3月09:00–19:00末入18:30年中無休",
+    "caution": "11:05可規劃，特別日另核",
+    "urls": [
+     "https://kokura-castle.jp/schedule/"
+    ]
    }
   ]
  },
@@ -146,7 +159,22 @@ const PLACES = [
     "url": "https://kokura-castle.jp/information/?lang=ja",
     "checked": "2026-12-16"
    }
-  ]
+  ],
+  "review": [
+   {
+    "id": "R17",
+    "visit": "2027-02-04四 12:15",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "庭園規約冬季09:00–19:00末入18:30原則無休",
+    "caution": "12:15查庭園當日表，維修可臨休",
+    "urls": [
+     "https://kokura-castle.jp/schedule/",
+     "https://kokura-castle.jp/wp-content/uploads/2025/03/%E5%B0%8F%E5%80%89%E5%9F%8E%E5%BA%AD%E5%9C%92-%E8%B2%B8%E9%96%93%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84.pdf#page=1"
+    ]
+   }
+  ],
+  "hours": "庭園規約冬季09:00–19:00末入18:30原則無休。"
  },
  {
   "name": "海響館（下關市立水族館）",
@@ -207,6 +235,21 @@ const PLACES = [
     "url": "https://www.jrkyushu-timetable.jp/cgi-bin/sp/sp-tt_dep.cgi/2815502/",
     "checked": "2026-12-19"
    }
+  ],
+  "review": [
+   {
+    "id": "R22",
+    "visit": "2027-02-04四 17:15",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "11–3月10:00–20:00上行末班19:20，非假日週二休，日文公告2027/2/15–26檢修",
+    "caution": "2/4週四未落檢修，17:45候車。冬圖17:53斜行→18:00纜車→18:15接駁約10分僅28人，18:13→18:20下山下一接駁18:55，無確定計程車就放棄日落。強風停駛或客滿可失接，檢修年跨語不一採日文主頁",
+    "urls": [
+     "https://www.sarakurayama-cablecar.co.jp/timetable/",
+     "https://www.sarakurayama-cablecar.co.jp/",
+     "https://www.sarakurayama-cablecar.co.jp/shuttlebus/"
+    ]
+   }
   ]
  },
  {
@@ -222,11 +265,24 @@ const PLACES = [
   ],
   "reason": "愛因斯坦夫婦 1922 年訪日時住過的洋館，內部保存完好。",
   "ticket": "約 ¥150（2F）",
-  "hours": "09:00–17:00",
+  "hours": "舊門司三井俱樂部09:00–17:00無休，餐廳不定休。",
   "duration": "30 分",
   "coord_status": "nominatim",
   "lat": 33.945723,
-  "lng": 130.962575
+  "lng": 130.962575,
+  "review": [
+   {
+    "id": "R30",
+    "visit": "2027-02-05五 15:05",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "舊門司三井俱樂部09:00–17:00無休，餐廳不定休",
+    "caution": "15:05先看展，末入待核",
+    "urls": [
+     "https://mojiko-retoro9.jp/spot/former_moji_mitsui_club/"
+    ]
+   }
+  ]
  },
  {
   "name": "角島大橋",
@@ -264,7 +320,22 @@ const PLACES = [
   "duration": "30 分",
   "coord_status": "overpass",
   "lat": 33.959716,
-  "lng": 130.948777
+  "lng": 130.948777,
+  "review": [
+   {
+    "id": "R25",
+    "visit": "2027-02-05五 11:35",
+    "grade": "未",
+    "checked": "2026-12-19",
+    "evidence": "境內時段未核，山口縣列寶物殿09:00–16:30無休",
+    "caution": "11:35只排境內，勿套寶物殿至全境",
+    "urls": [
+     "https://akama-jingu.com/precinct-information/",
+     "https://yamaguchi-tourism.jp/spot/detail_10467.html"
+    ]
+   }
+  ],
+  "hours": "境內時段未核，山口縣列寶物殿09:00–16:30無休。當日完整時段查不到，出發前自行確認。"
  },
  {
   "name": "門司港復古區",
@@ -289,7 +360,33 @@ const PLACES = [
     "url": "https://www.mojiko.info/event/info/illuminationromansai/",
     "checked": "2026-12-16"
    }
-  ]
+  ],
+  "review": [
+   {
+    "id": "R29",
+    "visit": "2027-02-05五 14:05",
+    "grade": "未",
+    "checked": "2026-12-19",
+    "evidence": "街區無單一店時，海峡プラザ零售通常10:00–20:00無休，個店例外",
+    "caution": "14:05可散步，藍翼橋開橋時刻另查",
+    "urls": [
+     "https://www.mojiko.info/",
+     "https://www.kaikyo-plaza.com/facility/"
+    ]
+   },
+   {
+    "id": "R32",
+    "visit": "2027-02-05五 18:00",
+    "grade": "公",
+    "checked": "2026-12-19",
+    "evidence": "浪漫灯彩2026/11/14–2027/5/23，2月18:00–原則24:00",
+    "caution": "18:00看燈，18:20返站，非商店時段",
+    "urls": [
+     "https://www.mojiko.info/illumination/"
+    ]
+   }
+  ],
+  "hours": "街區無單一店時，海峡プラザ零售通常10:00–20:00無休，個店例外。浪漫灯彩2026/11/14–2027/5/23，2月18:00–原則24:00。當日完整時段查不到，出發前自行確認。"
  },
  {
   "name": "門司港站",
@@ -355,7 +452,21 @@ const PLACES = [
   "duration": "40 分（單程走完再折返）",
   "coord_status": "nominatim",
   "lat": 33.963604,
-  "lng": 130.958998
+  "lng": 130.958998,
+  "review": [
+   {
+    "id": "R26",
+    "visit": "2027-02-05五 12:20",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "北九州官旅人道06:00–22:00無休",
+    "caution": "12:20查工程及電梯，非車道時間",
+    "urls": [
+     "https://kitakyushucity.guide/spots/detail/b3c7c147-b002-4a98-90c7-a39b0eafa2e8"
+    ]
+   }
+  ],
+  "hours": "北九州官旅人道06:00–22:00無休。"
  },
  {
   "name": "關門海峽博物館",
@@ -427,7 +538,21 @@ const PLACES = [
   "duration": "20 分",
   "coord_status": "google",
   "lat": 33.263572,
-  "lng": 131.369711
+  "lng": 131.369711,
+  "review": [
+   {
+    "id": "R4",
+    "visit": "2027-02-02二 10:00",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "川上1879，地方官旅08:00–17:00無休",
+    "caution": "10:00境內參拜，堂內開放未核",
+    "urls": [
+     "https://yufuin.gr.jp/spot/spot-1273/"
+    ]
+   }
+  ],
+  "hours": "川上1879，地方官旅08:00–17:00無休。"
  },
  {
   "name": "別府マスジド",
@@ -474,7 +599,21 @@ const PLACES = [
   "duration": "30 分",
   "lat": 33.256858,
   "lng": 131.365493,
-  "coord_status": "nominatim"
+  "coord_status": "nominatim",
+  "review": [
+   {
+    "id": "R5",
+    "visit": "2027-02-02二 10:35",
+    "grade": "未",
+    "checked": "2026-12-19",
+    "evidence": "川上2220，官旅無定休，未列時間",
+    "caution": "10:35只排參拜，不保證授與所或全天",
+    "urls": [
+     "https://yufuin.gr.jp/spot/spot-1274/"
+    ]
+   }
+  ],
+  "hours": "川上2220，官旅無定休，未列時間。當日完整時段查不到，出發前自行確認。"
  },
  {
   "name": "日田 豆田町",
@@ -530,11 +669,24 @@ const PLACES = [
   "reason": "山莊無量塔經營的小美術館，主題是「音樂與美術」，同一區有巧克力專門店與咖啡。氣氛極安靜。",
   "notes": "官網列 10:00–16:30、週三休；由布院駅開車約 10 分（旅館多可安排接送），走路較遠。",
   "ticket": "約 ¥1,000",
-  "hours": "10:00–16:30；週三休（山莊無量塔官網）",
+  "hours": "美術館10:00–16:30週三休。",
   "duration": "1–1.5 小時",
   "coord_status": "google",
   "lat": 33.27573,
-  "lng": 131.36847
+  "lng": 131.36847,
+  "review": [
+   {
+    "id": "R8",
+    "visit": "2027-02-02二 14:55",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "美術館10:00–16:30週三休",
+    "caution": "週二14:55入館，末入未知，勿套咖啡時間",
+    "urls": [
+     "https://sansou-murata.com/facilities/artegio/"
+    ]
+   }
+  ]
  },
  {
   "name": "金鱗湖",
@@ -554,7 +706,34 @@ const PLACES = [
   "price": "免費",
   "duration": "40 分",
   "lat": 33.266664,
-  "lng": 131.369027
+  "lng": 131.369027,
+  "review": [
+   {
+    "id": "R2",
+    "visit": "2027-02-01一 17:20",
+    "grade": "未",
+    "checked": "2026-12-19",
+    "evidence": "湖畔無定休，無公告開閉時刻",
+    "caution": "17:20限戶外散步，勿標全天，天暗即撤",
+    "urls": [
+     "https://yufuin.gr.jp/spot/spot-1268/",
+     "https://www.city.yufu.oita.jp/kankou/kankou-2/kankou_cate1_1/kinrinko"
+    ]
+   },
+   {
+    "id": "R3",
+    "visit": "2027-02-02二 06:50",
+    "grade": "未",
+    "checked": "2026-12-19",
+    "evidence": "湖畔無定休，無公告開閉時刻",
+    "caution": "06:50視結冰及能見度放棄，晨霧不保證",
+    "urls": [
+     "https://yufuin.gr.jp/spot/spot-1268/",
+     "https://www.city.yufu.oita.jp/kankou/kankou-2/kankou_cate1_1/kinrinko"
+    ]
+   }
+  ],
+  "hours": "湖畔無定休，無公告開閉時刻。當日完整時段查不到，出發前自行確認。"
  },
  {
   "name": "天安河原",
@@ -796,6 +975,20 @@ const PLACES = [
     "url": "https://e-zofukuoka.com/teamlabforest/",
     "checked": "2026-12-18"
    }
+  ],
+  "review": [
+   {
+    "id": "R52",
+    "visit": "2027-02-10三 12:30",
+    "grade": "未",
+    "checked": "2026-12-19",
+    "evidence": "E・ZO 5F teamLab Forest，館內亦可能等候",
+    "caution": "2/10分館時段末入未核，12:30待票，勿用大樓11–20或禮品截單",
+    "urls": [
+     "https://e-zofukuoka.com/teamlabforest/",
+     "https://e-zofukuoka.com/schedule/"
+    ]
+   }
   ]
  },
  {
@@ -902,12 +1095,25 @@ const PLACES = [
   ],
   "reason": "日本第四座國立博物館，主題是日本與亞洲的交流史。與天滿宮之間有電扶梯隧道連通，不用爬坡。",
   "notes": "週一休館（遇假日順延）；常設展約 ¥700。",
-  "hours": "09:30–17:00（週一休）",
+  "hours": "週日09:30–17:00末入16:30，週一休遇假順延，年末另休。",
   "ticket": "常設展 ¥700",
   "duration": "1.5–2 小時",
   "coord_status": "nominatim",
   "lat": 33.518219,
-  "lng": 130.538463
+  "lng": 130.538463,
+  "review": [
+   {
+    "id": "R39",
+    "visit": "2027-02-07日 12:45",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "週日09:30–17:00末入16:30，週一休遇假順延，年末另休",
+    "caution": "12:45可排，不套週六夜開，展期與臨休另核",
+    "urls": [
+     "https://www.kyuhaku.jp/visit/visit_top.html"
+    ]
+   }
+  ]
  },
  {
   "name": "住吉神社",
@@ -1012,7 +1218,22 @@ const PLACES = [
     33.589824,
     130.375132
    ]
-  }
+  },
+  "review": [
+   {
+    "id": "R71",
+    "visit": "2027-02-12五 14:10",
+    "grade": "未",
+    "checked": "2026-12-19",
+    "evidence": "大濠池畔官方未核統一開閉，縣旅冬燈18–22",
+    "caution": "14:10限步道，勿把點燈或停車時間當作步道開放時段，核施工",
+    "urls": [
+     "https://www.ohorikouen.jp/",
+     "https://www.crossroadfukuoka.jp/spot/12492"
+    ]
+   }
+  ],
+  "hours": "大濠池畔官方未核統一開閉，縣旅冬燈18–22。當日完整時段查不到，出發前自行確認。"
  },
  {
   "name": "太宰府天滿宮",
@@ -1028,7 +1249,7 @@ const PLACES = [
   ],
   "reason": "學問之神菅原道真的總本宮，也是九州最有名的賞梅地；境內梅花 1 月下旬開、2 月中旬見頃。",
   "notes": "2/7 參拜本殿，梅花依當週花況。參道甜點擇一，保留九博時間。",
-  "hours": "06:30–18:30（季節調整）",
+  "hours": "冬季06:30–18:30，2026/9/19本殿正面恢復參拜。",
   "price": "免費",
   "duration": "1.5 小時",
   "coord_status": "google",
@@ -1042,6 +1263,20 @@ const PLACES = [
    {
     "url": "https://www.dazaifutenmangu.or.jp/archives/1980",
     "checked": "2026-12-16"
+   }
+  ],
+  "review": [
+   {
+    "id": "R36",
+    "visit": "2027-02-07日 09:40",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "冬季06:30–18:30，2026/9/19本殿正面恢復參拜",
+    "caution": "09:40可排，祭典管制、花況當週核",
+    "urls": [
+     "https://www.dazaifutenmangu.or.jp/",
+     "https://www.dazaifutenmangu.or.jp/archives/1980"
+    ]
    }
   ]
  },
@@ -1076,7 +1311,7 @@ const PLACES = [
    "鰻魚料理與住宿"
   ],
   "reason": "柳川藩主立花家的宅邸，松濤園是國家指定名勝，館內可吃鰻魚蒸籠飯。",
-  "hours": "10:00–16:00",
+  "hours": "御花庭園見學10–16，按月休，史料館可換展，大廣間可能包場。",
   "ticket": "約 ¥1,000",
   "duration": "1–1.5 小時",
   "coord_status": "google",
@@ -1084,7 +1319,20 @@ const PLACES = [
   "lng": 130.398272,
   "tabelog": "3.42",
   "tabelog_area": "柳川・大川周辺",
-  "tabelog_rank": 8
+  "tabelog_rank": 8,
+  "review": [
+   {
+    "id": "R61",
+    "visit": "2027-02-11四祝 14:10",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "御花庭園見學10–16，按月休，史料館可換展，大廣間可能包場",
+    "caution": "2/11館別末入待核，14:10抵達時間短，14:45候車優先",
+    "urls": [
+     "https://ohana.co.jp/about/visit/"
+    ]
+   }
+  ]
  },
  {
   "name": "東長寺",
@@ -1099,7 +1347,7 @@ const PLACES = [
   ],
   "reason": "空海在日本開創的第一座密教寺院，木造大佛高 10.8 公尺，在櫛田神社步行圈內。",
   "notes": "16:00 撒豆僅觀禮，依現場管制。大佛殿內禁止攝影。",
-  "hours": "09:00–16:45（官方一般拜觀時間未查到，出發前重驗）",
+  "hours": "令和9年2/3大祭第7回16:00。通常09:00–17:00大佛殿至16:45。",
   "price": "免費（大佛拜觀 ¥50）",
   "duration": "30–40 分",
   "coord_status": "overpass",
@@ -1109,6 +1357,20 @@ const PLACES = [
    {
     "url": "https://www.tochoji.net/",
     "checked": "2026-12-18"
+   }
+  ],
+  "review": [
+   {
+    "id": "R11",
+    "visit": "2027-02-03三 15:40",
+    "grade": "公",
+    "checked": "2026-12-19",
+    "evidence": "令和9年2/3大祭第7回16:00。通常09:00–17:00大佛殿至16:45",
+    "caution": "15:40觀禮視管制，台上名額非觀禮保證",
+    "urls": [
+     "https://www.tochoji.net/",
+     "https://www.crossroadfukuoka.jp/spot/12556"
+    ]
    }
   ]
  },
@@ -1191,9 +1453,9 @@ const PLACES = [
    "水鄉城下町水路"
   ],
   "reason": "暖桌船備有棉被和暖桌，沿柳川水道往御花方向欣賞水鄉街景。",
-  "notes": "2/11 單程船待訂，目標 10:30 在下百町報到，確認航向御花。受理後 30 分內發船，航程約 60 分。回程接駁 11:30–15:00，先確認候車處。2027 水落日期官方未定。",
+  "notes": "2/11 單程船待訂，目標 10:30 在下百町報到，確認航向御花。受理後 30 分內發船，航程約 60 分。回程接駁 11:30–15:00，先確認候車處。2027 水郷柳川観光的水落日期官方未定。",
   "price": "成人單程 ¥2,000",
-  "hours": "單程受理 09:10–15:30",
+  "hours": "水郷柳川観光下百町往御花受理09:10–15:30全年，30分內發約60分，12–2月暖桌雨天另核，回程接駁11:30–15:00約20–30分一班。",
   "duration": "90 分鐘（含候船）",
   "coord_status": "google",
   "lat": 33.166724,
@@ -1214,6 +1476,21 @@ const PLACES = [
    {
     "url": "https://kawakudari.com/couese",
     "checked": "2026-12-16"
+   }
+  ],
+  "review": [
+   {
+    "id": "R57",
+    "visit": "2027-02-11四祝 10:30",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "水郷柳川観光下百町往御花受理09:10–15:30全年，30分內發約60分，12–2月暖桌雨天另核，回程接駁11:30–15:00約20–30分一班",
+    "caution": "2/11祝10:30報到或至12時才下船，先取號。另業者公告2/17 至 2/26水落，本社頁仍2026，先核航線回車，非保班",
+    "urls": [
+     "https://kawakudari.com/couese",
+     "https://kawakudari.com/wp/wp-content/uploads/2023/09/0ef152d0ee50c03a68cd631ff8138c07.pdf#page=1",
+     "https://www.yanagawakk.co.jp/topics/topics.php?is_top=&tid=39"
+    ]
    }
   ]
  },
@@ -1375,7 +1652,22 @@ const PLACES = [
   "duration": "1–1.5 小時",
   "coord_status": "manual",
   "lat": 33.584599,
-  "lng": 130.382678
+  "lng": 130.382678,
+  "review": [
+   {
+    "id": "R72",
+    "visit": "2027-02-12五 15:00",
+    "grade": "未",
+    "checked": "2026-12-19",
+    "evidence": "公園與室內分開，天守台發掘限制原訂2026/5/26至12月底，鴻臚館跡展示館官頁示休",
+    "caution": "2/12重開待核，15時只走開放梅園石垣，16時前撤",
+    "urls": [
+     "https://fukuokajyo.com/",
+     "https://www.midorimachi.jp/maiduru/news/detail/1062"
+    ]
+   }
+  ],
+  "hours": "公園與室內分開，天守台發掘限制原訂2026/5/26至12月底，鴻臚館跡展示館官頁示休。當日完整時段查不到，出發前自行確認。"
  },
  {
   "name": "福岡塔",
@@ -1536,7 +1828,21 @@ const PLACES = [
   ],
   "reason": "園內 80 公尺高的象徵塔，展望室可以俯瞰整個園區——看燈海全景的最佳位置，天黑後上去。",
   "notes": "含在 1DAY 護照內；有電梯不用爬。",
-  "duration": "30 分"
+  "duration": "30 分",
+  "review": [
+   {
+    "id": "R48",
+    "visit": "2027-02-09二 15:00",
+    "grade": "未",
+    "checked": "2026-12-19",
+    "evidence": "ドムトールン官頁僅見近期日表，擁擠可提前停收",
+    "caution": "15:00僅目標，另查停運末收，勿用園區21時",
+    "urls": [
+     "https://www.huistenbosch.co.jp/enjoy/145"
+    ]
+   }
+  ],
+  "hours": "ドムトールン官頁僅見近期日表，擁擠可提前停收。當日完整時段查不到，出發前自行確認。"
  },
  {
   "name": "大浦天主堂",
@@ -1734,6 +2040,19 @@ const PLACES = [
     "url": "https://www.huistenbosch.co.jp/opentime/",
     "checked": "2026-12-19"
    }
+  ],
+  "review": [
+   {
+    "id": "R46",
+    "visit": "2027-02-09二 10:40",
+    "grade": "公",
+    "checked": "2026-12-19",
+    "evidence": "官方2027年2月表2/9園區10:00–21:00，入園含再入截止20:00，退場21:30",
+    "caution": "10:40在範圍，個店、塔、秀另核",
+    "urls": [
+     "https://www.huistenbosch.co.jp/opentime/?wovn=en"
+    ]
+   }
   ]
  },
  {
@@ -1905,7 +2224,7 @@ const PLACES = [
    "水上遊行（3 月）"
   ],
   "reason": "柳川春季祭典，商家與觀光設施展示祈福吊飾。",
-  "notes": "2027/2/11–4/3，水上遊行為 3/22。2/11 下船後看沖端一帶展示，地圖為區域參考點。2027 水落日期官方未定。",
+  "notes": "2027/2/11–4/3，水上遊行為 3/22。2/11 下船後看沖端一帶展示，地圖為區域參考點。2027 水郷柳川観光的水落日期官方未定。",
   "price": "免費（部分設施需門票）",
   "duration": "半天",
   "coord_status": "nominatim",
@@ -1924,7 +2243,22 @@ const PLACES = [
     "url": "https://www.yanagawakk.co.jp/topics/topics.php?is_top=&tid=39",
     "checked": "2026-12-16"
    }
-  ]
+  ],
+  "review": [
+   {
+    "id": "R59",
+    "visit": "2027-02-11四祝 13:25",
+    "grade": "公",
+    "checked": "2026-12-19",
+    "evidence": "第33回2027/2/11–4/3，首日始祭行列，水上遊行3/22",
+    "caution": "13:25只看已開展示，行列時刻未核",
+    "urls": [
+     "https://www.yanagawa-net.com/news_event_list/6706/",
+     "https://ohana.co.jp/news/2027_sagemon/"
+    ]
+   }
+  ],
+  "hours": "第33回2027/2/11–4/3，首日始祭行列，水上遊行3/22。"
  },
  {
   "name": "櫛田神社",
@@ -1940,12 +2274,26 @@ const PLACES = [
   ],
   "reason": "博多總鎮守。節分期間可看大お多福面。",
   "notes": "2/3 約 15:10 參拜，15:25 前往東長寺。2027 午後撒豆場次查不到，出發前自行確認。",
-  "hours": "04:00–22:00（本殿 09:00–17:00）",
+  "hours": "縣官旅開門04:00–22:00社務09:00–17:00無休。博多座公告2/3約10時撒豆。",
   "price": "免費",
   "duration": "40–60 分",
   "coord_status": "nominatim",
   "lat": 33.59307,
-  "lng": 130.410684
+  "lng": 130.410684,
+  "review": [
+   {
+    "id": "R10",
+    "visit": "2027-02-03三 15:10",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "縣官旅開門04:00–22:00社務09:00–17:00無休。博多座公告2/3約10時撒豆",
+    "caution": "15:10無午後場證據，只參拜，人多直往東長寺",
+    "urls": [
+     "https://www.crossroadfukuoka.jp/spot/12510",
+     "https://www.hakataza.co.jp/files/files/2027_2%E6%9C%88%E8%B1%86%E3%81%BE%E3%81%8D%E3%83%81%E3%83%A9%E3%82%B7.pdf#page=1"
+    ]
+   }
+  ]
  },
  {
   "name": "光之王國（燈海）",
@@ -2053,11 +2401,24 @@ const PLACES = [
   "reason": "小倉站北口的動漫大樓，一整棟都是動漫相關：まんだらけ、駿河屋、扭蛋與模型店，5–6F 是北九州市漫畫博物館。4.1★、4,212 則評論。",
   "notes": "小倉站北口空橋直通、步行 3 分。約 11:00–20:00（各店不同）。2/4 逛到 15:55 就往小倉站。",
   "price": "免費入館",
-  "hours": "約 11:00–20:00（各店不同）",
+  "hours": "本館11:00–20:00年中無休，個店例外。",
   "duration": "1–2 小時",
   "coord_status": "google",
   "lat": 33.8875512,
-  "lng": 130.8846773
+  "lng": 130.8846773,
+  "review": [
+   {
+    "id": "R21",
+    "visit": "2027-02-04四 15:15",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "本館11:00–20:00年中無休，個店例外",
+    "caution": "15:15先查目標店，活動入場另核",
+    "urls": [
+     "https://aruarucity.com/"
+    ]
+   }
+  ]
  },
  {
   "name": "北九州市漫畫博物館",
@@ -2225,11 +2586,24 @@ const PLACES = [
   ],
   "reason": "BANDAI NAMCO 的大型角色娛樂複合店，位於キャナルシティ博多サウスビル B1F；官方頁面列為大型店，包含官方商店、遊戲、ガシャポン與活動區。",
   "notes": "官方頁面確認地址：福岡市博多区住吉1丁目2-74 キャナルシティ博多 サウスビルB1F。10:00–21:00、定休隨商場。與天神PARCO角色店分屬不同區域。",
-  "hours": "10:00–21:00",
+  "hours": "Cross Store博多南棟B1 10–21隨館休。",
   "duration": "45–60 分",
   "coord_status": "official",
   "lat": 33.58944,
-  "lng": 130.4122
+  "lng": 130.4122,
+  "review": [
+   {
+    "id": "R63",
+    "visit": "2027-02-11四祝 17:25",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "Cross Store博多南棟B1 10–21隨館休",
+    "caution": "17:25核限定品入場，非遊戲中心",
+    "urls": [
+     "https://bandainamco-am.co.jp/crossstore/store/hakata-canalcity/index.html"
+    ]
+   }
+  ]
  },
  {
   "name": "GASHAPON BANDAI OFFICIAL SHOP 福岡PARCO店",
@@ -2263,11 +2637,24 @@ const PLACES = [
   ],
   "reason": "集英社少年 JUMP 官方店，海賊王、鬼滅、咒術、排球少年的官方商品都在這裡，是福岡最集中的少年漫畫商品點。",
   "notes": "在運河城博多 OPA B1F，與 Sanrio Gallery 同一層、走 20 秒。⚠️ 另一家在ららぽーと福岡 3F（跟 ν 鋼彈同一棟），兩家不必都去。約 10:00–21:00。",
-  "hours": "10:00–21:00",
+  "hours": "JUMP SHOP福岡店館方10–21。",
   "duration": "30 分",
   "coord_status": "google",
   "lat": 33.5900206,
-  "lng": 130.4111575
+  "lng": 130.4111575,
+  "review": [
+   {
+    "id": "R65",
+    "visit": "2027-02-11四祝 18:35",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "JUMP SHOP福岡店館方10–21",
+    "caution": "18:35查整隊及整理券，無末入證據",
+    "urls": [
+     "https://canalcity.co.jp/shop/detail/opa-0027?tenant_cd=opa-0027"
+    ]
+   }
+  ]
  },
  {
   "name": "ONE PIECE 麦わらストア 福岡店",
@@ -2302,11 +2689,24 @@ const PLACES = [
   ],
   "reason": "福岡規模最大的三麗鷗直營店，在運河城博多的 OPA センターウォーク北側 B1F。⭐ 關鍵是 JUMP SHOP 福岡店就在同一層，一次逛完三麗鷗＋少年 JUMP 兩家。",
   "notes": "博多運河城 OPA センターウォーク北側 B1F，走到商場內即可，零繞路。約 10:00–21:00。",
-  "hours": "10:00–21:00",
+  "hours": "Sanrio Gallery博多店OPA中心北側B1平假日10–21。",
   "duration": "30–40 分",
   "coord_status": "google",
   "lat": 33.58976,
-  "lng": 130.411229
+  "lng": 130.411229,
+  "review": [
+   {
+    "id": "R64",
+    "visit": "2027-02-11四祝 18:10",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "Sanrio Gallery博多店OPA中心北側B1平假日10–21",
+    "caution": "18:10核館休及庫存",
+    "urls": [
+     "https://stores.sanrio.co.jp/2978100"
+    ]
+   }
+  ]
  },
  {
   "name": "ちいかわらんど 福岡パルコ店",
@@ -2454,6 +2854,20 @@ const PLACES = [
     "url": "https://e-zofukuoka.com/news/sanrio/2023102524072/",
     "checked": "2026-12-18"
    }
+  ],
+  "review": [
+   {
+    "id": "R51",
+    "visit": "2027-02-10三 11:00",
+    "grade": "未",
+    "checked": "2026-12-19",
+    "evidence": "E・ZO 7F Dream!ng Park入場免費，體驗付費，滿場可管制",
+    "caution": "2/10開館末收未核，11:00僅目標，12:15離開保留報到",
+    "urls": [
+     "https://e-zofukuoka.com/dreamingpark/",
+     "https://e-zofukuoka.com/schedule/"
+    ]
+   }
   ]
  },
  {
@@ -2470,7 +2884,7 @@ const PLACES = [
   "reason": "⭐ 全九州最強的動漫地標：24.8 公尺高的實物大 ν 鋼彈立像，全世界唯一一座。4.6★、15,176 則評論——福岡動漫類評價最高的地點，而且完全免費、24 小時都在。",
   "notes": "ららぽーと福岡戶外廣場。冬季燈光 2026/11/27–2027/2/28 17:00–21:00，18:00 為晝演出，當日查異動。",
   "price": "免費",
-  "hours": "24 小時（立像本體）",
+  "hours": "冬燈2026/11/27–2027/2/28為17:00–21:00。通常18時晝演無投影。",
   "duration": "30 分（單看立像）／2 小時（含鋼彈公園）",
   "coord_status": "google",
   "lat": 33.5657052,
@@ -2483,6 +2897,20 @@ const PLACES = [
    {
     "url": "https://rx93ff-gundam-statue.jp/",
     "checked": "2026-12-16"
+   }
+  ],
+  "review": [
+   {
+    "id": "R41",
+    "visit": "2027-02-07日 17:45",
+    "grade": "公",
+    "checked": "2026-12-19",
+    "evidence": "冬燈2026/11/27–2027/2/28為17:00–21:00。通常18時晝演無投影",
+    "caution": "2/7燈期已列，演出仍可能停。返程不足就只拍照不等夜演",
+    "urls": [
+     "https://mitsui-shopping-park.com/lalaport/fukuoka/event/3702763.html",
+     "https://rx93ff-gundam-statue.jp/"
+    ]
    }
   ]
  },
@@ -2499,11 +2927,24 @@ const PLACES = [
   ],
   "reason": "九州唯一一家官方 Pokémon Center，就在博多站旁的博多マルイ 2F——從 JR 博多站走過去約 3 分鐘，是整趟行程裡最不用繞路的寶可夢點。",
   "notes": "⚠️ 不在 AMU PLAZA，是隔一棟的「博多マルイ（KITTE 博多）2F」——很多人會走錯。約 10:00–21:00，與博多阪急同一個街區，回程日買伴手禮時一起收掉最順。",
-  "hours": "10:00–21:00",
+  "hours": "博多マルイ2F每日10:00–21:00。",
   "duration": "30–45 分",
   "coord_status": "google",
   "lat": 33.5890033,
-  "lng": 130.4192564
+  "lng": 130.4192564,
+  "review": [
+   {
+    "id": "R44",
+    "visit": "2027-02-08一 15:40",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "博多マルイ2F每日10:00–21:00",
+    "caution": "15:40先核臨休與限購入場，勿套JR館",
+    "urls": [
+     "https://www.pokemon.co.jp/shop/pokecen/fukuoka/"
+    ]
+   }
+  ]
  },
  {
   "name": "福岡麵包超人兒童博物館",
@@ -2538,11 +2979,25 @@ const PLACES = [
   ],
   "reason": "ν 鋼彈立像旁、ららぽーと福岡モール棟 4F 的鋼彈綜合設施，GUNDAM SIDE-F 是九州最大的鋼彈模型店（4.4★），限定鋼普拉與福岡限定盒繪都在這裡。",
   "notes": "在ららぽーと福岡モール棟 4F（實物大 ν 鋼彈立像在戶外廣場），約 10:00–21:00。⚠️ 商店免費入場，體感遊戲區（VS PARK 等）另收費。",
-  "hours": "10:00–21:00",
+  "hours": "ららぽーと4F SIDE-F 10:00–21:00，可能限流發券。",
   "duration": "1–1.5 小時",
   "coord_status": "google",
   "lat": 33.5650059,
-  "lng": 130.4414037
+  "lng": 130.4414037,
+  "review": [
+   {
+    "id": "R40",
+    "visit": "2027-02-07日 16:15",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "ららぽーと4F SIDE-F 10:00–21:00，可能限流發券",
+    "caution": "16:15先看入店規則，非全園統一，排不到即省略",
+    "urls": [
+     "https://mitsui-shopping-park.com/lalaport/fukuoka/shopguide/2098782.html",
+     "https://www.gundam-side-f.net/files/top_popup.php"
+    ]
+   }
+  ]
  },
  {
   "name": "ミッフィー・ワンダースクエア",
@@ -2561,7 +3016,23 @@ const PLACES = [
   "duration": "20–30 分",
   "lat": 33.0844669,
   "lng": 129.788091,
-  "coord_status": "google"
+  "coord_status": "google",
+  "review": [
+   {
+    "id": "P110",
+    "visit": "2027-02-09二備",
+    "grade": "未",
+    "checked": "2026-12-19",
+    "evidence": "ミッフィー區非單店，Bunny Hop Gift另列近期日表，品項可售罄。2027慶典3/6才起",
+    "caution": "2/9先核目標店與限量，勿套全園或3月活動",
+    "urls": [
+     "https://www.huistenbosch.co.jp/miffy/miffywondersquare/",
+     "https://www.huistenbosch.co.jp/shopping/833",
+     "https://www.huistenbosch.co.jp/event/miffy/2027/"
+    ]
+   }
+  ],
+  "hours": "ミッフィー區非單店，Bunny Hop Gift另列近期日表，品項可售罄。2027慶典3/6才起。當日完整時段查不到，出發前自行確認。"
  },
  {
   "name": "武雄溫泉 樓門・元湯",
@@ -2724,11 +3195,25 @@ const PLACES = [
   "coord_status": "nominatim",
   "lat": 33.881162,
   "lng": 130.879482,
-  "hours": "各攤不同，出發前自行確認",
+  "hours": "縣官旅約10:00–18:00，休息與營業逐攤不同。",
   "sources": [
    {
     "url": "https://www.tangaichiba.jp/",
     "checked": "2026-12-16"
+   }
+  ],
+  "review": [
+   {
+    "id": "R18",
+    "visit": "2027-02-04四 13:05",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "縣官旅約10:00–18:00，休息與營業逐攤不同",
+    "caution": "13:05只排巡場，先查搬遷及在營攤位",
+    "urls": [
+     "https://www.crossroadfukuoka.jp/spot/13182",
+     "https://tangaichiba.jp/"
+    ]
    }
   ]
  },
@@ -3288,7 +3773,20 @@ const PLACES = [
   "lng": 130.41361,
   "source": "PTT Street_Style 板推薦整理",
   "address": "福岡県福岡市博多区博多駅前3-30-5",
-  "hours": "週一–週日 11:00–19:00"
+  "hours": "博多駅前3-30-5店11:00–19:00不定休。",
+  "review": [
+   {
+    "id": "R12",
+    "visit": "2027-02-03三 彈性",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "博多駅前3-30-5店11:00–19:00不定休",
+    "caution": "勿套清川店，17:15多牛候位優先",
+    "urls": [
+     "https://light-years.jp/about"
+    ]
+   }
+  ]
  },
  {
   "name": "LOVELESS 福岡",
@@ -3428,7 +3926,20 @@ const PLACES = [
   "lng": 130.41015,
   "source": "PTT Street_Style 板推薦整理",
   "address": "福岡県福岡市博多区店屋町2-28 2F",
-  "hours": "週一–週日 11:30–20:00"
+  "hours": "店屋町2-28二樓每日11:30–20:00。",
+  "review": [
+   {
+    "id": "R14",
+    "visit": "2027-02-03三 彈性",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "店屋町2-28二樓每日11:30–20:00",
+    "caution": "2/3週三可候選，勿混WOMAN，時間不足略過",
+    "urls": [
+     "https://nepenthes.co.jp/stores/"
+    ]
+   }
+  ]
  },
  {
   "name": "NIGHTHAWKS",
@@ -3758,11 +4269,25 @@ const PLACES = [
   ],
   "reason": "辛子明太子的創始店，伴手禮首選，可試吃比較辣度。",
   "notes": "冷藏品要注意回程時間；機場也有分店但本店品項最全。",
-  "hours": "08:00–24:00",
+  "hours": "中洲觀光資料平日09:00–22:00無休，2025/12舊店表同。",
   "duration": "30 分",
   "coord_status": "google",
   "lat": 33.592051,
-  "lng": 130.408074
+  "lng": 130.408074,
+  "review": [
+   {
+    "id": "R13",
+    "visit": "2027-02-03三 彈性",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "中洲觀光資料平日09:00–22:00無休，2025/12舊店表同",
+    "caution": "缺當期直營確認，試吃未保證，趕時間略過",
+    "urls": [
+     "https://www.nakasukankou.com/shop/detail/80",
+     "https://www.fukuya.com/html/user_data/assets/pdf/news/mise2025_2026_1225%20.pdf#page=1"
+    ]
+   }
+  ]
  },
  {
   "name": "ららぽーと福岡",
@@ -3916,11 +4441,24 @@ const PLACES = [
   ],
   "reason": "博多站內的九州伴手禮集中區，Google 4.0★／1,378 則；全趟最有效率的綜合採買點。",
   "notes": "🔁 D12 川端明月堂也能買博多通りもん；先買或先試吃，D12 只補數量，不要重複買兩批。",
-  "hours": "09:00–21:00",
+  "hours": "マイング本區09–21橫丁07–23。",
   "duration": "20–30 分",
   "lat": 33.5909444,
   "lng": 130.4206514,
-  "coord_status": "google"
+  "coord_status": "google",
+  "review": [
+   {
+    "id": "R67",
+    "visit": "2027-02-12五 09:50",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "マイング本區09–21橫丁07–23",
+    "caution": "09:50查個店，限量不保證",
+    "urls": [
+     "https://www.ming.or.jp/"
+    ]
+   }
+  ]
  },
  {
   "name": "マックスバリュ 博多駅南",
@@ -4034,7 +4572,23 @@ const PLACES = [
   "duration": "40–60 分",
   "coord_status": "google",
   "lat": 33.593716,
-  "lng": 130.408092
+  "lng": 130.408092,
+  "review": [
+   {
+    "id": "R70",
+    "visit": "2027-02-12五 彈性",
+    "grade": "未",
+    "checked": "2026-12-19",
+    "evidence": "商店街各店不同，ぜんざい廣場縣旅週五至日11–18，假日另核，街方稱不定休",
+    "caution": "週五飯後有餘裕才去，核具體攤位及售罄",
+    "urls": [
+     "https://kawabatadori.com/",
+     "https://kawabatadori.com/en/en051/",
+     "https://www.crossroadfukuoka.jp/spot/10006"
+    ]
+   }
+  ],
+  "hours": "商店街各店不同，ぜんざい廣場縣旅週五至日11–18，假日另核，街方稱不定休。當日完整時段查不到，出發前自行確認。"
  },
  {
   "name": "博多運河城",
@@ -4049,11 +4603,24 @@ const PLACES = [
   ],
   "reason": "運河造景商場，5F 拉麵競技場一次比較各家豚骨，雨天備案首選。",
   "notes": "噴水秀每 30 分一次；拉麵競技場約 11:00–23:00。",
-  "hours": "10:00–21:00",
+  "hours": "運河城物販10–21餐飲11–23全年，個店例外。",
   "duration": "1.5–2 小時",
   "coord_status": "manual",
   "lat": 33.5897,
-  "lng": 130.4113
+  "lng": 130.4113,
+  "review": [
+   {
+    "id": "R62",
+    "visit": "2027-02-11四祝 16:50",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "運河城物販10–21餐飲11–23全年，個店例外",
+    "caution": "16:50查各館特休及閉店",
+    "urls": [
+     "https://canalcity.co.jp/service/index"
+    ]
+   }
+  ]
  },
  {
   "name": "博多阪急・AMU PLAZA 博多",
@@ -4206,7 +4773,21 @@ const PLACES = [
   "duration": "2–3 小時",
   "coord_status": "google",
   "lat": 33.589572,
-  "lng": 130.399748
+  "lng": 130.399748,
+  "review": [
+   {
+    "id": "R55",
+    "visit": "2027-02-10三 17:15",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "天神地下街店10–20餐飲10–21個店例外",
+    "caution": "17:15查個店，勿當通道開放時刻",
+    "urls": [
+     "https://www.tenchika.com/"
+    ]
+   }
+  ],
+  "hours": "天神地下街店10–20餐飲10–21個店例外。"
  },
  {
   "name": "岩田屋本店",
@@ -4377,11 +4958,24 @@ const PLACES = [
   ],
   "reason": "天神最年輕的一棟，動漫周邊與潮牌集中；地下有排隊名店「極味や」漢堡排。",
   "notes": "約 10:00–20:30；極味や常排 40–60 分，開店前去最快。",
-  "hours": "10:00–20:30",
+  "hours": "PARCO物販10:00–20:30，餐飲11時起最晚23時，部分例外。",
   "duration": "1.5 小時",
   "lat": 33.590796,
   "lng": 130.398607,
-  "coord_status": "nominatim"
+  "coord_status": "nominatim",
+  "review": [
+   {
+    "id": "R54",
+    "visit": "2027-02-10三 15:40",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "PARCO物販10:00–20:30，餐飲11時起最晚23時，部分例外",
+    "caution": "15:40查目標店及休館公告",
+    "urls": [
+     "https://fukuoka.parco.jp/info/"
+    ]
+   }
+  ]
  },
  {
   "name": "糸島くらし×ここのき",
@@ -4832,8 +5426,8 @@ const PLACES = [
   "dishes": [
    "焼きカレー"
   ],
-  "reason": "⭐ 難得的雙重身分：既在門司港燒咖哩的 Tabelog 排行內（3.43），又被列為穆斯林對應店——清真旅客在 2/5 也吃得到門司港名物。",
-  "notes": "辨認 H 標示餐點，點餐前確認咖哩醬、用油及配料無豬。",
+  "reason": "⭐ 難得的雙重身分：既在門司港燒咖哩的 Tabelog 排行內（3.43），又被列為穆斯林對應店。",
+  "notes": "店方列週五 11:00–20:30，末單 19:30，不定休。觀光資料有出入，先確認 17:00 供餐。H 標示仍需核對豬源、湯底、醬汁、油與共用器具。",
   "area_center": "門司港",
   "lat": 33.945545,
   "lng": 130.960993,
@@ -4847,6 +5441,24 @@ const PLACES = [
    {
     "url": "https://www.mojiko.info/eat/pipi.html",
     "checked": "2026-12-16"
+   }
+  ],
+  "review": [
+   {
+    "id": "R31",
+    "visit": "2027-02-05五 17:00",
+    "grade": "衝",
+    "checked": "2026-12-19",
+    "evidence": "店方列週五 11:00–20:30，末單 19:30，不定休。觀光資料有出入。",
+    "caution": "觀光資料有出入，先確認 17:00 供餐。H 標示仍需核對豬源、湯底、醬汁、油與共用器具。",
+    "urls": [
+     "https://phiphilalala-mojiko.jp/column/201",
+     "https://phiphilalala-mojiko.jp/princess-phiphi/",
+     "https://kitakyushucity.guide/gourmets/detail/482503fa-e456-4c75-90cc-322512682970",
+     "https://www.crossroadfukuoka.jp/vegetarian-muslim/16840",
+     "https://tabelog.com/fukuoka/A4004/A400501/40003136/",
+     "https://phiphilalala-mojiko.jp/story/"
+    ]
    }
   ]
  },
@@ -4865,7 +5477,22 @@ const PLACES = [
   "area_center": "門司港",
   "lat": 33.945784,
   "lng": 130.961365,
-  "coord_status": "google"
+  "coord_status": "google",
+  "review": [
+   {
+    "id": "P227",
+    "visit": "2027-02-05五備",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "ミルクホール內用週五六假前10–21末單20:30，其餘10–20，地區列無休",
+    "caution": "2/5週五下午可選，非外帶姊妹店，核布丁庫存與豬明膠",
+    "urls": [
+     "https://www.mojiko.info/eat/milk.html",
+     "https://www.crossroadfukuoka.jp/spot/13925"
+    ]
+   }
+  ],
+  "hours": "ミルクホール內用週五六假前10–21末單20:30，其餘10–20，地區列無休。"
  },
  {
   "name": "レストラン 高津",
@@ -4991,7 +5618,22 @@ const PLACES = [
   "area_center": "門司港",
   "lat": 33.945924,
   "lng": 130.963676,
-  "coord_status": "google"
+  "coord_status": "google",
+  "review": [
+   {
+    "id": "P233",
+    "visit": "2027-02-05五備",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "たかせ門司港レトロ店11–20週三休遇假可調",
+    "caution": "2/5週五17時可候選，末收待核，勿用年節表，問麵湯油豬源",
+    "urls": [
+     "https://www.kawarasoba.jp/mojiko.php",
+     "https://www.kaikyo-plaza.com/floor-guide/takase/"
+    ]
+   }
+  ],
+  "hours": "たかせ門司港レトロ店11–20週三休遇假可調。"
  },
  {
   "name": "唐戶市場",
@@ -5010,7 +5652,7 @@ const PLACES = [
   "reason": "下關是日本河豚（ふく）的最大集散地，2 月正是河豚季；市場內週五六日與假日有「活跳跳馬關街」壽司攤。",
   "notes": "壽司攤依市場日曆營業，2/5 上午先吃，售完可能提早收攤。",
   "price": "約 ¥2,000–4,000",
-  "hours": "活きいき馬関街週五、六 08:00–15:00，週日及假日 07:00–15:00",
+  "hours": "活きいき馬関街週五、六08:00–15:00，週日及假日07:00–15:00，逐攤看進貨。",
   "duration": "1.5 小時",
   "coord_status": "nominatim",
   "lat": 33.956624,
@@ -5026,6 +5668,19 @@ const PLACES = [
    {
     "url": "https://www.karatoichiba.com/calendars/",
     "checked": "2026-12-16"
+   }
+  ],
+  "review": [
+   {
+    "id": "R24",
+    "visit": "2027-02-05五 09:55",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "活きいき馬関街週五、六08:00–15:00，週日及假日07:00–15:00，逐攤看進貨",
+    "caution": "09:55先查休市表，勿套批發05時。問豬骨湯、醬料萃取及共炸，售罄換攤",
+    "urls": [
+     "https://www.karatoichiba.com/"
+    ]
    }
   ]
  },
@@ -5171,7 +5826,7 @@ const PLACES = [
    "白燒"
   ],
   "reason": "食べログ 3.70／1,522 則——北九州鰻魚老舖，先蒸後烤的九州式作法，是小倉最容易入手的名店。",
-  "notes": "田舎庵 19:15 待訂，先問兩人能否預約、醬汁與湯品能否無豬。20:00 末單、20:30 閉店。延誤先聯絡，19:30 仍無座且未獲確認就改無豬輕食。已有預約遵店規。",
+  "notes": "田舎庵 19:15 待訂，先問兩人能否預約、醬汁與湯品能否無豬。20:00 末單、20:30 閉店。未訂位且 19:20 仍未入座就改無豬輕食，才有餘裕。預留 70 分用餐，19:30 入座只剩 60 分。已訂位若會延誤，先聯絡確認保留及用餐時間，遵店規。",
   "price": "約 ¥3,000–5,000",
   "duration": "70 分",
   "coord_status": "nominatim",
@@ -5181,6 +5836,20 @@ const PLACES = [
    {
     "url": "https://inakaan.com/pages/shop/",
     "checked": "2026-12-19"
+   }
+  ],
+  "review": [
+   {
+    "id": "R23",
+    "visit": "2027-02-04四 19:15",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "小倉本店11:00–20:30末單20:00，年末年初春秋連休例外。平台稱訂位有限，兩人能否預約仍需確認",
+    "caution": "未訂位且 19:20 仍未入座就改無豬輕食，才有餘裕。預留 70 分用餐，19:30 入座只剩 60 分。已訂位若會延誤，先聯絡確認保留及用餐時間，遵店規。",
+    "urls": [
+     "https://inakaan.com/pages/shop/",
+     "https://tabelog.com/fukuoka/A4004/A400401/40000419/"
+    ]
    }
   ]
  },
@@ -5204,11 +5873,24 @@ const PLACES = [
   "coord_status": "nominatim",
   "lat": 33.883572,
   "lng": 130.880679,
-  "hours": "24 小時，全年無休",
+  "hours": "魚町店24小時全年無休。",
   "sources": [
    {
     "url": "https://www.sukesanudon.com/map/branch/46/",
     "checked": "2026-12-16"
+   }
+  ],
+  "review": [
+   {
+    "id": "R19",
+    "visit": "2027-02-04四 13:50",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "魚町店24小時全年無休",
+    "caution": "13:50可規劃，品項未保證，問豬骨湯、共炸",
+    "urls": [
+     "https://map.sukesanudon.com/detail/46/"
+    ]
    }
   ]
  },
@@ -5318,9 +6000,22 @@ const PLACES = [
   "lat": 33.267373,
   "lng": 131.368847,
   "coord_status": "google",
-  "hours": "9:00–16:30（O.S.16:00；モーニング 至 10:30）；⚠️ 週三休",
+  "hours": "09:00–16:30 末單16:00，週三休，週四不賣麵包，座位不預約。",
   "notes": "⭐ <b>金鱗湖畔的麵包咖啡館</b>，距金鱗湖只有 80 m，落地窗正對湖面。現烤麵包之外還有自製果醬與醃菜；2F 是 GALLERY&SHOP。⚠️ <b>9:00–16:30、O.S. 16:00、週三休</b>——本行程 2/1 是週一有開。💡 距 樹 419 m，抵達日走過來當輕食咖啡剛好。",
-  "price": "約 ¥1,000–1,800"
+  "price": "約 ¥1,000–1,800",
+  "review": [
+   {
+    "id": "R1",
+    "visit": "2027-02-01一 15:20",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "09:00–16:30 末單16:00，週三休，週四不賣麵包，座位不預約",
+    "caution": "15:20到僅40分可點，遇包場改點。問麵包豬油、火腿、明膠及共夾",
+    "urls": [
+     "https://cafelaruche.jp/"
+    ]
+   }
+  ]
  },
  {
   "name": "JIMGU",
@@ -5446,12 +6141,27 @@ const PLACES = [
    "在地野菜"
   ],
   "reason": "食べログ 3.42／179 則——由布院在地食材的鄉土料理，招牌的由布院便當是分格便當盒，份量與價位都比會席輕。",
-  "notes": "⚠️ 午餐時段常客滿，建議先訂位。定休出發前自查。",
+  "notes": "2/2 週二休，不適用。2/1 到達太晚，午餐不接受預約，晚餐是否供應另查。",
   "price": "約 ¥2,000–3,000",
   "duration": "70 分",
   "coord_status": "overpass",
   "lat": 33.261008,
-  "lng": 131.361384
+  "lng": 131.361384,
+  "review": [
+   {
+    "id": "P253",
+    "visit": "2027-02-01一/02二備",
+    "grade": "衝",
+    "checked": "2026-12-19",
+    "evidence": "由布院觀光資料列 11:00–14:00 午餐不預約，18:00 起預約制，週二、三休。平台晚餐日期有出入。",
+    "caution": "2/2 週二休，不適用。2/1 到達太晚，午餐不接受預約，晚餐是否供應另查。",
+    "urls": [
+     "https://yufuin.gr.jp/feature/feature-6303/",
+     "https://tabelog.com/oita/A4402/A440201/44007612/"
+    ]
+   }
+  ],
+  "hours": "由布院觀光資料列 11:00–14:00 午餐不預約，18:00 起預約制，週二、三休。平台晚餐日期有出入。"
  },
  {
   "name": "テオムラタ（theomurata）",
@@ -5723,9 +6433,9 @@ const PLACES = [
    "鰻魚まぶし"
   ],
   "reason": "由布院駅前的人氣飯類名店，把豐後牛鋪在釜飯上，吃法有三段（原味 → 蔥薑 → 茶泡飯）。",
-  "notes": "約 ¥2,500–3,500；不接受預約要現場排隊。⭐ <b>由布院站步行 1–2 分</b>，是兩家分店裡開得比較晚、也不會遇到週二定休的那一家（不定休）——本行程 2/2（週二）午餐排這家。⚠️ 另一家<b>金鱗湖本店 10:30–18:30（L.O.17:30）、週二休</b>。",
+  "notes": "約 ¥2,500–3,500；不接受預約要現場排隊。⭐ <b>由布院站步行 1–2 分</b>，是兩家分店裡開得比較晚、不定休，週二仍需確認——本行程 2/2（週二）午餐排這家。⚠️ 另一家<b>金鱗湖本店 10:30–18:30（L.O.17:30）、週二休</b>。",
   "price": "約 ¥2,500–3,500",
-  "hours": "10:30–20:30（L.O.19:30）；不定休",
+  "hours": "湯布院駅前店10:30–20:30末單19:30，不定休。",
   "duration": "1 小時",
   "lat": 33.262965,
   "lng": 131.355675,
@@ -5733,6 +6443,19 @@ const PLACES = [
    {
     "url": "https://yufumabushi-shin.com/about.html",
     "checked": "2026-12-18"
+   }
+  ],
+  "review": [
+   {
+    "id": "R6",
+    "visit": "2027-02-02二 11:30",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "湯布院駅前店10:30–20:30末單19:30，不定休",
+    "caution": "勿套金鱗湖本店。11:30排隊先問湯底",
+    "urls": [
+     "https://yufumabushi-shin.com/"
+    ]
    }
   ]
  },
@@ -5820,7 +6543,20 @@ const PLACES = [
     "09:00",
     "17:00"
    ]
-  }
+  },
+  "review": [
+   {
+    "id": "R9",
+    "visit": "2027-02-02二 16:10",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "茶房09:00–17:00不定休約年兩次，30席",
+    "caution": "16:10可能已截單，提前或略過。問甜點豬明膠、油脂，酒吧另計",
+    "urls": [
+     "https://www.kamenoi-bessou.jp/facility/cafe-bar/"
+    ]
+   }
+  ]
  },
  {
   "name": "金賞可樂餅（湯之坪）",
@@ -6337,11 +7073,24 @@ const PLACES = [
   "lat": 33.5194801,
   "lng": 130.533788,
   "coord_status": "osm",
-  "hours": "09:00–17:00",
+  "hours": "太宰府天満宮本店09:00–17:00無定休，曾臨休。",
   "sources": [
    {
     "url": "https://dazaifu.org/introduce/shop1546/",
     "checked": "2026-12-16"
+   }
+  ],
+  "review": [
+   {
+    "id": "R38",
+    "visit": "2027-02-07日 12:15",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "太宰府天満宮本店09:00–17:00無定休，曾臨休",
+    "caution": "12:15查店告，草莓品視庫存，問豬明膠",
+    "urls": [
+     "https://kingberry.jp/"
+    ]
    }
   ]
  },
@@ -6417,9 +7166,9 @@ const PLACES = [
    "抹茶套餐"
   ],
   "reason": "太宰府參道上的百年梅ヶ枝餅名店，現烤紅豆餡麻糬餅。",
-  "notes": "⚠️ 11:00 才開、17:30 打烊——本行程 2/7（日）11:20 午餐來吃，剛好接上開門。參道上十幾家都在賣，挑現烤的；每月 17 日限定艾草口味。年末年始・お盆・GW 與臨時休業另計（092-922-1010）。",
+  "notes": "宰府 2-7-24，先問正餐供應和餅餡成分。參道甜品擇一，每月 17 日另有艾草口味。",
   "price": "約 ¥130／個",
-  "hours": "11:00–17:30",
+  "hours": "宰府2-7-24かさの家09:00–18:00無休。3-2-41笠乃家另有餐時。",
   "duration": "20 分",
   "coord_status": "google",
   "lat": 33.5194547,
@@ -6428,7 +7177,21 @@ const PLACES = [
   "tabelog_area": "太宰府・大野城周辺",
   "tabelog_rank": 5,
   "google_maps_uri": "https://maps.google.com/?cid=16637148433084021916&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgBIAA",
-  "address": "福岡県太宰府市宰府２丁目７−２４"
+  "address": "福岡県太宰府市宰府２丁目７−２４",
+  "review": [
+   {
+    "id": "R37",
+    "visit": "2027-02-07日 11:20",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "宰府2-7-24かさの家09:00–18:00無休。3-2-41笠乃家另有餐時",
+    "caution": "11:20先核正餐供應，勿借用別店末單。問豬骨湯、油、共炸及餅餡",
+    "urls": [
+     "https://www.crossroadfukuoka.jp/spot/10574",
+     "https://dazaifu.org/introduce/shop357/"
+    ]
+   }
+  ]
  },
  {
   "name": "かろのうろん",
@@ -6474,8 +7237,22 @@ const PLACES = [
   "lng": 130.403946,
   "source": "PTT Street_Style 板推薦整理",
   "address": "福岡県福岡市中央区渡辺通5-5-12",
-  "hours": "週一–週四 16:00–0:00｜週五–週六 15:00–0:00｜週日 15:00–23:00",
-  "cuisine": "燒鳥"
+  "hours": "渡辺通店食べログ店家更新，祝日12至翌00不定休，可能限席2至2.5小時。",
+  "cuisine": "燒鳥",
+  "review": [
+   {
+    "id": "R66",
+    "visit": "2027-02-11四祝 19:15",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "渡辺通店食べログ店家更新，祝日12至翌00不定休，可能限席2至2.5小時",
+    "caution": "2/11祝19:15待訂，勿用週四16時。核末單、烤網與醬汁豬源",
+    "urls": [
+     "https://tabelog.com/fukuoka/A4001/A400103/40051308/?cid=faq_business_hours",
+     "https://tabelog.com/fukuoka/A4001/A400103/40051308/"
+    ]
+   }
+  ]
  },
  {
   "name": "せいもん払い",
@@ -7180,7 +7957,7 @@ const PLACES = [
    "和牛涮涮鍋"
   ],
   "reason": "⭐ 1895 年創業於東京人形町的壽喜燒老舖，<b>食べログ すき焼き 百名店 2024</b>、3.66 分——這是它在九州唯一的店。位置在 <b>JR博多シティ（AMU PLAZA 博多）9F「くうてん」</b>，博多站直通，2/7 看完鋼彈演出後回博多吃晚餐。仲居會到桌邊幫你煎第一片肉。",
-  "notes": "2/7 19:00 晚餐待訂。<b>全時段加收 12% 服務費</b>。訂位時請確認兩人都避開豬肉、豬油、豬骨高湯與豬源萃取物。今半膳為午間套餐，晚餐可選壽喜燒或涮涮鍋。",
+  "notes": "2/7 19:00 晚餐待訂。<b>全時段加收 12% 服務費</b>。訂位時請確認兩人都避開豬肉、豬油、豬骨高湯與豬源萃取物。今半膳為午間套餐，晚餐可選壽喜燒或涮涮鍋。網訂限一個月內。預見遲到先聯絡，未聯絡滿 15 分視為爽約。訂位頁列前日取消免費，當日或爽約收料理費全額，僅訂席取消每人 ¥11,000。預約前確認適用條款。",
   "price": "午 ¥5,000–5,999／晚 ¥10,000–14,999（另加 12% 服務費）",
   "hours": "11:00–16:00／17:00–22:00（LO 20:30），元旦休，另有店休日",
   "duration": "1–1.5 小時",
@@ -7197,7 +7974,22 @@ const PLACES = [
    ],
    "last_order": "20:30",
    "schedule_scope": "晚餐，另查店休日"
-  }
+  },
+  "review": [
+   {
+    "id": "R42",
+    "visit": "2027-02-07日 19:00",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "JR博多シティ 9F午11–16晚17:00–22:00末單20:30，元旦及店休日，查得休告只涵蓋1月。網訂一個月內",
+    "caution": "網訂限一個月內。預見遲到先聯絡，未聯絡滿 15 分視為爽約。訂位頁列前日取消免費，當日或爽約收料理費全額，僅訂席取消每人 ¥11,000。預約前確認適用條款。",
+    "urls": [
+     "https://restaurant.imahan.com/hakata/",
+     "https://restaurant.imahan.com/post_kyoutuu/jr%E5%8D%9A%E5%A4%9A%E3%82%B7%E3%83%86%E3%82%A3%E5%BA%978%E6%9C%88%E5%BA%97%E4%BC%91%E6%97%A5%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+     "https://www.tablecheck.com/ja/shops/imahanhakata/reserve"
+    ]
+   }
+  ]
  },
  {
   "name": "伊都きんぐ 博多いっぴん通り店",
@@ -7213,11 +8005,24 @@ const PLACES = [
   ],
   "reason": "博多站內的福岡あまおう甜品店，Google 4.0★／173 則。",
   "notes": "🔁 D7 已吃太宰府 Kingberry 的あまおう；這裡只補限定包裝或跳過，不必重複大量購買。",
-  "hours": "08:00–21:00",
+  "hours": "博多デイトス1Fいっぴん通り店08–21無定休。",
   "duration": "10–15 分",
   "lat": 33.5897806,
   "lng": 130.420972,
-  "coord_status": "google"
+  "coord_status": "google",
+  "review": [
+   {
+    "id": "R68",
+    "visit": "2027-02-12五 10:55",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "博多デイトス1Fいっぴん通り店08–21無定休",
+    "caution": "10:55勿套マイング店，核冬季品、明膠來源",
+    "urls": [
+     "https://www.itoking.jp/info.html"
+    ]
+   }
+  ]
  },
  {
   "name": "元祖もつ鍋楽天地 福岡空港國際線美食廣場店",
@@ -7347,7 +8152,7 @@ const PLACES = [
   "lat": 33.5897,
   "lng": 130.422761,
   "coord_status": "google",
-  "hours": "晚餐 17:00–23:00，最後點餐 22:00",
+  "hours": "都ホテル店11–15末單14，17–23末單22，縣旅列全年營業及部分對應品。",
   "sources": [
    {
     "url": "https://yokanavi.com/spots/268054",
@@ -7360,6 +8165,20 @@ const PLACES = [
    {
     "url": "https://www.crossroadfukuoka.jp/inbound-shop/16202",
     "checked": "2026-12-16"
+   }
+  ],
+  "review": [
+   {
+    "id": "R45",
+    "visit": "2027-02-08一 17:40",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "都ホテル店11–15末單14，17–23末單22，縣旅列全年營業及部分對應品",
+    "caution": "2F 17:40待訂，先核菜單預約及豬源共器，活物看進貨，不推全店",
+    "urls": [
+     "https://uokura-hakata.com/",
+     "https://www.crossroadfukuoka.jp/vegetarian-muslim/16792"
+    ]
    }
   ]
  },
@@ -7378,13 +8197,27 @@ const PLACES = [
    "魚或肉主菜＋小鉢的定食"
   ],
   "reason": "⭐ 明太子大廠「やまや」直營的定食食堂，<b>2025/6/23 才開幕的九州第一家</b>。<b>168 小時熟成的明太子、現炊白飯、辣高菜三樣全部免費續</b>，主菜是當地漁獲或肉類的定食，約 15 種配菜。⭐ 這補上了整趟唯一缺的一塊——<b>把明太子當「一餐」吃</b>，而不是只買回家當伴手禮。位置在 MARK IS 福岡ももち 3F，<b>距三麗鷗角色夢幻樂園只有 306 m、步行 4 分</b>。",
-  "notes": "⚠️ <b>店休日不定，跟著 MARK IS 福岡ももち 走</b>——出發前查商場公告。11:00–22:00（L.O.21:00），64 席，TEL 092-836-8000。⚠️ 2025/6 才開的新店，食べログ 評分樣本還少。💡 同一棟 3F 是餐廳樓層，真的客滿也有其他選擇。",
+  "notes": "品牌定食列豚汁（豬肉湯），選魚或雞也要先問能否撤換。確認豬源萃取、用油、醬汁、配菜與共炸，無法確認就換餐。⚠️ <b>店休日不定，跟著 MARK IS 福岡ももち 走</b>——出發前查商場公告。11:00–22:00（L.O.21:00），64 席，TEL 092-836-8000。⚠️ 2025/6 才開的新店，食べログ 評分樣本還少。💡 同一棟 3F 是餐廳樓層，真的客滿也有其他選擇。",
   "price": "定食約 ¥1,500–2,500",
-  "hours": "11:00–22:00（L.O.21:00）；店休日不定（依 MARK IS 福岡ももち）",
+  "hours": "MARK IS 3F 11:00–22:00末單21:00隨館休，品牌定食列豚汁。",
   "duration": "1 小時",
   "coord_status": "google",
   "lat": 33.593237,
-  "lng": 130.363043
+  "lng": 130.363043,
+  "review": [
+   {
+    "id": "R53",
+    "visit": "2027-02-10三 14:15",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "MARK IS 3F 11:00–22:00末單21:00隨館休，品牌定食列豚汁",
+    "caution": "品牌定食列豚汁（豬肉湯），選魚或雞也要先問能否撤換。確認豬源萃取、用油、醬汁、配菜與共炸，無法確認就換餐。",
+    "urls": [
+     "https://restaurant-yamaya.com/brand/mentai-shokudo/restaurant/markismomochi",
+     "https://www.restaurant-yamaya.com/brand/mentai-shokudo/"
+    ]
+   }
+  ]
  },
  {
   "name": "博多もつ鍋 おおやま",
@@ -7774,7 +8607,22 @@ const PLACES = [
   "area_center": "柳川",
   "lat": 33.159313,
   "lng": 130.398964,
-  "coord_status": "nominatim"
+  "coord_status": "nominatim",
+  "review": [
+   {
+    "id": "P360",
+    "visit": "2027-02-11四祝備",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "柳川本城町椛島氷菓11–16週三休",
+    "caution": "2/11週四國定假日核冬季臨休及品項，無末單證據，問豬明膠，接駁優先",
+    "urls": [
+     "https://kabajirushi.com/",
+     "https://www.crossroadfukuoka.jp/spot/16084"
+    ]
+   }
+  ],
+  "hours": "柳川本城町椛島氷菓11–16週三休。"
  },
  {
   "name": "極味や（福岡 PARCO 店）",
@@ -7834,7 +8682,7 @@ const PLACES = [
   ],
   "reason": "活花枝（イカ活き造り）發源店的博多站分店，從呼子直送，位在博多站中央街 1F。",
   "notes": "午餐只接受 12:00 訂位，座位 90 分鐘。活魷魚依漁獲，先確認替代料理。",
-  "hours": "午餐 12:00–13:30，最後點餐 13:00。晚餐 17:00–21:30，料理最後點餐 20:45",
+  "hours": "博多駅店午12–13:30末單13，預約僅12時90分，不定休，可能早停收。",
   "duration": "1 小時",
   "lat": 33.588234,
   "lng": 130.41936,
@@ -7849,6 +8697,20 @@ const PLACES = [
    {
     "url": "https://booking.ebica.jp/webrsv/search/e021009401/28202",
     "checked": "2026-12-16"
+   }
+  ],
+  "review": [
+   {
+    "id": "R69",
+    "visit": "2027-02-12五 12:00",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "博多駅店午12–13:30末單13，預約僅12時90分，不定休，可能早停收",
+    "caution": "活魷缺貨套餐換刺身。預約頁當日取消減人100%，先核條款。問豬骨湯、油、醬及共炸，含替代品",
+    "urls": [
+     "https://www.kawataro.jp/hakata/",
+     "https://booking.ebica.jp/webrsv/search/e021009401/28202?affiid=sms-ai-reception&isfixshop=true"
+    ]
    }
   ]
  },
@@ -7984,12 +8846,25 @@ const PLACES = [
    "すき焼き・しゃぶしゃぶ也有"
   ],
   "reason": "⭐ 博多站周邊食べログ分數最高的燒肉（3.66）。價位親民、份量實在，Google 1,278 則評論 3.8★。",
-  "notes": "博多駅南 1-5-3。⚠️ <b>週一休；週三 17:30–23:00</b>。食べログ價位帶 ¥5,000–5,999，Google 使用者回報平均 ¥2,000–6,000。也有壽喜燒與涮涮鍋。",
+  "notes": "博多駅南 1-5-3。食べログ列週一休、週三 17:30–23:00，未獲店方確認。食べログ價位帶 ¥5,000–5,999，Google 使用者回報平均 ¥2,000–6,000。也有壽喜燒與涮涮鍋。",
   "price": "約 ¥3,000–6,000",
-  "hours": "週一休；週二 17:30–23:30；週三–日 17:30–23:00",
+  "hours": "駅南店食べログ週二至日17:30–23:00末單22:30，週一休。當日完整時段查不到，出發前自行確認。",
   "coord_status": "google",
   "lat": 33.5856452,
-  "lng": 130.4237455
+  "lng": 130.4237455,
+  "review": [
+   {
+    "id": "R15",
+    "visit": "2027-02-03三 17:30",
+    "grade": "未",
+    "checked": "2026-12-19",
+    "evidence": "駅南店食べログ週二至日17:30–23:00末單22:30，週一休",
+    "caution": "無一手確認，17:15只候位，入座及部位未保證，問豬油共烤",
+    "urls": [
+     "https://tabelog.com/fukuoka/A4001/A400101/40002803/"
+    ]
+   }
+  ]
  },
  {
   "name": "焼肉 宮中 別邸",
@@ -8229,7 +9104,7 @@ const PLACES = [
   "reason": "創業於 1860 年代的柳川鰻魚老店，せいろ蒸し（蒸籠飯）是柳川鄉土料理的代表。",
   "notes": "週末及假日不接受預約，下船後先取號，可能提早額滿。",
   "price": "約 ¥3,500–5,000",
-  "hours": "午餐 11:00–15:30，通常 14:30 停止受理",
+  "hours": "週三及第1、3週二休。午約10時登記11時開14:30停收15:30關，可提前。假日及當日不預約。",
   "duration": "1 小時",
   "coord_status": "nominatim",
   "lat": 33.158438,
@@ -8245,6 +9120,21 @@ const PLACES = [
    {
     "url": "https://wakamatuya.com/information/1954/",
     "checked": "2026-12-16"
+   }
+  ],
+  "review": [
+   {
+    "id": "R58",
+    "visit": "2027-02-11四祝 12:05",
+    "grade": "通",
+    "checked": "2026-12-19",
+    "evidence": "週三及第1、3週二休。午約10時登記11時開14:30停收15:30關，可提前。假日及當日不預約",
+    "caution": "2/11祝12:05只取號，繁忙可等約1小時，滿即換，久等略過後段。晚市採現頁17–19:45末單19，舊公告至20",
+    "urls": [
+     "https://wakamatuya.com/access/",
+     "https://wakamatuya.com/information/1954/",
+     "https://wakamatuya.com/"
+    ]
    }
   ]
  },

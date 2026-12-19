@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>福岡・九州 12 天 — 景點餐廳地圖</title>
-<link rel="icon" href="favicon.ico?v=135" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=135">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=135">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=135">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=135">
-<link rel="manifest" href="manifest.json?v=135">
-<link rel="preload" href="data.js?v=135" as="script">
-<link rel="preload" href="trip.js?v=135" as="script">
+<link rel="icon" href="favicon.ico?v=136" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=136">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=136">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=136">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=136">
+<link rel="manifest" href="manifest.json?v=136">
+<link rel="preload" href="data.js?v=136" as="script">
+<link rel="preload" href="trip.js?v=136" as="script">
 <link rel="prefetch" href="itinerary.html">
 <link rel="prefetch" href="prep.html">
 <link rel="stylesheet" href="libs/leaflet.css">
@@ -246,8 +246,8 @@ body.mode-place .card .dishes{display:none}
   #mobileDayBar .chip.on{background:var(--accent);color:#fff}
 }
 </style>
-<link rel="stylesheet" href="libs/site.css?v=135">
-<link rel="stylesheet" href="journal.css?v=135">
+<link rel="stylesheet" href="libs/site.css?v=136">
+<link rel="stylesheet" href="journal.css?v=136">
 </head>
 <body data-page="map">
 <div id="pgload" role="status" aria-live="polite" aria-atomic="true"><div class="sp"></div><small>地圖載入中…</small></div>
@@ -295,15 +295,15 @@ body.mode-place .card .dishes{display:none}
       </div>
       <div id="tripSummary"></div>
       <div id="count" role="status"></div>
-      <button id="offlineBtn" type="button" title="把目前地圖範圍的底圖圖磚下載快取，之後離線可看">⬇️ 離線預載此區地圖</button>
+      <button id="offlineBtn" aria-live="polite" type="button" title="把目前地圖範圍的底圖圖磚下載快取，之後離線可看">⬇️ 離線預載此區地圖</button>
       <div id="list"></div>
     </div>
   </div>
   <div id="map"></div>
 </main>
 <details class="legend"><summary>圖例</summary><div id="legend"></div></details>
-<div id="mobileDayBar" aria-label="行程日期快速切換"></div>
-<div id="mobileToolbar" aria-label="手機地圖工具列">
+<div id="mobileDayBar" role="group" aria-label="行程日期快速切換"></div>
+<div id="mobileToolbar" role="group" aria-label="手機地圖工具列">
   <button type="button" id="mobileModeMap" class="active">🗺 地圖<span id="mobileStatus">地圖優先</span></button>
   <button type="button" id="mobileModeFilter">⚙️ 篩選<span id="mobileFilterBadge"></span></button>
   <button type="button" id="mobileModeList">📋 清單</button>
@@ -311,8 +311,81 @@ body.mode-place .card .dishes{display:none}
 </div>
 <div id="mobileDetail" role="region" aria-label="地點詳情" hidden></div>
 
-<script src="data.js?v=135"></script>
-<script src="trip.js?v=135"></script>
+<!-- offline:start -->
+<aside id="offline-state" aria-label="行程離線狀態">
+  <span role="status">檢查離線檔案中…</span>
+  <button type="button" hidden>重試</button>
+</aside>
+<style>
+#offline-state{font:13px/1.5 system-ui;color:#184637;background:#edf7ee;padding:5px 10px;text-align:center}
+#offline-state button{color:inherit;background:white;border:1px solid currentColor;padding:6px 10px;border-radius:6px;cursor:pointer}
+#offline-state.problem{position:fixed;z-index:10001;top:0;left:0;right:0;color:#742900;background:#fff3de}
+body[data-page=map] #offline-state:not(.problem){position:fixed;top:55px;left:50%;transform:translateX(-50%);border-radius:8px;z-index:1050;pointer-events:none;white-space:nowrap}
+@media(min-width:761px){body[data-page=map] #offline-state:not(.problem){top:80px;left:81%}}
+@media(max-width:760px){body[data-page=map].trip-ui #offline-state:not(.problem){top:105px}}
+</style>
+<script>
+(()=>{
+ const panel=document.getElementById('offline-state'),button=panel.querySelector('button');
+ const sw=navigator.serviceWorker,release='v136-r2';
+ let broken=false,seq=0;
+ function display(text,action){
+   panel.querySelector('span').textContent=text;
+   panel.classList.toggle('problem',!!action);
+   button.hidden=!action;
+   if(action)button.textContent=action;
+ }
+ const failure=()=>display('離線檔案尚未備妥，請連網後重試。','重試');
+ button.onclick=()=>{
+   try{sessionStorage.setItem('resumeY',JSON.stringify([location.pathname,location.hash,scrollY]))}catch(_){}
+   location.reload();
+ };
+ window.addEventListener('error',e=>{
+   if(e.target?.tagName==='SCRIPT'||e.target?.rel==='stylesheet'||e.error){
+     broken=true;display('行程載入失敗，請連網後重試。','重試');
+   }
+ },true);
+ async function verify(){
+   if(!sw?.controller)return;
+   const id=++seq,channel=new MessageChannel();
+   const timeout=setTimeout(()=>{if(id===seq)failure()},25000);
+   channel.port1.onmessage=({data:r})=>{
+     clearTimeout(timeout);
+     if(id!==seq)return;
+     if(r.release&&release!==r.release)display('有新版行程，重新載入可繼續閱讀。','更新行程');
+     else if(broken||r.core)failure();
+     else if(r.optional)display('行程可離線，部分插圖或圖示未備妥。','重試');
+     else display('行程可離線 · 底圖需另預載');
+   };
+   sw.controller.postMessage('verify-shell',[channel.port2]);
+ }
+ addEventListener('DOMContentLoaded',async()=>{
+   try{
+     const [path,hash,y]=JSON.parse(sessionStorage.getItem('resumeY')||'[]');
+     if(path===location.pathname&&hash===location.hash){
+       sessionStorage.removeItem('resumeY');
+       requestAnimationFrame(()=>requestAnimationFrame(()=>scrollTo(0,y)));
+     }
+   }catch(_){}
+   if(!sw||location.protocol==='file:'){display('此環境不支援離線儲存');return}
+   sw.addEventListener('controllerchange',verify);
+   window.addEventListener('online',verify);
+   window.addEventListener('pageshow',e=>{if(e.persisted)verify()});
+   if(sw.controller)verify();
+   try{
+     const reg=await sw.register('sw.js');
+     const installing=reg.installing;
+     installing?.addEventListener('statechange',()=>{
+       if(installing.state==='redundant'&&!sw.controller)failure();
+     });
+     if(!sw.controller&&!reg.installing&&!reg.active)failure();
+   }catch(_){if(!sw.controller)failure()}
+ });
+})();
+</script>
+<!-- offline:end -->
+<script src="data.js?v=136"></script>
+<script src="trip.js?v=136"></script>
 <script>
 // 分類設定：顏色＋圖示
 const CATS={
@@ -397,8 +470,8 @@ map.on('baselayerchange',e=>{window.__activeBaseName=e.name;syncOfflineBtn();});
 function syncOfflineBtn(){
   const b=document.getElementById('offlineBtn');
   const osm=window.__activeBaseName==='OpenStreetMap';
-  b.disabled=locating||osm||!('caches' in window)||!('serviceWorker' in navigator)||b.dataset.failed==='true';
-  b.textContent=locating?'定位中暫停預載':osm?'離線預載請切回國土地理院':b.disabled?'離線功能目前不可用':'⬇️ 離線預載此區地圖';
+  b.disabled=locating||osm||!('caches' in window)||!('serviceWorker' in navigator);
+  b.textContent=locating?'定位中暫停預載':osm?'離線預載請切回國土地理院':b.disabled?'離線功能目前不可用':b.dataset.failed==='true'?'儲存暫時失敗，點此重試':'⬇️ 離線預載此區地圖';
 }
 // 建立分類 chips
 const catChips=document.getElementById('catChips');
@@ -601,7 +674,20 @@ function arrangePins(){
   }
 }
 map.on('zoomend',arrangePins);
+function shareMap(place,index){
+  const query=new URLSearchParams();
+  if(state.region==='__trip')query.set('day',state.tripDay);
+  if(place&&shareable(place)){
+    query.set('q',place.name);
+    if(Number.isInteger(index))query.set('stop',index+1);
+  }
+  history.replaceState(history.state,'',location.pathname+(query.size?'?'+query:''));
+}
+function shareable(p){
+  return !p.localOnly&&p.category!=='住宿'&&!TRIP.some(d=>d.stops.some(s=>s.kind==='hotel'&&s.name===p.name));
+}
 function markPin(m){
+  shareMap(m.place,m._stopIdx);
   if(selectedPin&&selectedPin!==m){
     selectedPin.getElement()?.classList.remove('selected-pin');
     selectedPin.setZIndexOffset(selectedPin._z||0);
@@ -732,7 +818,7 @@ function nearbyEats(p){
 }
 function altHTML(stop){
   // 備選只採行程明列的地點，距離不能判斷餐別、營業時間或飲食限制。
-  const names=Array.isArray(stop.alt)?stop.alt:(stop.alt?[stop.alt]:[]);
+  const names=[...(stop.alt||[]),...(stop.excluded||[])];
   if(!names.length)return"";
   const main=findPlace(stop.name);
   const items=names.map(nm=>{
@@ -740,7 +826,7 @@ function altHTML(stop){
     const d=(main&&main.lat&&q.lat)?_distKm(main,q):null;
     const dist=d!=null?` ${Math.max(50,Math.round(d*1000/50)*50)}m`:'';
     const place=encodeURIComponent(q.name.trim());
-    return `<a href="map.html?q=${place}" data-focus-place="${place}" style="color:#a04b12">${q.name}</a>${dist}${FOOD_CATS.has(q.category)?"（需確認豬源及交叉接觸）"+(q.name==="金賞可樂餅（湯之坪）"?"⚠️ 肉餡與豬源未確認，先問肉種、豬油、調味料和共用炸油，無法確認就略過。":""):""}`;
+    return `${stop.excluded?.includes(nm)?"⛔ 週二休，不適用（僅查閱）":""}<a href="map.html?day=${state.tripDay}&amp;q=${place}" data-focus-place="${place}" style="color:#a04b12">${q.name}</a>${dist}${foodWarning(q)}`;
   }).filter(Boolean);
   if(!items.length)return"";
   return `🔁 備選：${items.join('、')}`;
@@ -772,7 +858,8 @@ function coordWarn(p){
   return "";
 }
 function popupHtml(p){
-  const dishes=(p.dishes||p.activities||[]).map(d=>`<span>${d}</span>`).join("");
+  const review=(p.review||[]).map(r=>({公:'公告範圍',通:'通常資訊',未:'未確證',衝:'來源有出入'}[r.grade]+' · '+r.visit+' · '+r.caution)).join('<br>');
+  const dishes=menuFor(p,state.region==="__trip"&&TRIP[state.tripDay-1].stops.some(s=>s.name===p.name&&s.label?.includes("晚餐"))).map(d=>`<span>${d}</span>`).join("");
   return `<div class="pp">
     <h3>${zhName(p)}${closedTag(p)?" "+closedTag(p):""}</h3>
     <div class="sub">${jaName(p)?jaName(p)+"　":""}${p.city}・${p.area||""}${p.cuisine?("・"+p.cuisine):""}${isWinter(p)?"・❄️ 冬季限定":""}</div>
@@ -782,11 +869,12 @@ function popupHtml(p){
     ${p.price?`<div class="row"><b>💰 </b>${p.price}</div>`:""}
     ${p.ticket?`<div class="row"><b>🎫 門票：</b>${p.ticket}</div>`:""}
     ${p.duration?`<div class="row"><b>⏱ 建議停留：</b>${p.duration}</div>`:""}
-    ${dishes?`<div class="row"><b>${p.name==="金賞可樂餅（湯之坪）"?"先確認食材：":FOOD_CATS.has(p.category)?"🍽 必點：":"🎡 看點："}</b><div class="dish-chips">${dishes}</div></div>`:""}
+    ${dishes?`<div class="row"><b>${p.name==="金賞可樂餅（湯之坪）"?"先確認食材：":FOOD_CATS.has(p.category)?"🍽 菜色參考：":"🎡 看點："}</b><div class="dish-chips">${dishes}</div></div>`:""}
     ${p.reason?`<div class="row"><b>💡 </b>${p.reason}</div>`:""}
     ${p.notes?`<div class="row warn"><b>⚠️ </b>${p.notes}</div>`:""}
     ${NEARBY_CATS.has(p.category)&&nearbyText(p)?`<div class="row"><b>🧭 附近：</b>${nearbyText(p)}</div>`:""}
     ${p.address?`<div class="row"><b>📍 </b>${p.address}</div>`:""}
+    ${review?'<div class="row">'+review+'</div>':""}
     ${gmapLink(p)}
     ${coordWarn(p)}
   </div>`;
@@ -801,7 +889,7 @@ function passesBase(p){
 function matchesSearch(p){
   if(!state.q)return true;
   const q=j2t(state.q.toLowerCase());
-  const hay=j2t([p.name,p.name_zh,p.name_ja,p.city,p.area,p.address,p.cuisine,p.reason,p.halal===true?'清真 ハラール halal':(p.halal||''),p.tabelog?'食べログ '+p.tabelog:'',...(p.dishes||[]),...(p.activities||[])].join(" ").toLowerCase());
+  const hay=j2t([p.name,p.name_zh,p.name_ja,p.city,p.area,p.address,p.cuisine,...(p.review||[]).map(r=>r.caution),p.reason,p.halal===true?'清真 ハラール halal':(p.halal||''),p.tabelog?'食べログ '+p.tabelog:'',...(p.dishes||[]),...(p.activities||[])].join(" ").toLowerCase());
   return hay.includes(q);
 }
 function passes(p){return passesBase(p)&&matchesSearch(p);}
@@ -962,6 +1050,7 @@ function numIcon(n,kind){
     iconSize:[30,30],iconAnchor:[15,30],popupAnchor:[0,-30]});
 }
 function renderTrip(keepView){
+  shareMap();
   hideMobileDetail();clearClusters();selectedPin=null;
   markers.forEach(m=>map.removeLayer(m));markers=[];
   if(routeLine){map.removeLayer(routeLine);routeLine=null;}
@@ -1127,22 +1216,27 @@ initDesktopNav();
 setMobileMode('map');
 
 // 支援 map.html?q=地點名稱（行程頁連結跳轉用）
-const _urlQ=new URLSearchParams(location.search).get('q');
-const hitPlace=_urlQ?findPlace(_urlQ):null;
-if(hitPlace){
+const initial=new URLSearchParams(location.search);
+const hitPlace=PLACES.find(p=>p.name===initial.get('q'));
+const initialDay=TRIP.find(d=>String(d.d)===initial.get('day'));
+if(initialDay){
+  selectDesktopTrip(initialDay.d);
+  if(hitPlace){
+    const pin=markers.find(m=>m._stopIdx===Number(initial.get('stop'))-1&&m.place===hitPlace);
+    if(pin){focusOn(pin.getLatLng(),16);showPin(pin)}
+    else focusTripPlace(hitPlace.name);
+  }
+}else if(hitPlace){
   const r=REGIONS.find(r=>r.cities.includes(hitPlace.city));
   if(r){
     state.region=r.key;
     document.querySelectorAll('.city-tab').forEach(x=>x.classList.toggle('active',x.dataset.region===r.key));
   }
   if(hitPlace.lat&&hitPlace.lng)focusOn([hitPlace.lat,hitPlace.lng],16);
-}
-if(_urlQ&&hitPlace){
+
   render();
   const hitMarker=markers.find(m=>m._pid===hitPlace._id);
   if(hitMarker)showPin(hitMarker);
-}else if(Number(new URLSearchParams(location.search).get('day'))>=1 && Number(new URLSearchParams(location.search).get('day'))<=12){
-  selectDesktopTrip(Number(new URLSearchParams(location.search).get('day')));
 }else if(isMobileUX()){
   state.region='福岡';state.tripShowAll=false;
   document.querySelectorAll('.city-tab').forEach(function(x){x.classList.toggle('active',x.dataset.region==='福岡');});
@@ -1231,12 +1325,6 @@ window.addEventListener('pageshow',e=>{if(e.persisted)document.getElementById('p
 <script>
 /* 離線：註冊 Service Worker ＋ 一鍵預載目前地圖範圍的底圖圖磚 */
 (function(){
-  if('serviceWorker' in navigator){
-    window.addEventListener('load',async function(){
-      try{await navigator.serviceWorker.register('sw.js');}
-      catch(_){btn.dataset.failed='true';syncOfflineBtn();}
-    });
-  }
   var btn=document.getElementById('offlineBtn');
   if(!btn)return;
   syncOfflineBtn();
@@ -1295,13 +1383,17 @@ window.addEventListener('pageshow',e=>{if(e.persisted)document.getElementById('p
         for(var y=Math.min(ya,yb); y<=Math.max(ya,yb); y++)
           urls.push(spec.url(x,y,z));
     }
-    if(!urls.length)return;
+    if(!urls.length){
+      btn.textContent='預載僅支援 11–16 級，請縮回 16 級再試';
+      map.once('zoomend',syncOfflineBtn);
+      return;
+    }
     var limit=1200;
     if(urls.length>limit){ alert('此範圍圖磚太多（約 '+urls.length+' 張，上限 '+limit+' 張），請先放大地圖縮小範圍再預載。'); return; }
     busy=true; btn.disabled=true;
     var total=urls.length, done=0, fail=0, quotaHit=false, i=0;
     let cache;
-    try{cache=await caches.open(TILE_CACHE);}
+    try{cache=await caches.open(TILE_CACHE);delete btn.dataset.failed;}
     catch(_){busy=false;btn.dataset.failed='true';syncOfflineBtn();return;}
     async function worker(){
       while(i<urls.length&&!quotaHit){
@@ -1324,7 +1416,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted)document.getElementById('p
   };
 })();
 </script>
-<script src="journal-data.js?v=135"></script>
-<script src="journal.js?v=135"></script>
+<script src="journal-data.js?v=136"></script>
+<script src="journal.js?v=136"></script>
 </body>
 </html>
