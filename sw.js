@@ -1,15 +1,25 @@
 // Only public shell assets and GSI tiles. Never persist query strings or location.
-const APP_BASE = 'fukuoka-app-v132';
+const APP_BASE = 'fukuoka-app-v133';
 // Bump for shell-only changes. Asset URLs still use the site version.
-const SHELL_REVISION = 2;
+const SHELL_REVISION = 1;
 const APP_CACHE = APP_BASE+'-r'+SHELL_REVISION;
 const TILE_CACHE = 'fukuoka-tiles-v2';
 const V = APP_BASE.split('-v').pop();
 const SHELL = [
+ 'favicon.ico?v='+V,
+ 'favicon-16x16.png?v='+V,
+ 'favicon-32x32.png?v='+V,
+ 'favicon-48x48.png?v='+V,
+ 'apple-touch-icon.png?v='+V,
+ 'icon-192.png?v='+V,
+ 'icon-512.png?v='+V,
+ 'icon-maskable-512.png?v='+V,
+ 'manifest.json?v='+V,
+
  "guide.html",
- "journal.js?v=132",
- "journal-data.js?v=132",
- "journal.css?v=132",
+ "journal.js?v=133",
+ "journal-data.js?v=133",
+ "journal.css?v=133",
  "art/art-a-hero.png",
  "art/art-a-vignette-strip.png",
  "art/day01.webp",
