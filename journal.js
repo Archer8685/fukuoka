@@ -43,6 +43,7 @@ function _normFull(s){return j2t((s||"").replace(/[·・\s]/g,"").toLowerCase())
 function _norm(s){return j2t((s||"").replace(/[（(].*?[)）]/g,"").replace(/[·・\s]/g,"").toLowerCase());}
 const _IDX=PLACES.map(p=>[_norm(p.name),_normFull(p.name),p]);
 function lookup(name){
+  if(name?.endsWith("住宿區"))return null;
   const full=_normFull(name),n=_norm(name);if(!n)return null;
   const exact=_IDX.find(([,pfull])=>pfull===full);if(exact)return exact[2];
   let best=null,bestDiff=Infinity;
@@ -90,13 +91,13 @@ function altHTML(stop){
     const q=PLACES.find(p=>p.name===nm);if(!q)return null;
     const d=(main&&main.lat&&q.lat)?_distKm(main,q):null;
     const dist=d!=null?` ${Math.max(50,Math.round(d*1000/50)*50)}m`:'';
-    return `${placeMapLink(q)}${dist}${FOOD_CATS.has(q.category)?"（需確認豬源及交叉接觸）":""}`;
+    return `${placeMapLink(q)}${dist}${FOOD_CATS.has(q.category)?"（需確認豬源及交叉接觸）"+(q.name==="金賞可樂餅（湯之坪）"?"⚠️ 肉餡與豬源未確認，先問肉種、豬油、調味料和共用炸油，無法確認就略過。":""):""}`;
   }).filter(Boolean);
   if(!items.length)return"";
   return `<div class="alt">🔁 備選：${items.join('、')}</div>`;
 }
 
-const KIND={spot:{c:"#1b4f8a",t:"景點"},meal:{c:"#e67e22",t:"用餐"},shop:{c:"#a78bfa",t:"購物"},meet:{c:"#37474f",t:"集合"},move:{c:"#5d4037",t:"交通"}};
+const KIND={spot:{c:"#1b4f8a",t:"景點"},meal:{c:"#e67e22",t:"用餐"},shop:{c:"#a78bfa",t:"購物"},area:{c:"#37474f",t:"住宿區"},hotel:{c:"#37474f",t:"住宿"},move:{c:"#5d4037",t:"交通"}};
 
 const knownStops=TRIP.flatMap(day=>day.stops.map((stop,n)=>({day,stop,id:`stop-${day.d}-${n+1}`})));
 function reservation(s){
@@ -215,7 +216,7 @@ function readingEntry(day,{id,p,name,entries}){
       if(p.price)facts.push(['','💰 '+p.price]);
       if(p.duration)facts.push(['','⏱ '+p.duration]);
     }
-    const moreBits=[];
+    const moreBits=name.endsWith('住宿區')?['住宿區不標位置，請依個人訂房資料前往。']:[];
     if(p){
       if(p.hours)moreBits.push(`🕐 ${p.hours}`);
       if(FOOD_CATS.has(p.category)&&p.dishes&&p.dishes.length)moreBits.push(`🍽 必點：${p.dishes.slice(0,5).join("、")}`);
@@ -252,13 +253,14 @@ function station(s,i,day,mode){
  const p=lookup(s.name),k=KIND[s.kind]||KIND.spot,id=`stop-${day.d}-${i+1}`;
  const tm=s.end?s.t+'–'+s.end:s.t;
  const entry=dailyPlaces[day.d-1].find(e=>e.name===(p?.name||s.name));
- const nav=hlink(gmapURL(p||{name:s.name}),'導航');
+ const area=s.kind==='area';
+ const nav=area?'':hlink(gmapURL(p||{name:s.name}),'導航');
  const direct=mode==='detail'?`<a href="#${entry.id}">延伸閱讀</a>${reservation(s)}${webLinks(s.name,p)}`:`<a href="#${id}">詳細</a>`;
  const detail=mode==='detail'?`<div class="note">${s.note||''}</div>${altHTML(s)}`:'';
  return `<article id="${id}" data-reading="${entry.id}" class="journey kind-${s.kind}"><div class="station ${/⚠|🔴|待訂|待購|停航/.test(s.note)?'warn':''}">
  <div class="stop-top"><time>${tm}</time><span class="lbl">${s.label||k.t}</span></div>
- <h3><a href="map.html?q=${encodeURIComponent((p?.name||s.name).trim())}">${s.name}</a></h3>${detail}
- <div class="actions station-nav"><a href="map.html?q=${encodeURIComponent(s.name.trim())}">地圖</a>${nav}${direct}</div></div>
+ <h3>${area?s.name:`<a href="map.html?q=${encodeURIComponent((p?.name||s.name).trim())}">${s.name}</a>`}</h3>${detail}
+ <div class="actions station-nav">${area?'住宿區不提供定位':`<a href="map.html?q=${encodeURIComponent(s.name.trim())}">地圖</a>`}${nav}${direct}</div></div>
  ${s.go&&mode!=='brief'?`<div class="leg"><b>↓ 下一段交通</b> <span>${s.go}</span></div>`:''}</article>`;
 }
 const reminder=[
