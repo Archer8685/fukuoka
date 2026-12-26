@@ -2,15 +2,15 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="favicon.ico?v=137" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=137">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=137">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=137">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=137">
-<link rel="manifest" href="manifest.json?v=137">
+<link rel="icon" href="favicon.ico?v=138" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=138">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=138">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=138">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=138">
+<link rel="manifest" href="manifest.json?v=138">
 <meta name="theme-color" content="#faf6ee">
 <title>行程 · 福岡九州旅繪手帳</title>
-<link rel="stylesheet" href="journal.css?v=137">
+<link rel="stylesheet" href="journal.css?v=138">
 </head>
 <body data-page="itinerary">
 <div class="j-top"><div class="j-inner">
@@ -20,7 +20,7 @@
 </div></div>
 <main id="journal"><nav id="days" aria-label="日期書籤"></nav>
 <div id="route"></div></main>
-<footer id="j-foot"><a href="changelog.html">更新紀錄</a> · v137 · 2026/12/19</footer>
+<footer id="j-foot"><a href="changelog.html">更新紀錄</a> · v138 · 2026/12/26</footer>
 <button type="button" class="j-up" aria-label="回到頂端" hidden>↑</button>
 <!-- offline:start -->
 <aside id="offline-state" aria-label="行程離線狀態">
@@ -38,7 +38,7 @@ body[data-page=map] #offline-state:not(.problem){position:fixed;top:55px;left:50
 <script>
 (()=>{
  const panel=document.getElementById('offline-state'),button=panel.querySelector('button');
- const sw=navigator.serviceWorker,release='v137-r3';
+ const sw=navigator.serviceWorker,release='v138-r1';
  let broken=false,seq=0;
  function display(text,action){
    panel.querySelector('span').textContent=text;
@@ -95,8 +95,8 @@ body[data-page=map] #offline-state:not(.problem){position:fixed;top:55px;left:50
 })();
 </script>
 <!-- offline:end -->
-<script src="data.js?v=137"></script>
-<script src="trip.js?v=137"></script>
-<script src="journal-data.js?v=137"></script>
-<script src="journal.js?v=137"></script>
+<script src="data.js?v=138"></script>
+<script src="trip.js?v=138"></script>
+<script src="journal-data.js?v=138"></script>
+<script src="journal.js?v=138"></script>
 </body></html>

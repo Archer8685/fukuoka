@@ -1,6 +1,6 @@
 // 最終行程 — 單一資料來源（map.html 行程模式 + itinerary.html 皆由此渲染）
 // stop.go = 前往「下一站」的交通方式／時間；住宿區只顯示文字，其他 name 需與 data.js PLACES 名稱一致
-const SITE_VERSION = "v137", SITE_UPDATED_AT = "2026/12/19";
+const SITE_VERSION = "v138", SITE_UPDATED_AT = "2026/12/26";
 
 
 const TRIP = [
@@ -151,7 +151,8 @@ const TRIP = [
   {t:"13:25", kind:"spot", name:"柳川雛祭 さげもんめぐり", label:"雛祭・沖端吊飾展示", note:"在沖端看さげもん吊飾，依當天導覽圖找展示點。2/11 雛祭首日有始祭行列，水上遊行另在 3/22。回程有餘裕才去京町的よかもん館和梅花堂。", alt:["柳川よかもん館","梅花堂越山 本店"], go:"🚶 沿水路逛沖端", end:"13:45"},
   {t:"13:45", kind:"spot", name:"沖端老街", label:"🏘 水鄉老街・下船處一帶", note:"雛祭首日只沿水岸走 20 分，看白牆倉庫與水路。擁擠或午餐延誤就直去御花。", alt:["北原白秋生家・記念館","元祖本吉屋 沖端店（鰻魚蒸籠飯）"], go:"🚶 步行約 3 分至御花", end:"14:05"},
   {t:"14:10", kind:"spot", name:"御花（立花氏庭園）", label:"景點・國家名勝＋柳川甜品備選", timing:"最晚 14:45 到御花前候車。", note:"先看當月開館日。參觀松濤園與西洋館，14:45 到御花前候車。船公司免費車 11:30–15:00 循環往下百町，需另步行到車站。", alt:["椛島氷菓"], go:"🚌 可搭路線巴士約 15 分回西鐵柳川，或叫車。西鐵到天神後轉七隈線至櫛田神社前站。", end:"14:45"},
-  {t:"16:50", kind:"spot", name:"博多運河城", label:"🛍 室內商場・10:00 就開", timing:"先補貨，17:25 到館內下一店，整區最晚 18:50 離開。", note:"彈性補貨，回程晚就直接去最想逛的一店，保留 19:15 晚餐。", go:"🚶 商場內移動至サウスビル B1F"},
+  {t:"16:50", kind:"spot", name:"博多運河城", label:"🛍 室內商場・10:00 就開", timing:"先補貨，17:25 到館內下一店，整區最晚 18:50 離開。", note:"彈性補貨，回程晚就直接去最想逛的一店，保留 19:15 晚餐。", go:"🚶 可先逛北棟 2F 的 ORIHICA，再於商場內移動至サウスビル B1F"},
+  {t:"彈性", kind:"shop", name:"ORIHICA 博多運河城店", label:"👔 可選逛・男女西裝與商務休閒", timing:"約 16:55–17:15，最多 20 分，最晚 17:15 離開。17:05 還沒進店就略過。", note:"在北棟（ノースビル）2F，從櫛田神社前站走步道橋進館就在入口旁，先逛再往南棟最順。約 16:55 進店，建議停留 20 分。通常 10:00–21:00，定休日與 2 月異動未載明，2/10 及當天查館方公告。時間短，先看襯衫、外套和長褲。改褲長先問能否當場取件，隔天就回程，來不及就不改。帶護照，結帳前出示<a href=\"https://aoki-global.com/tw/pages/orihica-stores/orihica-canal-city-hakata-store\" target=\"_blank\" rel=\"noopener\">免稅客優惠券</a>，出發前再確認是否有效。17:05 還沒進店就略過，17:15 離開。", go:"🚶 從北棟 2F 走到サウスビル B1F，預留 10 分，17:25 到 BANDAI NAMCO"},
   {t:"17:25", kind:"spot", name:"BANDAI NAMCO Cross Store 博多", label:"🎮 萬代南夢宮官方店・補限定", note:"鋼彈、寶可夢、Tamagotchi、扭蛋一次收齊。🔁 D7 已逛 GUNDAM SIDE-F、D8 已逛寶可夢中心、D10 已逛 PARCO 扭蛋店；這裡只補 <b>Bandai Namco／Cross Store 限定或前面缺貨</b>，不重複掃一般商品。", go:"🚶 從 South Building B1 走到 Center Walk B1", end:"18:00"},
   {t:"18:10", kind:"spot", name:"Sanrio Gallery 運河城博多店", label:"🎀 福岡最大三麗鷗・本趟主購物", timing:"預留同棟移動時間，18:35 到 JUMP SHOP。", note:"到 Center Walk B1 選三麗鷗周邊，只補還沒買到的款式。", go:"🚶 同棟 B1 往 JUMP SHOP"},
   {t:"18:35", kind:"spot", name:"JUMP SHOP 福岡店", label:"🎀 少年 JUMP・只補未買商品", timing:"只補缺貨，18:50 前離開。", note:"海賊王、鬼滅、咒術迴戰官方周邊。🔁 D7 LaLaport 也有 JUMP SHOP、D10 已逛 ONE PIECE 草帽商店；這裡只補未買到的作品／運河城店限定，不重複買一般海賊王商品。⚠️ <b>18:50 前離開</b>。", go:"🚶 18:50 前離開，步行往渡邊通", end:"18:50"},

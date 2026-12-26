@@ -4064,6 +4064,51 @@ const PLACES = [
   "hours": "週一–週日 12:00–18:00"
  },
  {
+  "name": "ORIHICA 博多運河城店",
+  "name_ja": "ORIHICA キャナルシティ博多店",
+  "category": "購物",
+  "city": "福岡",
+  "area": "博多區・運河城",
+  "activities": [
+   "男女西裝",
+   "商務休閒",
+   "襯衫・外套・長褲"
+  ],
+  "reason": "AOKI 旗下的男女商務休閒品牌，在博多運河城北棟 2F，靠櫛田神社前站方向的步道橋入口，進館就能先逛。",
+  "notes": "免稅店。AOKI 頁的免稅客 10% 優惠券標示有效至 2027/3/31，結帳前出示，不可併用其他優惠券，修改費與運費不適用。館方頁另列滿 4,389 日圓（含稅）折 500 日圓，不可併用其他優惠，適用商品與期限出發前再確認。免稅先付含稅價，門檻 5,000 日圓，結帳先問計算方式。店內有修改服務，工期與費用未載明。電話 092-710-5988。",
+  "address": "福岡県福岡市博多区住吉1-2-1 キャナルシティ博多 ノースビル 2F",
+  "hours": "通常 10:00–21:00。定休日與 2027 年 2 月異動未載明，出發前再查。",
+  "duration": "20–30 分",
+  "website": "https://aoki-global.com/tw/pages/orihica-stores/orihica-canal-city-hakata-store",
+  "coord_status": "manual",
+  "lat": 33.590819,
+  "lng": 130.410558,
+  "verification": {
+   "url": "https://canalcity.co.jp/shop/detail/10520706?tenant_cd=10520706",
+   "checked": "2026-12-26",
+   "daily_window": [
+    "10:00",
+    "21:00"
+   ],
+   "schedule_scope": "通常時段，定休日與 2 月異動未載明"
+  },
+  "review": [
+   {
+    "id": "N138",
+    "visit": "2027-02-11四祝 彈性",
+    "grade": "通",
+    "checked": "2026-12-26",
+    "evidence": "館方店鋪頁列北棟（ノースビル）2F，10:00–21:00，免稅店。定休日與 2 月異動未載明。AOKI 頁列免稅客 10% 優惠券至 2027/3/31",
+    "caution": "2/10 及當天查館方公告。17:05 還沒進店就略過，最晚 17:15 離開，17:25 前到南棟 B1F。優惠券、免稅與改褲長先問店員。",
+    "urls": [
+     "https://canalcity.co.jp/shop/detail/10520706?tenant_cd=10520706",
+     "https://aoki-global.com/tw/pages/orihica-stores/orihica-canal-city-hakata-store"
+    ],
+    "scope": "通常資訊"
+   }
+  ]
+ },
+ {
   "name": "PORTER 天神地下街店",
   "name_ja": "ポーター 天神地下街",
   "category": "購物",

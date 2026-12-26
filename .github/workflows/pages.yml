@@ -37,19 +37,19 @@ jobs:
           b7de50b0754c6fc74673e78efc6d0982f1d33fa8d8e41efe45dd1d206f6b6210  art/day10.webp
           6fe034fdf5be114c9af2390b7bd3a8f4643342c05e7a09af83ef322aab88b333  art/day11.webp
           bf7fa5e744f7859fcc5b701bb545f44c32c14495f783caf45844ac94ead12de0  art/day12.webp
-          87e7008e9baefc856907efe4728dcf40138a103fdae9c14403862bfbd8fdde19  changelog.html
-          663c529e845c85b3924889c30209a710644e8721a04bf8e9a34427be25b507a6  data.js
+          62bb015e284a396cb19d4bce80aa362d000134b641321382b5a3eaebd3cf2de4  changelog.html
+          b60057ec9a87fd2e341c377af909a12a665fa2be115a898309d48100525de9b1  data.js
           16264ff90ae1a306bef1a73de7ec8d692a74b35148c4709f7b9bfa6bf5cebc50  favicon-16x16.png
           47aceaecbfb73e7515213e5798b11e70a59882d58e643a8a804f47edddfb3a5f  favicon-32x32.png
           59f34c9372489f6560db12a29ead89f9cea2e813ead1244b4c9c578136b1b020  favicon-48x48.png
           1842f030c62882428c9d75fea71733a5dcc2f4bbf6e36c61c5a2f8ca7f06e7ba  favicon.ico
-          3aabe03f20bb4ea78f307a613c2b39cdc75b87291ecf09ece8ea07333ae42706  guide.html
+          1f0d989f5d3d2e3fba0e2b27d6fc438a827472a963e04ae41d63a7a24fad0f9b  guide.html
           e4b0460ab5f201c65af2bf01eaf41585fd7ca5e9594569e76ee944078a44c34a  icon-192.png
           312a1a78766bbfccef42b4dae81ea9b27eae271b9dbcb4231b61adde8770e9e5  icon-512.png
           0df67eb32669d6d8b574e78f41577a46a1397ba513f2763cc2a12baa6536418d  icon-maskable-512.png
-          328077d601b4d925cae64a5b17503d7885f3f67a5e380bf03f39f1922bbb8638  index.html
-          e75836aef1966a1552d396a099b82fb501dfc2c05bbba5d7b0e6533561d70977  itinerary.html
-          7a97e547f689b78f276008064dff749803630042136870ea1d8b32f526368522  journal-data.js
+          4c5ba85f2a7ddbf5a4d7d4ea08a6f218fb5676dede133ca792a2b64de13f9ff8  index.html
+          9cead8a6b52dfdb1624b65625cb44f2c32caba090aa2ee79228cdf21a22a5c4e  itinerary.html
+          d9f64f787043a838de8212fa4748775fd9cb07344b49479e3c0d5adb5b20a2af  journal-data.js
           15fc3498f16523506fa10c5ffb72472bcb67547dee70b47d0af54e0962ff7737  journal.css
           513c303fc46cffcee52345224cf0ccb27e7df136e1f482b3f05e7df590451474  journal.js
           066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf  libs/images/layers-2x.png
@@ -60,11 +60,11 @@ jobs:
           337bfca5cabd03b39815b2700febe2b3b7edf55921c59cd49f88ecb328212303  libs/leaflet.css
           db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a  libs/leaflet.js
           75e5869e082646bd2efdea1e818fefd4d5a4fe54b2399d8e89886c11aa55171f  libs/site.css
-          7924e246e28dd73dfd857c83179626fbae875bf323fcd12d17e1081a04c80898  manifest.json
-          74e83608c4639e5f62a18292f7ab59fb69ef8b32f1e9f0b1569a5d4e9cedc932  map.html
-          12557b59d4df2f6a13bbe7a5751ee26cad63d8340130df26575f7fa44a2283ed  prep.html
-          efabcf0708b7922c61734bc319e69c6bbdc2e3ee25c98a8c310157758bf6e026  sw.js
-          5fd0ebb01e39858d47a5398b18c58a6ea7226111940041356adb5d90a064bb2d  trip.js
+          8c8d9921d196abb7bcfcd10415cce9090c2fb2c71d9cc374c1ff5e050ff49978  manifest.json
+          0a04de8199af279ffdc6530d37f97a03c7158de695fa383fd53bfbfa9710b810  map.html
+          8a838ef316f492f9599f2a12de5b50a2f01724b59c50623b4688b35e5a8ef148  prep.html
+          82cc35868de87c66143e87281983f22748962603b402f0150f739a945fb26831  sw.js
+          df9f8bbcf8922b5852b464ca8a887c0eab28ced13a5b19030cf4fe84a5c6407d  trip.js
           MANIFEST
           cd "$GITHUB_WORKSPACE"
           manifest="$RUNNER_TEMP/site.sha256"
